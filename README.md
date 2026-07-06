@@ -14,6 +14,13 @@ Godot 4 기반 오리지널 턴제 덱빌딩 로그라이크. (작업용 코드�
 godot --path .            # 에디터 없이 실행
 ```
 
+### 플레이 테스트 (전투 데모, 8단계~)
+
+1. 실행 후 메인 메뉴에서 **새 게임** → **캐릭터 선택**에서 캐릭터를 고르고 **전투 시작 (데모)**.
+2. 전투: 손패의 카드를 **클릭**해 사용. 대상 지정 카드(공격 등)는 카드 클릭 후 **적을 클릭**해 대상 지정(같은 카드 재클릭 시 취소). 방어/드로우 등 비대상 카드는 클릭 즉시 발동.
+3. 에너지(기본 3)를 다 쓰면 **턴 종료**로 적 턴 진행. 적 처치 시 승리, 체력 0이면 패배 → 결과 화면에서 메뉴 복귀.
+4. 헤드리스 환경에서 렌더 확인: `xvfb-run -a godot --path .`
+
 ## 테스트
 
 자체 경량 러너(`tests/test_runner.gd`) 사용:
@@ -43,4 +50,5 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 - [x] 5단계: 전투 엔진 프로토타입 (상태 머신 + 더미 + 상태이상 틱 + 시뮬레이션)
 - [x] 6단계: 카드 사용·효과 처리 (DamageCalculator 파이프라인 + 효과 18종 + TriggerHub)
 - [x] 7단계: 적 AI·의도 (IntentSelector 5종 + 보스 2종 + 의도 사전 계산)
-- [ ] 8단계: 기본 전투 UI (BattleScene/CardView/EnemyView) (다음)
+- [x] 8단계: 기본 전투 UI (BattleScene/CardView/EnemyView/PlayerPanel — 클릭 전투)
+- [ ] 9단계: 덱/더미 열람 UI + retain/ethereal/exhaust 표현 (프로토타입 데모 마무리) (다음)

@@ -14,6 +14,7 @@ const CATEGORY_DIRS: Dictionary = {
 }
 
 var _content: ContentIndex = ContentIndex.new()
+var _loaded: bool = false
 
 
 func _ready() -> void:
@@ -26,20 +27,31 @@ func reload_all() -> Dictionary:
 	var counts: Dictionary = {}
 	for category: StringName in CATEGORY_DIRS:
 		counts[category] = _content.load_dir(category, CATEGORY_DIRS[category])
+	_loaded = true
 	return counts
 
 
+## 최초 조회 전에 한 번은 로드되도록 보장 (--script 모드 등 _ready 미보장 상황 대비).
+func _ensure_loaded() -> void:
+	if not _loaded:
+		reload_all()
+
+
 func get_entry(category: StringName, id: StringName) -> Resource:
+	_ensure_loaded()
 	return _content.get_entry(category, id)
 
 
 func has_entry(category: StringName, id: StringName) -> bool:
+	_ensure_loaded()
 	return _content.has_entry(category, id)
 
 
 func get_all(category: StringName) -> Array[Resource]:
+	_ensure_loaded()
 	return _content.get_all(category)
 
 
 func get_ids(category: StringName) -> Array[StringName]:
+	_ensure_loaded()
 	return _content.get_ids(category)

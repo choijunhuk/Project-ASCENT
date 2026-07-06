@@ -340,7 +340,7 @@ StatusInstance는 소유자(플레이어/적)별 목록으로 관리하고, 같�
 5. **전투 엔진 프로토타입**: BattleEngine 상태 머신, 턴 진행, 승패 판정 — UI 없이 테스트로만 구동. DoD: 스크립트로 전투 1판 시뮬레이션 통과. ✅ (2026-07-06 완료 — Effect 실행 구조를 6단계에서 앞당겨 기반만 구축, 피해 보정 파이프라인은 6단계)
 6. **카드 사용·효과 처리**: EffectResolver, TargetResolver, DamageCalculator, 기본 효과 10종. DoD: 효과 조합 카드가 테스트에서 정확히 동작. ✅ (2026-07-06 완료 — 효과 18종 전부 구현, TriggerHub 훅 선행 구축)
 7. **적 AI·의도**: IntentSelector 4종 + 의도 사전 계산. DoD: 패턴별 의도 선정 테스트 통과. ✅ (2026-07-06 완료 — 패턴 5종 전부 구현, 보스 2종 추가)
-8. **기본 전투 UI**: BattleScene, CardView, EnemyView, PlayerPanel — 플레이스홀더 아트로 실제 플레이 가능. DoD: 마우스로 전투 1판 완주.
+8. **기본 전투 UI**: BattleScene, CardView, EnemyView, PlayerPanel — 플레이스홀더 아트로 실제 플레이 가능. DoD: 마우스로 전투 1판 완주. ✅ (2026-07-06 완료 — BattleController + BattleFactory, 클릭 입력 방식, Xvfb 렌더 확인)
 9. **덱/더미 시스템 완성 + 전투 UI 연결**: 더미 열람, retain/ethereal/exhaust UI 반영. DoD: 프로토타입 전투 데모 완성.
 
 **[알파: 10~15단계 — "런이 돌아간다"]**
