@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_j8fwp"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="2_ko3ak"]
+[ext_resource type="Resource" path="res://data/cards/atk_heavy_swing.tres" id="3_s4rrq"]
+[ext_resource type="Resource" path="res://data/cards/atk_cleave_all.tres" id="4_60y11"]
+[ext_resource type="Resource" path="res://data/cards/atk_flurry.tres" id="5_7du1f"]
+[ext_resource type="Resource" path="res://data/cards/atk_sunder.tres" id="6_k64l4"]
+[ext_resource type="Resource" path="res://data/cards/atk_finisher.tres" id="7_wt5sk"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="8_v3rua"]
+[ext_resource type="Resource" path="res://data/cards/skl_focus_draw.tres" id="9_bg1tp"]
+[ext_resource type="Resource" path="res://data/cards/skl_brace.tres" id="10_7id4h"]
+[ext_resource type="Resource" path="res://data/cards/skl_war_cry.tres" id="11_cfpfl"]
+[ext_resource type="Resource" path="res://data/cards/skl_second_wind.tres" id="12_mbu7b"]
+[ext_resource type="Resource" path="res://data/cards/pow_rage.tres" id="13_qxb47"]
+[ext_resource type="Script" path="res://resources/character_data.gd" id="14_ifbah"]
+[ext_resource type="Resource" path="res://data/cards/atk_venom_jab.tres" id="15_pnyot"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="16_2tjeq"]
+[ext_resource type="Resource" path="res://data/relics/rl_whetstone_old.tres" id="17_bd8xf"]
+
+[resource]
+script = ExtResource("14_ifbah")
+id = &"ch_novice_gladiator"
+display_name = "수습 검투사"
+description = "탑 밑바닥 투기장에서 잔뼈가 굵은 신출내기. 검 한 자루와 낡은 숫돌만 들고 등반을 시작한다."
+play_style_summary = "균형 잡힌 공격/방어의 입문형 캐릭터"
+starting_deck = Array[ExtResource("1_j8fwp")]([ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("15_pnyot")])
+starting_relics = Array[ExtResource("16_2tjeq")]([ExtResource("17_bd8xf")])
+card_pool = Array[ExtResource("1_j8fwp")]([ExtResource("2_ko3ak"), ExtResource("3_s4rrq"), ExtResource("4_60y11"), ExtResource("5_7du1f"), ExtResource("6_k64l4"), ExtResource("7_wt5sk"), ExtResource("8_v3rua"), ExtResource("9_bg1tp"), ExtResource("10_7id4h"), ExtResource("11_cfpfl"), ExtResource("12_mbu7b"), ExtResource("13_qxb47")])

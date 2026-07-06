@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_fight"]
+script = ExtResource("3")
+result_text = "먼저 덤벼든다!"
+transition = &"battle"
+battle_enemies = Array[StringName]([&"en_web_lurker"])
+battle_type = &"normal"
+
+[sub_resource type="Resource" id="c_fight"]
+script = ExtResource("2")
+text = "선제공격한다 (전투)"
+outcomes = Array[ExtResource("3")]([SubResource("o_fight")])
+
+[sub_resource type="Resource" id="o_sneak"]
+script = ExtResource("3")
+result_text = "숨죽여 지나쳤지만, 긁힌 상처가 남았다. (체력 -5)"
+hp_delta = -5
+
+[sub_resource type="Resource" id="c_sneak"]
+script = ExtResource("2")
+text = "몰래 지나간다 (체력 -5)"
+outcomes = Array[ExtResource("3")]([SubResource("o_sneak")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_ambush"
+title = "그림자 속의 기척"
+description = "어둠 속에서 무언가 웅크리고 있다. 아직 널 눈치채지 못한 것 같다."
+choices = Array[ExtResource("2")]([SubResource("c_fight"), SubResource("c_sneak")])
+weight = 1.0

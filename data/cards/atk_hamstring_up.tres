@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_ublfw"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_gvhng"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_nt5f2"]
+
+[sub_resource type="Resource" id="Resource_ff26k"]
+script = ExtResource("1_ublfw")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_4n5tq"]
+script = ExtResource("3_nt5f2")
+status_id = &"st_sap"
+stacks = 2
+
+[resource]
+script = ExtResource("2_gvhng")
+id = &"atk_hamstring_up"
+display_name = "무릎 베기+"
+description = "적에게 {damage} 피해. 무기력 {magic}."
+rarity = 2
+effects = Array[ExtResource("1_ublfw")]([SubResource("Resource_ff26k")])
+is_upgrade_variant = true
+damage = 8
+magic_number = 2
+status_effects = Array[ExtResource("3_nt5f2")]([SubResource("Resource_4n5tq")])
+sound_key = &"sfx_card"

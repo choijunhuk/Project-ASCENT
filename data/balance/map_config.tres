@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="MapConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/map_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"map_config"
+content_rows = 15
+width = 7
+num_paths = 6
+elite_min_row = 4
+shop_rest_min_row = 2
+rest_before_boss = true
+weight_battle = 0.45
+weight_event = 0.22
+weight_elite = 0.14
+weight_shop = 0.09
+weight_rest = 0.1

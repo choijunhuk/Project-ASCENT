@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_feed"]
+script = ExtResource("3")
+result_text = "먹이를 주자 사냥개가 꼬리를 흔들며 따르더니, 반짝이는 것을 물어다 주었다."
+gold_delta = 35
+
+[sub_resource type="Resource" id="c_feed"]
+script = ExtResource("2")
+text = "먹이를 준다 (골드 +35)"
+outcomes = Array[ExtResource("3")]([SubResource("o_feed")])
+
+[sub_resource type="Resource" id="o_fight"]
+script = ExtResource("3")
+result_text = "겁을 주려 하자 사냥개가 달려든다!"
+transition = &"battle"
+battle_enemies = Array[StringName]([&"en_gnawer_rat"])
+battle_type = &"normal"
+
+[sub_resource type="Resource" id="c_fight"]
+script = ExtResource("2")
+text = "쫓아낸다 (전투)"
+outcomes = Array[ExtResource("3")]([SubResource("o_fight")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_starving_hound"
+title = "굶주린 사냥개"
+description = "갈비뼈가 앙상한 사냥개가 으르렁대며 길을 막고 있다. 눈빛에 적의보다 굶주림이 짙다."
+choices = Array[ExtResource("2")]([SubResource("c_feed"), SubResource("c_fight")])
+weight = 1.0

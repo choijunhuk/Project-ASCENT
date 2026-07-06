@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_nt7tb"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_vym8a"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_38ntn"]
+[ext_resource type="Resource" path="res://data/cards/skl_nimble_up.tres" id="4_vfrqg"]
+
+[sub_resource type="Resource" id="Resource_hxxoh"]
+script = ExtResource("1_nt7tb")
+effect_type = 12
+amount = 2
+
+[resource]
+script = ExtResource("2_vym8a")
+id = &"skl_nimble"
+display_name = "날렵함"
+description = "민첩 {magic}. 소멸."
+card_type = 1
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_nt7tb")]([SubResource("Resource_hxxoh")])
+upgraded_version = ExtResource("4_vfrqg")
+exhaust = true
+magic_number = 2
+sound_key = &"sfx_card"

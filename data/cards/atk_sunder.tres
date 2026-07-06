@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_423qe"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ava7c"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_wk8mu"]
+[ext_resource type="Resource" path="res://data/cards/atk_sunder_up.tres" id="4_liii2"]
+
+[sub_resource type="Resource" id="Resource_ufvxc"]
+script = ExtResource("1_423qe")
+amount = 7
+
+[sub_resource type="Resource" id="Resource_sq52g"]
+script = ExtResource("3_wk8mu")
+status_id = &"st_expose"
+stacks = 2
+
+[resource]
+script = ExtResource("2_ava7c")
+id = &"atk_sunder"
+display_name = "가르기"
+description = "적에게 {damage} 피해. 노출 {magic}."
+rarity = 2
+effects = Array[ExtResource("1_423qe")]([SubResource("Resource_ufvxc")])
+upgraded_version = ExtResource("4_liii2")
+damage = 7
+magic_number = 2
+status_effects = Array[ExtResource("3_wk8mu")]([SubResource("Resource_sq52g")])
+sound_key = &"sfx_card"

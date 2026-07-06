@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3"]
+
+[sub_resource type="Resource" id="Resource_eff1"]
+script = ExtResource("2")
+effect_type = 0
+amount = 4
+
+[sub_resource type="Resource" id="Resource_st1"]
+script = ExtResource("3")
+status_id = &"st_toxin"
+stacks = 3
+apply_target = 0
+
+[resource]
+script = ExtResource("1")
+id = &"atk_venom_jab_up"
+display_name = "독침+"
+description = "적 하나에게 {damage} 피해를 주고 맹독을 {magic} 부여한다."
+cost = 1
+card_type = 0
+rarity = 2
+target_type = 0
+effects = Array[ExtResource("2")]([SubResource("Resource_eff1")])
+is_upgrade_variant = true
+damage = 4
+magic_number = 3
+status_effects = Array[ExtResource("3")]([SubResource("Resource_st1")])
+tags = Array[StringName]([&"poison"])
+sound_key = &"sfx_attack_light"

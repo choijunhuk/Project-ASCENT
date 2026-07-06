@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_onypk"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_61ce3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_0juhg"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_d7dd6"]
+
+[sub_resource type="Resource" id="Resource_la4nx"]
+script = ExtResource("1_onypk")
+pattern_type = 0
+sequence = Array[StringName]([&"mv_wind_up", &"mv_bone_crush"])
+
+[sub_resource type="Resource" id="Resource_vmvn8"]
+script = ExtResource("3_0juhg")
+effect_type = 5
+amount = 3
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_f46is"]
+script = ExtResource("2_61ce3")
+id = &"mv_wind_up"
+display_name = "힘 모으기"
+intent_type = 2
+effects = Array[ExtResource("3_0juhg")]([SubResource("Resource_vmvn8")])
+
+[sub_resource type="Resource" id="Resource_1iul7"]
+script = ExtResource("3_0juhg")
+amount = 20
+
+[sub_resource type="Resource" id="Resource_1n35d"]
+script = ExtResource("2_61ce3")
+id = &"mv_bone_crush"
+display_name = "분쇄"
+intent_value = 20
+effects = Array[ExtResource("3_0juhg")]([SubResource("Resource_1iul7")])
+
+[resource]
+script = ExtResource("4_d7dd6")
+id = &"en_bone_colossus"
+display_name = "뼈 거인"
+min_hp = 40
+max_hp = 46
+min_act = 3
+max_act = 3
+ai_pattern = SubResource("Resource_la4nx")
+moves = Array[ExtResource("2_61ce3")]([SubResource("Resource_f46is"), SubResource("Resource_1n35d")])

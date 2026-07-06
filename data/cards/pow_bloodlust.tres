@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_rqtax"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ga4w4"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_0vehd"]
+[ext_resource type="Resource" path="res://data/cards/pow_bloodlust_up.tres" id="4_vx3yl"]
+
+[sub_resource type="Resource" id="Resource_xtlik"]
+script = ExtResource("1_rqtax")
+effect_type = 11
+amount = 2
+
+[sub_resource type="Resource" id="Resource_yvx1y"]
+script = ExtResource("1_rqtax")
+effect_type = 10
+amount = 6
+
+[resource]
+script = ExtResource("2_ga4w4")
+id = &"pow_bloodlust"
+display_name = "피의 갈망"
+description = "완력 {magic}. 체력 6 회복."
+cost = 2
+card_type = 2
+rarity = 3
+target_type = 2
+effects = Array[ExtResource("1_rqtax")]([SubResource("Resource_xtlik"), SubResource("Resource_yvx1y")])
+upgraded_version = ExtResource("4_vx3yl")
+magic_number = 2
+sound_key = &"sfx_card"

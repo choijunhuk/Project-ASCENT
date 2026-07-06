@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_01xbp"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_co36r"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_l1awa"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_ndb0h"]
+
+[sub_resource type="Resource" id="Resource_y227f"]
+script = ExtResource("1_01xbp")
+
+[sub_resource type="Resource" id="Resource_y5xs5"]
+script = ExtResource("3_l1awa")
+amount = 6
+
+[sub_resource type="Resource" id="Resource_5jyo1"]
+script = ExtResource("2_co36r")
+id = &"mv_claw"
+display_name = "할퀴기"
+intent_value = 6
+effects = Array[ExtResource("3_l1awa")]([SubResource("Resource_y5xs5")])
+weight = 2.0
+max_consecutive = 2
+
+[sub_resource type="Resource" id="Resource_6e68i"]
+script = ExtResource("3_l1awa")
+effect_type = 2
+amount = 6
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_00abx"]
+script = ExtResource("2_co36r")
+id = &"mv_shell"
+display_name = "껍질 웅크리기"
+intent_type = 1
+intent_value = 6
+effects = Array[ExtResource("3_l1awa")]([SubResource("Resource_6e68i")])
+
+[resource]
+script = ExtResource("4_ndb0h")
+id = &"en_husk_crawler"
+display_name = "허물 기는 것"
+min_hp = 13
+max_hp = 17
+max_act = 1
+ai_pattern = SubResource("Resource_y227f")
+moves = Array[ExtResource("2_co36r")]([SubResource("Resource_5jyo1"), SubResource("Resource_00abx")])

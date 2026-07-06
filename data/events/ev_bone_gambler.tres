@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_win"]
+script = ExtResource("3")
+weight = 0.6
+result_text = "주사위가 맞아떨어졌다! 판돈이 두 배로."
+gold_delta = 40
+
+[sub_resource type="Resource" id="o_lose"]
+script = ExtResource("3")
+weight = 0.4
+result_text = "뼈 주사위가 배신했다. 판돈을 잃었다."
+gold_delta = -40
+
+[sub_resource type="Resource" id="c_bet"]
+script = ExtResource("2")
+text = "40골드를 건다 (60% +40 / 40% -40)"
+conditions = {
+"min_gold": 40
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_win"), SubResource("o_lose")])
+
+[sub_resource type="Resource" id="o_pass"]
+script = ExtResource("3")
+result_text = "도박꾼을 지나쳤다."
+
+[sub_resource type="Resource" id="c_pass"]
+script = ExtResource("2")
+text = "그만둔다"
+outcomes = Array[ExtResource("3")]([SubResource("o_pass")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_bone_gambler"
+title = "뼈다귀 도박꾼"
+description = "해골 가면을 쓴 자가 뼈 주사위를 굴리며 씩 웃는다. \"운을 시험해보지 않겠나?\""
+choices = Array[ExtResource("2")]([SubResource("c_bet"), SubResource("c_pass")])
+weight = 1.0

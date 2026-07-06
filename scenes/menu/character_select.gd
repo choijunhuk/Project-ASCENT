@@ -1,0 +1,77 @@
+extends Control
+## CharacterSelect — Database 의 CharacterData 목록을 순회해 표시하고, 선택 시 전투를 시작한다.
+## 캐릭터를 하드코딩하지 않는다 (두 번째 캐릭터 추가 = .tres 추가만으로 목록에 반영).
+## 8단계에서는 맵/런 흐름 전(10~11단계)이라 선택 즉시 데모 전투로 진입한다.
+
+var _selected_id: StringName = &""
+var _detail_label: Label
+var _start_button: Button
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var root := VBoxContainer.new()
+	root.set_anchors_preset(Control.PRESET_CENTER)
+	root.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	root.grow_vertical = Control.GROW_DIRECTION_BOTH
+	root.alignment = BoxContainer.ALIGNMENT_CENTER
+	root.add_theme_constant_override("separation", 16)
+	add_child(root)
+
+	var title := Label.new()
+	title.text = "캐릭터 선택"
+	title.add_theme_font_size_override("font_size", 36)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(title)
+
+	var list := HBoxContainer.new()
+	list.alignment = BoxContainer.ALIGNMENT_CENTER
+	list.add_theme_constant_override("separation", 12)
+	root.add_child(list)
+
+	var characters: Array[Resource] = Database.get_all(&"characters")
+	for res: Resource in characters:
+		var ch := res as CharacterData
+		var button := Button.new()
+		button.text = ch.display_name
+		button.custom_minimum_size = Vector2(180, 60)
+		button.pressed.connect(_on_character_chosen.bind(ch))
+		list.add_child(button)
+
+	_detail_label = Label.new()
+	_detail_label.add_theme_font_size_override("font_size", 15)
+	_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail_label.custom_minimum_size = Vector2(560, 80)
+	_detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(_detail_label)
+
+	_start_button = Button.new()
+	_start_button.text = "모험 시작"
+	_start_button.custom_minimum_size = Vector2(220, 52)
+	_start_button.disabled = true
+	_start_button.pressed.connect(_on_start_pressed)
+	root.add_child(_start_button)
+
+	var back := Button.new()
+	back.text = "뒤로"
+	back.pressed.connect(func() -> void: SceneLoader.change_screen(Screens.MAIN_MENU))
+	root.add_child(back)
+
+	if not characters.is_empty():
+		_on_character_chosen(characters[0] as CharacterData)
+
+
+func _on_character_chosen(ch: CharacterData) -> void:
+	_selected_id = ch.id
+	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장" % [
+		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size()]
+	_start_button.disabled = false
+
+
+func _on_start_pressed() -> void:
+	if _selected_id == &"":
+		return
+	# 런을 시작해 캐릭터 시작 덱/체력/유물을 RunState 에 채운 뒤 맵으로 진입한다.
+	var character: CharacterData = Database.get_entry(&"characters", _selected_id) as CharacterData
+	RunManager.start_run_from_character(character)
+	SceneLoader.change_screen(Screens.RUN_MAP)

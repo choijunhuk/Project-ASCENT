@@ -1,0 +1,33 @@
+; Engine configuration file.
+; Project ASCENT — 덱빌딩 로그라이크 (Godot 4.x)
+
+config_version=5
+
+[application]
+
+config/name="Project ASCENT"
+config/version="0.1.0-demo"
+run/main_scene="res://scenes/main/Main.tscn"
+config/features=PackedStringArray("4.5")
+
+[autoload]
+
+EventBus="*res://autoload/event_bus.gd"
+Database="*res://autoload/database.gd"
+GameManager="*res://autoload/game_manager.gd"
+RunManager="*res://autoload/run_manager.gd"
+SceneLoader="*res://autoload/scene_loader.gd"
+AudioManager="*res://autoload/audio_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

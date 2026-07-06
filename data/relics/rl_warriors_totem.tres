@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_nllky"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_xy3eu"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_hpomx"]
+
+[sub_resource type="Resource" id="Resource_efm6o"]
+script = ExtResource("3_hpomx")
+effect_type = 5
+amount = 2
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_bygto"]
+script = ExtResource("2_xy3eu")
+effects = Array[ExtResource("3_hpomx")]([SubResource("Resource_efm6o")])
+
+[resource]
+script = ExtResource("1_nllky")
+id = &"rl_warriors_totem"
+display_name = "전사의 토템"
+description = "전투 시작 시 완력을 2 얻는다."
+rarity = 1
+triggers = Array[ExtResource("2_xy3eu")]([SubResource("Resource_bygto")])

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_fa05f"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_mewmy"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_4adhr"]
+
+[sub_resource type="Resource" id="Resource_rn0ic"]
+script = ExtResource("3_4adhr")
+effect_type = 15
+amount = 15
+
+[sub_resource type="Resource" id="Resource_alp86"]
+script = ExtResource("2_mewmy")
+timing = 11
+effects = Array[ExtResource("3_4adhr")]([SubResource("Resource_rn0ic")])
+
+[resource]
+script = ExtResource("1_fa05f")
+id = &"rl_gilded_chalice"
+display_name = "도금 성배"
+description = "전투에서 승리하면 골드를 15 얻는다."
+rarity = 3
+triggers = Array[ExtResource("2_mewmy")]([SubResource("Resource_alp86")])

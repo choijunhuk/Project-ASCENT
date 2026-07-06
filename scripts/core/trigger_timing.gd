@@ -1,0 +1,25 @@
+class_name TriggerTiming
+extends RefCounted
+## TriggerTiming — 유물/상태이상/효과가 공유하는 발동 타이밍 정의.
+## EffectResolver(6단계)와 RelicManager(13단계)가 이 타이밍으로 훅을 발화한다.
+
+enum Timing {
+	ON_RUN_START,
+	ON_BATTLE_START,
+	ON_TURN_START,
+	ON_TURN_END,
+	BEFORE_CARD_PLAYED,
+	AFTER_CARD_PLAYED,
+	BEFORE_DAMAGE_DEALT,
+	AFTER_DAMAGE_DEALT,
+	BEFORE_DAMAGE_TAKEN,
+	AFTER_DAMAGE_TAKEN,
+	ON_ENEMY_KILLED,
+	ON_BATTLE_WON,
+	ON_CARD_DRAWN,
+	ON_CARD_EXHAUSTED,
+	ON_SHUFFLE,
+	ON_REWARD_CLAIMED,
+	ON_SHOP_ENTERED,
+	ON_REST_USED,
+}

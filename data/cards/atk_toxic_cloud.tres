@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_cop2x"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_kn526"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_sv8jr"]
+[ext_resource type="Resource" path="res://data/cards/atk_toxic_cloud_up.tres" id="4_6mrv2"]
+
+[sub_resource type="Resource" id="Resource_akiof"]
+script = ExtResource("3_sv8jr")
+status_id = &"st_toxin"
+stacks = 3
+
+[resource]
+script = ExtResource("2_kn526")
+id = &"atk_toxic_cloud"
+display_name = "독무"
+description = "모든 적에게 맹독 {magic}."
+rarity = 2
+target_type = 1
+upgraded_version = ExtResource("4_6mrv2")
+magic_number = 3
+status_effects = Array[ExtResource("3_sv8jr")]([SubResource("Resource_akiof")])
+tags = Array[StringName]([&"aoe", &"poison"])
+sound_key = &"sfx_card"

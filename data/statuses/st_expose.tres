@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"st_expose"
+display_name = "노출"
+description = "받는 피해가 50% 증가한다. ({stacks}턴)"
+is_debuff = true
+stack_behavior = 1
+decay = 0
+modifiers = {
+"damage_taken_mult": 1.5
+}

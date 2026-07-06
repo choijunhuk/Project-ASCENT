@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_rdv4y"]
+[ext_resource type="Resource" path="res://data/cards/atk_venom_jab.tres" id="2_4wdwe"]
+[ext_resource type="Resource" path="res://data/cards/atk_toxic_cloud.tres" id="3_47d23"]
+[ext_resource type="Resource" path="res://data/cards/atk_hamstring.tres" id="4_01d8e"]
+[ext_resource type="Resource" path="res://data/cards/atk_jab.tres" id="5_ovfar"]
+[ext_resource type="Resource" path="res://data/cards/atk_flurry.tres" id="6_7kolx"]
+[ext_resource type="Resource" path="res://data/cards/skl_disarm.tres" id="7_644y3"]
+[ext_resource type="Resource" path="res://data/cards/skl_nimble.tres" id="8_gyms0"]
+[ext_resource type="Resource" path="res://data/cards/skl_adrenaline.tres" id="9_ai57v"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="10_uiscy"]
+[ext_resource type="Script" path="res://resources/character_data.gd" id="11_3swjt"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="12_k2hi4"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="13_eoygo"]
+[ext_resource type="Resource" path="res://data/relics/rl_traveler_flask.tres" id="14_ky5np"]
+
+[resource]
+script = ExtResource("11_3swjt")
+id = &"ch_venom_agent"
+display_name = "독칼 밀정"
+description = "그림자에서 움직이는 암살자. 독과 상처를 누적시켜 강적을 서서히 무너뜨린다."
+play_style_summary = "독·상태이상을 쌓아 지속 피해로 승부하는 소모전형"
+max_hp = 58
+starting_deck = Array[ExtResource("1_rdv4y")]([ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("2_4wdwe"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("8_gyms0")])
+starting_relics = Array[ExtResource("13_eoygo")]([ExtResource("14_ky5np")])
+card_pool = Array[ExtResource("1_rdv4y")]([ExtResource("2_4wdwe"), ExtResource("3_47d23"), ExtResource("4_01d8e"), ExtResource("5_ovfar"), ExtResource("6_7kolx"), ExtResource("7_644y3"), ExtResource("8_gyms0"), ExtResource("9_ai57v"), ExtResource("10_uiscy")])

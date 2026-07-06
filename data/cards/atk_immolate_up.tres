@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_m440d"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_y6vut"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_uve0l"]
+
+[sub_resource type="Resource" id="Resource_urg4o"]
+script = ExtResource("1_m440d")
+amount = 10
+
+[sub_resource type="Resource" id="Resource_ruabq"]
+script = ExtResource("3_uve0l")
+status_id = &"st_burn"
+stacks = 4
+
+[resource]
+script = ExtResource("2_y6vut")
+id = &"atk_immolate_up"
+display_name = "화형+"
+description = "적에게 {damage} 피해. 화상 {magic}."
+cost = 2
+rarity = 3
+effects = Array[ExtResource("1_m440d")]([SubResource("Resource_urg4o")])
+is_upgrade_variant = true
+damage = 10
+magic_number = 4
+status_effects = Array[ExtResource("3_uve0l")]([SubResource("Resource_ruabq")])
+sound_key = &"sfx_card"

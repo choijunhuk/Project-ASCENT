@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/status_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"st_might"
+display_name = "완력"
+description = "공격으로 주는 피해가 스택당 1 증가한다. (현재 {stacks})"
+is_debuff = false
+stack_behavior = 0
+decay = 2
+modifiers = {
+"attack_damage_flat": 1
+}

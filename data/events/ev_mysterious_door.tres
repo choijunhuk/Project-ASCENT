@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_enter"]
+script = ExtResource("3")
+result_text = "문 너머는 은밀한 거래소였다."
+transition = &"shop"
+
+[sub_resource type="Resource" id="c_enter"]
+script = ExtResource("2")
+text = "문을 연다 (상점)"
+outcomes = Array[ExtResource("3")]([SubResource("o_enter")])
+
+[sub_resource type="Resource" id="o_ignore"]
+script = ExtResource("3")
+result_text = "왠지 불길해 지나쳤다."
+
+[sub_resource type="Resource" id="c_ignore"]
+script = ExtResource("2")
+text = "지나친다"
+outcomes = Array[ExtResource("3")]([SubResource("o_ignore")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_mysterious_door"
+title = "수상한 문"
+description = "벽에 어울리지 않는 붉은 문이 하나 나 있다. 문틈으로 촛불이 새어 나온다."
+choices = Array[ExtResource("2")]([SubResource("c_enter"), SubResource("c_ignore")])
+weight = 1.0

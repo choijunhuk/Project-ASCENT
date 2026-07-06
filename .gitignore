@@ -1,0 +1,17 @@
+# Godot 4
+.godot/
+*.translation
+export_presets.cfg.secret
+
+# Build 산출물 (배포용 빌드는 커밋하지 않는다)
+build/
+dist/
+*.pck
+*.zip
+
+# Editor/OS
+*.tmp
+.DS_Store
+
+# 스크린샷 캡처 작업 디렉터리 (docs/screenshots 에 큐레이션본 커밋)
+/screenshots/

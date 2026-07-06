@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_4wcs1"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_15fur"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_y005f"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_o3wra"]
+
+[sub_resource type="Resource" id="Resource_d2a01"]
+script = ExtResource("1_4wcs1")
+pattern_type = 2
+
+[sub_resource type="Resource" id="Resource_gji56"]
+script = ExtResource("3_y005f")
+effect_type = 5
+amount = 2
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_n6oym"]
+script = ExtResource("2_15fur")
+id = &"mv_wail"
+display_name = "울부짖기"
+intent_type = 3
+effects = Array[ExtResource("3_y005f")]([SubResource("Resource_gji56")])
+conditions = {
+"turn_eq": 1
+}
+
+[sub_resource type="Resource" id="Resource_8hcre"]
+script = ExtResource("3_y005f")
+amount = 7
+
+[sub_resource type="Resource" id="Resource_pdufb"]
+script = ExtResource("2_15fur")
+id = &"mv_rake"
+display_name = "긁기"
+intent_value = 7
+effects = Array[ExtResource("3_y005f")]([SubResource("Resource_8hcre")])
+weight = 2.0
+
+[resource]
+script = ExtResource("4_o3wra")
+id = &"en_shrieker"
+display_name = "비명지르는 자"
+min_hp = 15
+max_hp = 19
+max_act = 1
+ai_pattern = SubResource("Resource_d2a01")
+moves = Array[ExtResource("2_15fur")]([SubResource("Resource_n6oym"), SubResource("Resource_pdufb")])

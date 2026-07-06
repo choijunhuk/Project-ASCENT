@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RewardConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/reward_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"reward_config"
+gold_normal_min = 10
+gold_normal_max = 20
+gold_elite_min = 25
+gold_elite_max = 35
+gold_boss_min = 40
+gold_boss_max = 60
+card_choice_count = 3
+weight_common = 0.62
+weight_uncommon = 0.3
+weight_rare = 0.08
+rare_pity_increment = 0.04

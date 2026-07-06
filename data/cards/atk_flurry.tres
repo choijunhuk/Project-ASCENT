@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_l7830"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_dpumx"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_cipgl"]
+[ext_resource type="Resource" path="res://data/cards/atk_flurry_up.tres" id="4_epgvf"]
+
+[sub_resource type="Resource" id="Resource_6p1ml"]
+script = ExtResource("1_l7830")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_c0je3"]
+script = ExtResource("1_l7830")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_kd6uf"]
+script = ExtResource("1_l7830")
+amount = 3
+
+[resource]
+script = ExtResource("2_dpumx")
+id = &"atk_flurry"
+display_name = "연격"
+description = "적에게 3연속 {damage} 피해."
+rarity = 2
+effects = Array[ExtResource("1_l7830")]([SubResource("Resource_6p1ml"), SubResource("Resource_c0je3"), SubResource("Resource_kd6uf")])
+upgraded_version = ExtResource("4_epgvf")
+damage = 3
+sound_key = &"sfx_card"

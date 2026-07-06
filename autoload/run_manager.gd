@@ -1,0 +1,108 @@
+extends Node
+## RunManager — 현재 런(RunState)의 보유·수명 관리.
+## RunState는 순수 클래스이므로, 전역 시그널(EventBus) 중계는 여기서 담당한다.
+
+var run_state: RunState = null
+var relic_manager: RelicManager = null
+
+
+func has_active_run() -> bool:
+	return run_state != null and not run_state.is_dead()
+
+
+## 새 런 시작 (기본 수치). 테스트/디버그용.
+func start_new_run(character_id: StringName, run_seed: int = 0, max_hp: int = 70, gold: int = 99) -> RunState:
+	run_state = RunState.new(character_id, max_hp, gold, run_seed)
+	_connect_relays(run_state)
+	GameManager.app_mode = GameManager.AppMode.IN_RUN
+	EventBus.run_started.emit(character_id, run_state.run_seed)
+	return run_state
+
+
+## CharacterData 로 런 초기화: 시작 체력/골드/덱(CardInstance)/유물(RelicInstance)을 채운다.
+func start_run_from_character(character: CharacterData, run_seed: int = 0) -> RunState:
+	run_state = RunState.new(character.id, character.max_hp, character.starting_gold, run_seed)
+	for card_data: CardData in character.starting_deck:
+		run_state.deck.append(CardInstance.new(card_data))
+	for relic_data: RelicData in character.starting_relics:
+		run_state.relics.append(RelicInstance.new(relic_data))
+	relic_manager = RelicManager.new(run_state)
+	_connect_relays(run_state)
+	GameManager.app_mode = GameManager.AppMode.IN_RUN
+	EventBus.run_started.emit(character.id, run_state.run_seed)
+	return run_state
+
+
+## 유물 추가 (보상/상점/이벤트 공용). 중복은 무시.
+func add_relic(relic_data: RelicData) -> void:
+	if run_state == null or relic_data == null:
+		return
+	if owned_relic_ids().has(relic_data.id):
+		return
+	run_state.relics.append(RelicInstance.new(relic_data))
+	EventBus.relic_added.emit(relic_data.id)
+
+
+## 현재 캐릭터의 보상/상점 카드 풀. 캐릭터 전용 풀이 충분하면 그것을,
+## 아니면 Database 의 보상 적격 카드 전체를 쓴다 (단일 캐릭터 단계의 편의).
+## TODO(확장): 캐릭터가 늘면 전용 풀 + 무색 풀 분리로 전환.
+func character_card_pool() -> Array:
+	var character: CharacterData = Database.get_entry(&"characters", run_state.character_id) as CharacterData
+	if character != null and character.card_pool.size() > 8:
+		return character.card_pool
+	var pool: Array = []
+	for res: Resource in Database.get_all(&"cards"):
+		var c := res as CardData
+		if c.is_upgrade_variant:
+			continue
+		if c.rarity == CardData.Rarity.STARTER or c.rarity == CardData.Rarity.SPECIAL:
+			continue
+		if c.card_type == CardData.CardType.CURSE or c.card_type == CardData.CardType.STATUS:
+			continue
+		pool.append(c)
+	return pool
+
+
+## 보유 유물 id 목록 (보상 추첨의 중복 제외용).
+func owned_relic_ids() -> Array:
+	if run_state == null:
+		return []
+	var ids: Array = []
+	for relic: Variant in run_state.relics:
+		ids.append(relic.data.id if relic is RelicInstance else relic)
+	return ids
+
+
+## 로드된 RunState 를 현재 런으로 채택: 유물 관리자·맵 재생성·시그널 연결.
+func adopt_loaded_run(loaded: RunState) -> void:
+	run_state = loaded
+	relic_manager = RelicManager.new(run_state)
+	_regenerate_map()
+	_connect_relays(run_state)
+	GameManager.app_mode = GameManager.AppMode.IN_RUN
+
+
+## (run_seed, act) 로 맵 재생성 — 저장에는 맵 구조가 없다.
+func _regenerate_map() -> void:
+	var config: MapConfig = Database.get_entry(&"balance", &"map_config") as MapConfig
+	if config == null:
+		config = MapConfig.new()
+	var seed: int = MapGenerator.derive_map_seed(run_state.run_seed, run_state.act)
+	run_state.map_data = MapGenerator.generate(seed, config, run_state.act)
+
+
+func end_run(victory: bool) -> void:
+	GameManager.app_mode = GameManager.AppMode.RESULT
+	EventBus.run_ended.emit(victory)
+	run_state = null
+	relic_manager = null
+	SaveManager.delete_run_save()
+
+
+func _connect_relays(state: RunState) -> void:
+	state.hp_changed.connect(func(current: int, max_hp: int, delta: int) -> void:
+		EventBus.player_hp_changed.emit(current, max_hp, delta))
+	state.gold_changed.connect(func(current: int, delta: int) -> void:
+		EventBus.gold_changed.emit(current, delta))
+	state.deck_changed.connect(func() -> void:
+		EventBus.deck_changed.emit())

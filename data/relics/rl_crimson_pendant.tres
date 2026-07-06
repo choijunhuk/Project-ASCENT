@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3"]
+
+[sub_resource type="Resource" id="eff"]
+script = ExtResource("3")
+effect_type = 10
+amount = 2
+
+[sub_resource type="Resource" id="trg"]
+script = ExtResource("2")
+timing = 10
+effects = Array[ExtResource("3")]([SubResource("eff")])
+
+[resource]
+script = ExtResource("1")
+id = &"rl_crimson_pendant"
+display_name = "진홍 부적"
+description = "적을 처치할 때마다 체력을 2 회복한다."
+rarity = 1
+triggers = Array[ExtResource("2")]([SubResource("trg")])

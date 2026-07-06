@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_piaqx"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_t26mr"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_182ve"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_i0a81"]
+
+[sub_resource type="Resource" id="Resource_g6q3f"]
+script = ExtResource("1_piaqx")
+pattern_type = 0
+sequence = Array[StringName]([&"mv_singe", &"mv_singe", &"mv_flare"])
+
+[sub_resource type="Resource" id="Resource_qlo38"]
+script = ExtResource("3_182ve")
+amount = 4
+
+[sub_resource type="Resource" id="Resource_pvsdb"]
+script = ExtResource("3_182ve")
+effect_type = 5
+amount = 1
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_leuv5"]
+script = ExtResource("2_t26mr")
+id = &"mv_singe"
+display_name = "그을리기"
+intent_value = 4
+effects = Array[ExtResource("3_182ve")]([SubResource("Resource_qlo38"), SubResource("Resource_pvsdb")])
+
+[sub_resource type="Resource" id="Resource_emgxq"]
+script = ExtResource("3_182ve")
+effect_type = 5
+amount = 3
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_6qb1v"]
+script = ExtResource("2_t26mr")
+id = &"mv_flare"
+display_name = "발화"
+intent_type = 3
+effects = Array[ExtResource("3_182ve")]([SubResource("Resource_emgxq")])
+
+[resource]
+script = ExtResource("4_i0a81")
+id = &"en_ember_moth"
+display_name = "불나방"
+min_hp = 11
+max_hp = 14
+max_act = 1
+ai_pattern = SubResource("Resource_g6q3f")
+moves = Array[ExtResource("2_t26mr")]([SubResource("Resource_leuv5"), SubResource("Resource_6qb1v")])

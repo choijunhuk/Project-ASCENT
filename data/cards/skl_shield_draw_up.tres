@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_6wmq4"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ldj44"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_e7bkb"]
+
+[sub_resource type="Resource" id="Resource_17nf0"]
+script = ExtResource("1_6wmq4")
+effect_type = 2
+amount = 7
+
+[sub_resource type="Resource" id="Resource_aqc4e"]
+script = ExtResource("1_6wmq4")
+effect_type = 3
+amount = 2
+
+[resource]
+script = ExtResource("2_ldj44")
+id = &"skl_shield_draw_up"
+display_name = "방패 태세+"
+description = "방어도 {block}. 카드 {draw}장 드로우."
+card_type = 1
+target_type = 2
+effects = Array[ExtResource("1_6wmq4")]([SubResource("Resource_17nf0"), SubResource("Resource_aqc4e")])
+is_upgrade_variant = true
+block = 7
+draw_amount = 2
+sound_key = &"sfx_card"

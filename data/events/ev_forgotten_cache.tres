@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_good"]
+script = ExtResource("3")
+weight = 0.7
+result_text = "먼지 속에서 오래된 유물을 발견했다!"
+add_relic_id = &"rl_traveler_flask"
+
+[sub_resource type="Resource" id="o_bad"]
+script = ExtResource("3")
+weight = 0.3
+result_text = "함정이었다! 날붙이가 튀어나와 손을 벤다. (체력 -8)"
+hp_delta = -8
+
+[sub_resource type="Resource" id="c_open"]
+script = ExtResource("2")
+text = "보관함을 연다 (70% 유물 / 30% 체력 -8)"
+outcomes = Array[ExtResource("3")]([SubResource("o_good"), SubResource("o_bad")])
+
+[sub_resource type="Resource" id="o_skip"]
+script = ExtResource("3")
+result_text = "위험해 보여 손대지 않았다."
+
+[sub_resource type="Resource" id="c_skip"]
+script = ExtResource("2")
+text = "건드리지 않는다"
+outcomes = Array[ExtResource("3")]([SubResource("o_skip")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_forgotten_cache"
+title = "잊혀진 보관함"
+description = "벽 틈에 낡은 철제 보관함이 박혀 있다. 자물쇠는 이미 삭아 있다."
+choices = Array[ExtResource("2")]([SubResource("c_open"), SubResource("c_skip")])
+weight = 1.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_2bywh"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_7f2bd"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_avavy"]
+[ext_resource type="Resource" path="res://data/cards/skl_brace_up.tres" id="4_wqspk"]
+
+[sub_resource type="Resource" id="Resource_6f77w"]
+script = ExtResource("1_2bywh")
+effect_type = 2
+amount = 8
+
+[resource]
+script = ExtResource("2_7f2bd")
+id = &"skl_brace"
+display_name = "대비"
+description = "방어도 {block}."
+card_type = 1
+target_type = 2
+effects = Array[ExtResource("1_2bywh")]([SubResource("Resource_6f77w")])
+upgraded_version = ExtResource("4_wqspk")
+block = 8
+sound_key = &"sfx_card"

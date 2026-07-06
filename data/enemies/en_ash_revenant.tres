@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_iot4r"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_310oy"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_qs2tf"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_b37ca"]
+
+[sub_resource type="Resource" id="Resource_3fk2m"]
+script = ExtResource("1_iot4r")
+
+[sub_resource type="Resource" id="Resource_ec7ps"]
+script = ExtResource("3_qs2tf")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_h5n7d"]
+script = ExtResource("3_qs2tf")
+effect_type = 5
+amount = 2
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_4q1bb"]
+script = ExtResource("2_310oy")
+id = &"mv_cinder"
+display_name = "불씨 흩기"
+intent_value = 8
+effects = Array[ExtResource("3_qs2tf")]([SubResource("Resource_ec7ps"), SubResource("Resource_h5n7d")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_8apgd"]
+script = ExtResource("3_qs2tf")
+effect_type = 5
+amount = 4
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_dn1v5"]
+script = ExtResource("2_310oy")
+id = &"mv_immolate"
+display_name = "자기 연소"
+intent_type = 3
+effects = Array[ExtResource("3_qs2tf")]([SubResource("Resource_8apgd")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_b37ca")
+id = &"en_ash_revenant"
+display_name = "잿빛 망령"
+min_hp = 28
+max_hp = 33
+min_act = 3
+max_act = 3
+ai_pattern = SubResource("Resource_3fk2m")
+moves = Array[ExtResource("2_310oy")]([SubResource("Resource_4q1bb"), SubResource("Resource_dn1v5")])

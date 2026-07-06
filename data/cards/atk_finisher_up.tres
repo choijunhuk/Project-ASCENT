@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_2lqhd"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_xans4"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_vohgr"]
+
+[sub_resource type="Resource" id="Resource_c1w1e"]
+script = ExtResource("1_2lqhd")
+amount = 14
+
+[sub_resource type="Resource" id="Resource_ys0f3"]
+script = ExtResource("1_2lqhd")
+effect_type = 4
+amount = 1
+
+[resource]
+script = ExtResource("2_xans4")
+id = &"atk_finisher_up"
+display_name = "마무리 일격+"
+description = "적에게 {damage} 피해. 에너지 1."
+cost = 2
+rarity = 3
+effects = Array[ExtResource("1_2lqhd")]([SubResource("Resource_c1w1e"), SubResource("Resource_ys0f3")])
+is_upgrade_variant = true
+damage = 14
+sound_key = &"sfx_card"

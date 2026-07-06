@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_4ndmi"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_fi7e7"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_3m2o1"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_8ew86"]
+
+[sub_resource type="Resource" id="Resource_eo8rc"]
+script = ExtResource("1_4ndmi")
+pattern_type = 0
+sequence = Array[StringName]([&"mv_guard", &"mv_slam"])
+
+[sub_resource type="Resource" id="Resource_xbe0y"]
+script = ExtResource("3_3m2o1")
+effect_type = 2
+amount = 10
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_234fw"]
+script = ExtResource("2_fi7e7")
+id = &"mv_guard"
+display_name = "방벽"
+intent_type = 1
+intent_value = 10
+effects = Array[ExtResource("3_3m2o1")]([SubResource("Resource_xbe0y")])
+
+[sub_resource type="Resource" id="Resource_sdek3"]
+script = ExtResource("3_3m2o1")
+amount = 10
+
+[sub_resource type="Resource" id="Resource_4emo5"]
+script = ExtResource("2_fi7e7")
+id = &"mv_slam"
+display_name = "짓뭉개기"
+intent_value = 10
+effects = Array[ExtResource("3_3m2o1")]([SubResource("Resource_sdek3")])
+
+[resource]
+script = ExtResource("4_8ew86")
+id = &"en_stone_sentinel"
+display_name = "돌 파수병"
+min_hp = 22
+max_hp = 26
+min_act = 2
+max_act = 2
+ai_pattern = SubResource("Resource_eo8rc")
+moves = Array[ExtResource("2_fi7e7")]([SubResource("Resource_234fw"), SubResource("Resource_4emo5")])

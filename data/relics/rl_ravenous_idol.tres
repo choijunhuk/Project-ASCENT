@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_jgvfi"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_tuub0"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_mj543"]
+
+[sub_resource type="Resource" id="Resource_p17hg"]
+script = ExtResource("3_mj543")
+effect_type = 3
+amount = 1
+
+[sub_resource type="Resource" id="Resource_s5ql1"]
+script = ExtResource("2_tuub0")
+timing = 10
+effects = Array[ExtResource("3_mj543")]([SubResource("Resource_p17hg")])
+
+[resource]
+script = ExtResource("1_jgvfi")
+id = &"rl_ravenous_idol"
+display_name = "탐욕의 우상"
+description = "적을 처치할 때마다 카드를 1장 뽑는다."
+rarity = 1
+triggers = Array[ExtResource("2_tuub0")]([SubResource("Resource_s5ql1")])

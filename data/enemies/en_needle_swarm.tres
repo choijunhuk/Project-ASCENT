@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_ipo2f"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_chqvu"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_v8c3p"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_cwbbc"]
+
+[sub_resource type="Resource" id="Resource_rjfm7"]
+script = ExtResource("1_ipo2f")
+
+[sub_resource type="Resource" id="Resource_17vrq"]
+script = ExtResource("3_v8c3p")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_eid11"]
+script = ExtResource("3_v8c3p")
+amount = 3
+
+[sub_resource type="Resource" id="Resource_vyn5h"]
+script = ExtResource("2_chqvu")
+id = &"mv_prick"
+display_name = "찌르기"
+intent_value = 3
+effects = Array[ExtResource("3_v8c3p")]([SubResource("Resource_17vrq"), SubResource("Resource_eid11")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_e3kvd"]
+script = ExtResource("3_v8c3p")
+effect_type = 5
+amount = 1
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_xodhs"]
+script = ExtResource("2_chqvu")
+id = &"mv_regroup"
+display_name = "재집결"
+intent_type = 2
+effects = Array[ExtResource("3_v8c3p")]([SubResource("Resource_e3kvd")])
+max_consecutive = 2
+
+[resource]
+script = ExtResource("4_cwbbc")
+id = &"en_needle_swarm"
+display_name = "바늘 무리"
+min_hp = 12
+max_hp = 15
+min_act = 2
+max_act = 2
+ai_pattern = SubResource("Resource_rjfm7")
+moves = Array[ExtResource("2_chqvu")]([SubResource("Resource_vyn5h"), SubResource("Resource_xodhs")])

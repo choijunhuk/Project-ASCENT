@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_2is6j"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_jitvt"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_2veq2"]
+[ext_resource type="Resource" path="res://data/cards/skl_second_wind_up.tres" id="4_eohf2"]
+
+[sub_resource type="Resource" id="Resource_avyou"]
+script = ExtResource("1_2is6j")
+effect_type = 10
+amount = 6
+
+[resource]
+script = ExtResource("2_jitvt")
+id = &"skl_second_wind"
+display_name = "재정비"
+description = "체력 6 회복."
+card_type = 1
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_2is6j")]([SubResource("Resource_avyou")])
+upgraded_version = ExtResource("4_eohf2")
+exhaust = true
+sound_key = &"sfx_card"

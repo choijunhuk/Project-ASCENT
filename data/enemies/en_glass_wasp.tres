@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_03w5a"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_j50sr"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_ns6fc"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_057w4"]
+
+[sub_resource type="Resource" id="Resource_i3xgd"]
+script = ExtResource("1_03w5a")
+
+[sub_resource type="Resource" id="Resource_svbhj"]
+script = ExtResource("3_ns6fc")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_w7agk"]
+script = ExtResource("3_ns6fc")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_1psya"]
+script = ExtResource("2_j50sr")
+id = &"mv_dart"
+display_name = "쏘기"
+intent_value = 5
+effects = Array[ExtResource("3_ns6fc")]([SubResource("Resource_svbhj"), SubResource("Resource_w7agk")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_pqy0w"]
+script = ExtResource("3_ns6fc")
+effect_type = 5
+amount = 2
+status_id = &"st_agility"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_5ec2u"]
+script = ExtResource("2_j50sr")
+id = &"mv_hone"
+display_name = "날 세우기"
+intent_type = 2
+effects = Array[ExtResource("3_ns6fc")]([SubResource("Resource_pqy0w")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_057w4")
+id = &"en_glass_wasp"
+display_name = "유리 말벌"
+min_hp = 20
+max_hp = 24
+min_act = 2
+max_act = 2
+ai_pattern = SubResource("Resource_i3xgd")
+moves = Array[ExtResource("2_j50sr")]([SubResource("Resource_1psya"), SubResource("Resource_5ec2u")])

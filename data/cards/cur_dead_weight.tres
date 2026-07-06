@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cur_dead_weight"
+display_name = "묵은 짐"
+description = "쓸 수 없다. 덱에 남아 손을 무겁게 한다."
+cost = 1
+card_type = 4
+rarity = 4
+target_type = 3
+damage = 0
+block = 0

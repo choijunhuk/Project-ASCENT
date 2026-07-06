@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_ci1hc"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_gq0pn"]
+
+[resource]
+script = ExtResource("1_ci1hc")
+id = &"rl_cruel_spur"
+display_name = "잔혹한 박차"
+description = "모든 공격 피해가 1 증가한다."
+modifiers = {
+"attack_damage_flat": 1
+}
