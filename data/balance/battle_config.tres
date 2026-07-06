@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BattleConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/battle_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"battle_config"
+base_energy = 3
+draw_per_turn = 5
+max_hand_size = 10
+max_enemies = 5

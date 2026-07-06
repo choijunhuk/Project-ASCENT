@@ -337,7 +337,7 @@ StatusInstance는 소유자(플레이어/적)별 목록으로 관리하고, 같�
 2. **핵심 데이터 구조**: RunState, RNGService, Database 로더. DoD: 테스트에서 RunState 생성·수정 가능. ✅ (2026-07-05 완료)
 3. **카드 Resource 구조**: CardData/CardInstance/EffectData 클래스 + 샘플 카드 5종(.tres). DoD: Database에서 카드 조회, 설명 치환 렌더 함수 테스트 통과. ✅ (2026-07-06 완료)
 4. **캐릭터·적·유물·상태이상 데이터 구조**: 각 Resource 클래스 + 샘플 데이터(캐릭터 1, 적 3, 유물 3, 상태이상 5). DoD: 전부 Database 로드 성공. ✅ (2026-07-06 완료)
-5. **전투 엔진 프로토타입**: BattleEngine 상태 머신, 턴 진행, 승패 판정 — UI 없이 테스트로만 구동. DoD: 스크립트로 전투 1판 시뮬레이션 통과.
+5. **전투 엔진 프로토타입**: BattleEngine 상태 머신, 턴 진행, 승패 판정 — UI 없이 테스트로만 구동. DoD: 스크립트로 전투 1판 시뮬레이션 통과. ✅ (2026-07-06 완료 — Effect 실행 구조를 6단계에서 앞당겨 기반만 구축, 피해 보정 파이프라인은 6단계)
 6. **카드 사용·효과 처리**: EffectResolver, TargetResolver, DamageCalculator, 기본 효과 10종. DoD: 효과 조합 카드가 테스트에서 정확히 동작.
 7. **적 AI·의도**: IntentSelector 4종 + 의도 사전 계산. DoD: 패턴별 의도 선정 테스트 통과.
 8. **기본 전투 UI**: BattleScene, CardView, EnemyView, PlayerPanel — 플레이스홀더 아트로 실제 플레이 가능. DoD: 마우스로 전투 1판 완주.
