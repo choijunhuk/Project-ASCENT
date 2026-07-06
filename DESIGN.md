@@ -346,7 +346,7 @@ StatusInstance는 소유자(플레이어/적)별 목록으로 관리하고, 같�
 **[알파: 10~15단계 — "런이 돌아간다"]**
 10. **보상 시스템**: 보상 추첨기 + RewardScreen. DoD: 승리→보상→덱 반영. ✅ (2026-07-06 완료 — RewardGenerator(골드/카드 3택1 희귀도 가중+pity/유물) + RewardScreen, 런 흐름 연결)
 11. **맵 시스템**: MapGenerator + RunMap. DoD: 시드 고정 시 동일 맵, 보스까지 경로 보장. ✅ (2026-07-06 완료 — 경로 워킹 생성, 도달성 보장, 배치 규칙 데이터화, RunMap 이동·복귀 흐름)
-12. **이벤트/상점/휴식**: 3개 화면 + 샘플 이벤트 5종. DoD: 노드 타입별 진입·복귀 정상.
+12. **이벤트/상점/휴식**: 3개 화면 + 샘플 이벤트 5종. DoD: 노드 타입별 진입·복귀 정상. ✅ (2026-07-06 완료 — EventResolver/ShopGenerator 순수 로직 + 3화면, 맵 노드 라우팅)
 13. **유물 발동 시스템**: RelicManager 훅 연결 + 유물 8종. DoD: 타이밍 테스트 통과.
 14. **저장/불러오기**: JSON 직렬화, 자동 저장, 이어하기. DoD: 저장→재시작→로드 라운드트립 테스트 통과.
 15. **디버그 패널·테스트 도구**: DebugPanel 전 기능. DoD: 시드 고정 재현 플레이 가능.
@@ -406,3 +406,4 @@ godot --headless --path . --script res://tests/test_runner.gd
 |---|---|---|---|
 | 1 | 2026-07-05 | 테스트 프레임워크를 자체 경량 러너로 확정 | 개발 환경에서 GUT 애드온(GitHub 배포) 획득 불가. 러너는 `tests/test_runner.gd`(SceneTree 스크립트) + `tests/test_case.gd`(assert 헬퍼) 구성 |
 | 2 | 2026-07-05 | 개발 기준 엔진 버전 4.5.2-stable | 개발 환경에서 획득 가능한 최소 안정판. 4.3+ 요구 충족 |
+| 3 | 2026-07-06 | 이벤트 결과(EventOutcomeData)를 EffectData 재사용 대신 명시 필드로 구현 | 전투 효과(EffectData)는 대부분 BattleEngine 컨텍스트가 필요해 런 스코프에 부적합. 명시 필드(hp/gold/카드/유물/전환)가 데이터 주도·테스트 용이. 효과 조합 철학은 유지(EventResolver.apply_outcome 한 곳에 고정) |

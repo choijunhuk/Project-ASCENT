@@ -58,4 +58,5 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 - [x] 9단계: 덱/더미 열람 UI + retain/ethereal/exhaust 표현 — **프로토타입(1~9단계) 완료**
 - [x] 10단계: 보상 시스템 (RewardGenerator + RewardScreen, 승리→보상→덱 반영)
 - [x] 11단계: 맵 시스템 (MapGenerator 시드 결정적 + RunMap 이동, 보스 도달 보장)
-- [ ] 12단계: 이벤트/상점/휴식 화면 (다음)
+- [x] 12단계: 이벤트/상점/휴식 화면 + 샘플 이벤트 5종 (맵 노드 라우팅)
+- [ ] 13단계: 유물 발동 시스템 (RelicManager) (다음)

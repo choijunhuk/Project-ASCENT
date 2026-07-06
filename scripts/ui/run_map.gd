@@ -178,8 +178,13 @@ func _on_node_pressed(node: MapNode) -> void:
 	match node.type:
 		&"battle", &"elite", &"boss":
 			_enter_battle(node)
+		&"event":
+			SceneLoader.change_screen(Screens.EVENT, {"next_screen": Screens.RUN_MAP})
+		&"shop":
+			SceneLoader.change_screen(Screens.SHOP, {"next_screen": Screens.RUN_MAP})
+		&"rest":
+			SceneLoader.change_screen(Screens.REST, {"next_screen": Screens.RUN_MAP})
 		_:
-			# 이벤트/상점/휴식 화면은 12단계에서 구현 — 그때까지는 즉시 통과 처리 후 맵 복귀
 			SceneLoader.change_screen(Screens.RUN_MAP)
 
 

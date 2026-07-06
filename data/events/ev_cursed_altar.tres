@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_take"]
+script = ExtResource("3")
+result_text = "제단의 금화를 챙겼다. 대신 손이 검게 물든다..."
+gold_delta = 75
+add_card_ids = Array[StringName]([&"cur_dead_weight"])
+
+[sub_resource type="Resource" id="c_take"]
+script = ExtResource("2")
+text = "제물을 챙긴다 (골드 +75, 저주 카드 획득)"
+outcomes = Array[ExtResource("3")]([SubResource("o_take")])
+
+[sub_resource type="Resource" id="o_pray"]
+script = ExtResource("3")
+result_text = "조용히 기도를 올렸다. 마음이 차분해진다. (최대 체력 +5)"
+max_hp_delta = 5
+
+[sub_resource type="Resource" id="c_pray"]
+script = ExtResource("2")
+text = "기도를 올린다 (최대 체력 +5)"
+outcomes = Array[ExtResource("3")]([SubResource("o_pray")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_cursed_altar"
+title = "검게 물든 제단"
+description = "무너진 제단 위에 금화가 수북하다. 그러나 그 위로 불길한 그림자가 어른거린다."
+choices = Array[ExtResource("2")]([SubResource("c_take"), SubResource("c_pray")])
+weight = 1.0

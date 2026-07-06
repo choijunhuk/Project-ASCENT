@@ -20,7 +20,7 @@ func _card(id: StringName) -> CardData:
 
 
 func test_database_loads_all_sample_cards() -> void:
-	assert_eq(_index.count(&"cards"), 10, "기본 5종 + 강화판 5종")
+	assert_eq(_index.count(&"cards"), 11, "기본 5종 + 강화판 5종 + 저주 1종")
 	for id: StringName in BASE_CARD_IDS:
 		assert_true(_index.has_entry(&"cards", id), "카드 없음: %s" % id)
 		assert_true(_index.has_entry(&"cards", StringName(String(id) + "_up")), "강화판 없음: %s" % id)
@@ -114,9 +114,13 @@ func test_card_instance_cost_and_save() -> void:
 
 
 func test_upgrade_variants_excluded_flag() -> void:
-	# 보상/상점 추첨 풀(10단계)은 is_upgrade_variant 로 강화판을 제외한다.
+	# 보상/상점 추첨 풀은 강화판(is_upgrade_variant) + 저주/상태 카드를 제외한다.
 	var pool_size: int = 0
 	for card: Resource in _index.get_all(&"cards"):
-		if not (card as CardData).is_upgrade_variant:
-			pool_size += 1
-	assert_eq(pool_size, 5, "추첨 풀 후보는 기본판 5종")
+		var c := card as CardData
+		if c.is_upgrade_variant:
+			continue
+		if c.card_type == CardData.CardType.CURSE or c.card_type == CardData.CardType.STATUS:
+			continue
+		pool_size += 1
+	assert_eq(pool_size, 5, "추첨 풀 후보는 기본판 5종 (강화판/저주 제외)")

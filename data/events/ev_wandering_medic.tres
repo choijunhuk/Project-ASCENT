@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_free"]
+script = ExtResource("3")
+result_text = "의원이 상처를 살펴준다. 체력을 조금 회복했다."
+hp_delta = 8
+
+[sub_resource type="Resource" id="c_free"]
+script = ExtResource("2")
+text = "간단한 치료를 받는다 (체력 +8)"
+outcomes = Array[ExtResource("3")]([SubResource("o_free")])
+
+[sub_resource type="Resource" id="o_pay"]
+script = ExtResource("3")
+result_text = "제대로 된 치료를 받았다. 몸이 한결 가볍다."
+hp_delta = 22
+gold_delta = -30
+
+[sub_resource type="Resource" id="c_pay"]
+script = ExtResource("2")
+text = "정성껏 치료받는다 (골드 -30, 체력 +22)"
+conditions = {
+"min_gold": 30
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_pay")])
+
+[sub_resource type="Resource" id="o_leave"]
+script = ExtResource("3")
+result_text = "발길을 돌렸다."
+
+[sub_resource type="Resource" id="c_leave"]
+script = ExtResource("2")
+text = "그냥 지나간다"
+outcomes = Array[ExtResource("3")]([SubResource("o_leave")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_wandering_medic"
+title = "떠돌이 의원"
+description = "탑 계단참에 낡은 천막을 친 의원이 손짓한다. \"상처가 깊구먼. 봐줄까?\""
+choices = Array[ExtResource("2")]([SubResource("c_free"), SubResource("c_pay"), SubResource("c_leave")])
+weight = 1.0
