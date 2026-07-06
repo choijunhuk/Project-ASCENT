@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_klvnj"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_76gkp"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_d761w"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_4o13y"]
+
+[sub_resource type="Resource" id="Resource_ihuyu"]
+script = ExtResource("1_klvnj")
+pattern_type = 0
+sequence = Array[StringName]([&"mv_aegis", &"mv_purge", &"mv_smite"])
+
+[sub_resource type="Resource" id="Resource_xc8ob"]
+script = ExtResource("3_d761w")
+effect_type = 2
+amount = 18
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_w0i3w"]
+script = ExtResource("2_76gkp")
+id = &"mv_aegis"
+display_name = "결계 전개"
+intent_type = 1
+intent_value = 18
+effects = Array[ExtResource("3_d761w")]([SubResource("Resource_xc8ob")])
+
+[sub_resource type="Resource" id="Resource_s7ssm"]
+script = ExtResource("3_d761w")
+effect_type = 5
+amount = 3
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_vg13q"]
+script = ExtResource("2_76gkp")
+id = &"mv_purge"
+display_name = "정화"
+intent_type = 3
+effects = Array[ExtResource("3_d761w")]([SubResource("Resource_s7ssm")])
+
+[sub_resource type="Resource" id="Resource_068h7"]
+script = ExtResource("3_d761w")
+amount = 18
+
+[sub_resource type="Resource" id="Resource_t84sh"]
+script = ExtResource("2_76gkp")
+id = &"mv_smite"
+display_name = "심판"
+intent_value = 18
+effects = Array[ExtResource("3_d761w")]([SubResource("Resource_068h7")])
+
+[resource]
+script = ExtResource("4_4o13y")
+id = &"en_null_warden"
+display_name = "공허 파수관"
+min_hp = 44
+max_hp = 50
+min_act = 4
+max_act = 4
+ai_pattern = SubResource("Resource_ihuyu")
+moves = Array[ExtResource("2_76gkp")]([SubResource("Resource_w0i3w"), SubResource("Resource_vg13q"), SubResource("Resource_t84sh")])

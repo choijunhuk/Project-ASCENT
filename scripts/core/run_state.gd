@@ -8,7 +8,7 @@ signal gold_changed(current: int, delta: int)
 signal deck_changed()
 
 ## 탑의 마지막 층. 이 층의 보스를 처치하면 런 승리.
-const FINAL_ACT: int = 3
+const FINAL_ACT: int = 4
 
 var run_seed: int = 0
 var character_id: StringName = &""

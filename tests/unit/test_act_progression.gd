@@ -71,7 +71,7 @@ func test_is_act_cleared_needs_boss_visited() -> void:
 
 # ── 콘텐츠 커버리지: 각 층에 일반/엘리트/보스 존재 ───────────
 func test_every_act_has_full_encounter_set() -> void:
-	for act: int in [1, 2, 3]:
+	for act: int in range(1, RunState.FINAL_ACT + 1):
 		var normals: int = 0
 		var elites: int = 0
 		var bosses: int = 0

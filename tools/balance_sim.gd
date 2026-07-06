@@ -8,7 +8,7 @@ extends SceneTree
 
 const SEEDS: Array = [11, 202, 3003, 44004, 55, 707, 8080, 919, 1234, 6789,
 	2468, 13579, 314, 2718, 1618, 42, 9001, 555, 77777, 100]
-const ACTS: Array = [1, 2, 3]
+const ACTS: Array = [1, 2, 3, 4]
 
 
 func _db() -> Node:

@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_vhter"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_67vcs"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_pa7ms"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_wu30m"]
+
+[sub_resource type="Resource" id="Resource_wuqmf"]
+script = ExtResource("1_vhter")
+
+[sub_resource type="Resource" id="Resource_c1sr4"]
+script = ExtResource("3_pa7ms")
+amount = 9
+
+[sub_resource type="Resource" id="Resource_ptr2x"]
+script = ExtResource("3_pa7ms")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_q6k1h"]
+script = ExtResource("2_67vcs")
+id = &"mv_lash_out"
+display_name = "난격"
+intent_value = 9
+effects = Array[ExtResource("3_pa7ms")]([SubResource("Resource_c1sr4"), SubResource("Resource_ptr2x")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_px4yh"]
+script = ExtResource("3_pa7ms")
+effect_type = 5
+amount = 2
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_otu4l"]
+script = ExtResource("3_pa7ms")
+effect_type = 5
+amount = 2
+status_id = &"st_agility"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_ehhcy"]
+script = ExtResource("2_67vcs")
+id = &"mv_warp"
+display_name = "일그러짐"
+intent_type = 2
+effects = Array[ExtResource("3_pa7ms")]([SubResource("Resource_px4yh"), SubResource("Resource_otu4l")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_wu30m")
+id = &"en_chaos_spawn"
+display_name = "혼돈의 산물"
+min_hp = 34
+max_hp = 40
+min_act = 4
+max_act = 4
+ai_pattern = SubResource("Resource_wuqmf")
+moves = Array[ExtResource("2_67vcs")]([SubResource("Resource_q6k1h"), SubResource("Resource_ehhcy")])
