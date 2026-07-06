@@ -171,11 +171,17 @@ func save_profile(profile: PlayerProfile) -> void:
 	file.close()
 
 
-## 한 런 종료를 프로필에 기록(로드→추가→저장). 갱신된 프로필을 반환.
+## 한 런 종료를 프로필에 기록(로드→추가→업적 평가→저장). 갱신된 프로필을 반환.
+## 새로 획득한 업적은 EventBus.achievements_earned 로 알린다.
 func record_run_result(entry: Dictionary) -> PlayerProfile:
 	var profile: PlayerProfile = load_profile()
 	profile.record(entry)
+	var earned: Array[StringName] = Achievements.newly_earned(profile)
+	for id: StringName in earned:
+		profile.achievements.append(id)
 	save_profile(profile)
+	if not earned.is_empty():
+		EventBus.achievements_earned.emit(earned)
 	return profile
 
 

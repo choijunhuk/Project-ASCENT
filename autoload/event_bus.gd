@@ -10,6 +10,8 @@ signal screen_changed(screen_id: StringName)
 # ── 런 수명 주기 ──────────────────────────────────────────────
 signal run_started(character_id: StringName, run_seed: int)
 signal run_ended(victory: bool)
+## 런 종료 후 새로 획득한 업적 id 목록
+signal achievements_earned(ids: Array)
 signal gold_changed(current: int, delta: int)
 signal player_hp_changed(current: int, max_hp: int, delta: int)
 signal deck_changed()

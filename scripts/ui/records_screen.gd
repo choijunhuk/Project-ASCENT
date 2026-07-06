@@ -44,6 +44,9 @@ func _build() -> void:
 	root.add_child(_section_label("캐릭터별 최고 승천"))
 	root.add_child(_best_ascension_view(profile))
 
+	root.add_child(_section_label("업적"))
+	root.add_child(_achievements_view(profile))
+
 	root.add_child(_section_label("최근 런"))
 	root.add_child(_history_view(profile))
 
@@ -106,6 +109,20 @@ func _history_view(profile: PlayerProfile) -> Control:
 		row.modulate = Color(0.7, 1.0, 0.7) if won else Color(0.95, 0.7, 0.7)
 		list.add_child(row)
 	return scroll
+
+
+func _achievements_view(profile: PlayerProfile) -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	for def: Dictionary in Achievements.DEFS:
+		var earned: bool = profile.has_achievement(def["id"])
+		var mark: String = "✔" if earned else "🔒"
+		var label := Label.new()
+		label.text = "%s %s — %s" % [mark, def["name"], def["desc"]]
+		label.add_theme_font_size_override("font_size", 15)
+		label.modulate = Color(0.7, 1.0, 0.7) if earned else Color(0.6, 0.6, 0.65)
+		box.add_child(label)
+	return box
 
 
 func _character_name(character_id: String) -> String:

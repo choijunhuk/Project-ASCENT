@@ -32,13 +32,25 @@ func _ready() -> void:
 	list.add_theme_constant_override("separation", 12)
 	root.add_child(list)
 
+	var profile: PlayerProfile = SaveManager.load_profile()
 	var characters: Array[Resource] = Database.get_all(&"characters")
+	var first_unlocked: CharacterData = null
 	for res: Resource in characters:
 		var ch := res as CharacterData
+		var unlocked: bool = Achievements.is_character_unlocked(ch.id, profile)
 		var button := Button.new()
-		button.text = ch.display_name
 		button.custom_minimum_size = Vector2(180, 60)
-		button.pressed.connect(_on_character_chosen.bind(ch))
+		button.disabled = not unlocked
+		if unlocked:
+			button.text = ch.display_name
+			button.pressed.connect(_on_character_chosen.bind(ch))
+			if first_unlocked == null:
+				first_unlocked = ch
+		else:
+			var req: Dictionary = Achievements.unlock_requirement(ch.id)
+			var hint: String = String(req.get("desc", "잠김"))
+			button.text = "🔒 %s\n(%s)" % [ch.display_name, hint]
+			button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		list.add_child(button)
 
 	_detail_label = Label.new()
@@ -63,8 +75,8 @@ func _ready() -> void:
 	back.pressed.connect(func() -> void: SceneLoader.change_screen(Screens.MAIN_MENU))
 	root.add_child(back)
 
-	if not characters.is_empty():
-		_on_character_chosen(characters[0] as CharacterData)
+	if first_unlocked != null:
+		_on_character_chosen(first_unlocked)
 
 
 ## 승천(난이도) 선택 행: [-] 승천 N [+].
