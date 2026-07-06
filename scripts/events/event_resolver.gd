@@ -64,7 +64,7 @@ static func apply_outcome(outcome: EventOutcomeData, run: RunState, content: Obj
 	if outcome.add_relic_id != &"":
 		var relic: RelicData = content.get_entry(&"relics", outcome.add_relic_id) as RelicData
 		if relic != null and not _run_has_relic(run, relic.id):
-			run.relics.append(relic)
+			run.relics.append(RelicInstance.new(relic))
 
 	run.log_event({"type": &"event_outcome", "text": outcome.result_text})
 	return {
@@ -79,7 +79,7 @@ static func apply_outcome(outcome: EventOutcomeData, run: RunState, content: Obj
 
 static func _run_has_relic(run: RunState, relic_id: StringName) -> bool:
 	for relic: Variant in run.relics:
-		var rid: StringName = relic.id if relic is RelicData else relic
+		var rid: StringName = relic.data.id if relic is RelicInstance else relic
 		if rid == relic_id:
 			return true
 	return false

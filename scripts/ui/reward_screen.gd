@@ -131,8 +131,7 @@ func _claim_relic(button: Button) -> void:
 	_relic_claimed = true
 	var relic: RelicData = _reward.get("relic", null)
 	if relic != null and RunManager.has_active_run():
-		RunManager.run_state.relics.append(relic)
-		EventBus.relic_added.emit(relic.id)
+		RunManager.add_relic(relic)
 	button.queue_free()
 	_refresh_continue()
 

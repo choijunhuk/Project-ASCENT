@@ -156,6 +156,9 @@ func _start() -> void:
 	engine = BattleFactory.build(content, config, encounter, run_state)
 	_build_enemy_views()
 	_subscribe()
+	# 유물 발동 관리자를 전투에 연결 (전투 시작 전 — ON_BATTLE_START 유물이 발동하도록)
+	if RunManager.relic_manager != null:
+		RunManager.relic_manager.attach_to_battle(engine)
 	engine.start_battle()
 	_refresh_all()
 

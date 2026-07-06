@@ -149,8 +149,7 @@ func _buy_relic(entry: Dictionary) -> void:
 	var run: RunState = RunManager.run_state
 	if not run.spend_gold(int(entry["price"])):
 		return
-	run.relics.append(entry["relic"] as RelicData)
-	EventBus.relic_added.emit((entry["relic"] as RelicData).id)
+	RunManager.add_relic(entry["relic"] as RelicData)
 	_stock["relics"].erase(entry)
 	_refresh()
 
