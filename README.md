@@ -56,4 +56,5 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 - [x] 7단계: 적 AI·의도 (IntentSelector 5종 + 보스 2종 + 의도 사전 계산)
 - [x] 8단계: 기본 전투 UI (BattleScene/CardView/EnemyView/PlayerPanel — 클릭 전투)
 - [x] 9단계: 덱/더미 열람 UI + retain/ethereal/exhaust 표현 — **프로토타입(1~9단계) 완료**
-- [ ] 10단계: 보상 시스템 (알파 시작) (다음)
+- [x] 10단계: 보상 시스템 (RewardGenerator + RewardScreen, 승리→보상→덱 반영)
+- [ ] 11단계: 맵 시스템 (MapGenerator + RunMap) (다음)

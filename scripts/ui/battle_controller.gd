@@ -284,11 +284,37 @@ func _on_enemy_killed(enemy: EnemyInstance) -> void:
 
 
 func _on_battle_won() -> void:
-	_show_result("승리!", Color(0.6, 1.0, 0.6))
+	_sync_hp_to_run()
+	if RunManager.has_active_run():
+		_go_to_rewards()
+	else:
+		_show_result("승리!", Color(0.6, 1.0, 0.6))
 
 
 func _on_battle_lost() -> void:
+	_sync_hp_to_run()
 	_show_result("패배...", Color(1.0, 0.5, 0.5))
+
+
+## 전투 종료 시 전투용 PlayerCombatant 체력을 런 상태로 반영 (전투 상태는 소멸).
+func _sync_hp_to_run() -> void:
+	if RunManager.has_active_run() or (RunManager.run_state != null):
+		RunManager.run_state.current_hp = engine.player.hp
+
+
+func _go_to_rewards() -> void:
+	var run_state: RunState = RunManager.run_state
+	var character: CharacterData = Database.get_entry(&"characters", run_state.character_id) as CharacterData
+	var reward_config: RewardConfig = Database.get_entry(&"balance", &"reward_config") as RewardConfig
+	if reward_config == null:
+		reward_config = RewardConfig.new()
+	var generator := RewardGenerator.new(reward_config)
+	var card_pool: Array = character.card_pool if character != null else []
+	var relic_pool: Array = Database.get_all(&"relics")
+	var battle_type: StringName = _args.get("battle_type", &"normal")
+	var reward: Dictionary = generator.generate(
+		run_state.rng, battle_type, card_pool, relic_pool, RunManager.owned_relic_ids(), run_state)
+	SceneLoader.change_screen(Screens.REWARD, {"reward": reward, "next_screen": Screens.MAIN_MENU})
 
 
 func _refresh_all() -> void:

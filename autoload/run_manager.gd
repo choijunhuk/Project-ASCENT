@@ -9,13 +9,34 @@ func has_active_run() -> bool:
 	return run_state != null and not run_state.is_dead()
 
 
-## 새 런 시작. 캐릭터 데이터 연동(4단계) 전까지는 기본 수치로 생성한다.
+## 새 런 시작 (기본 수치). 테스트/디버그용.
 func start_new_run(character_id: StringName, run_seed: int = 0, max_hp: int = 70, gold: int = 99) -> RunState:
 	run_state = RunState.new(character_id, max_hp, gold, run_seed)
 	_connect_relays(run_state)
 	GameManager.app_mode = GameManager.AppMode.IN_RUN
 	EventBus.run_started.emit(character_id, run_state.run_seed)
 	return run_state
+
+
+## CharacterData 로 런 초기화: 시작 체력/골드/덱(CardInstance)/유물을 채운다.
+func start_run_from_character(character: CharacterData, run_seed: int = 0) -> RunState:
+	run_state = RunState.new(character.id, character.max_hp, character.starting_gold, run_seed)
+	for card_data: CardData in character.starting_deck:
+		run_state.deck.append(CardInstance.new(card_data))
+	for relic_data: RelicData in character.starting_relics:
+		run_state.relics.append(relic_data)
+	_connect_relays(run_state)
+	GameManager.app_mode = GameManager.AppMode.IN_RUN
+	EventBus.run_started.emit(character.id, run_state.run_seed)
+	return run_state
+
+
+## 보유 유물 id 목록 (보상 추첨의 중복 제외용). 유물은 RelicData 또는 id 를 가진 무엇이든.
+func owned_relic_ids() -> Array:
+	var ids: Array = []
+	for relic: Variant in run_state.relics:
+		ids.append(relic.id if relic is RelicData else relic)
+	return ids
 
 
 func end_run(victory: bool) -> void:

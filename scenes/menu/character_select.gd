@@ -71,7 +71,10 @@ func _on_character_chosen(ch: CharacterData) -> void:
 func _on_start_pressed() -> void:
 	if _selected_id == &"":
 		return
+	# 런을 시작해 캐릭터 시작 덱/체력/유물을 RunState 에 채운 뒤 전투로 진입한다.
+	var character: CharacterData = Database.get_entry(&"characters", _selected_id) as CharacterData
+	RunManager.start_run_from_character(character)
 	SceneLoader.change_screen(Screens.BATTLE, {
-		"character_id": _selected_id,
 		"enemy_ids": [&"en_gnawer_rat"],
+		"battle_type": &"normal",
 	})
