@@ -12,6 +12,7 @@ amount = 5
 [resource]
 script = ExtResource("1")
 id = &"def_guard_basic"
+art_path = "res://assets/art/cards/guard.png"
 display_name = "방비"
 description = "방어도를 {block} 얻는다."
 cost = 1
