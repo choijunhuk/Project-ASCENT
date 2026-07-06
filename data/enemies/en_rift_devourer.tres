@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="4"]
+
+[sub_resource type="Resource" id="Resource_eff_charge"]
+script = ExtResource("4")
+effect_type = 2
+amount = 8
+
+[sub_resource type="Resource" id="Resource_mv_charge"]
+script = ExtResource("2")
+id = &"mv_charge"
+display_name = "기력 응축"
+intent_type = 1
+intent_value = 8
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_charge")])
+
+[sub_resource type="Resource" id="Resource_eff_blast"]
+script = ExtResource("4")
+effect_type = 0
+amount = 30
+
+[sub_resource type="Resource" id="Resource_mv_blast"]
+script = ExtResource("2")
+id = &"mv_blast"
+display_name = "균열 방출"
+intent_type = 0
+intent_value = 30
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_blast")])
+
+[sub_resource type="Resource" id="Resource_pattern"]
+script = ExtResource("3")
+pattern_type = 4
+script_path = "res://scripts/enemies/bosses/charge_blast_selector.gd"
+
+[resource]
+script = ExtResource("1")
+id = &"en_rift_devourer"
+display_name = "균열의 포식자"
+min_hp = 120
+max_hp = 120
+is_boss = true
+ai_pattern = SubResource("Resource_pattern")
+moves = Array[ExtResource("2")]([SubResource("Resource_mv_charge"), SubResource("Resource_mv_blast")])

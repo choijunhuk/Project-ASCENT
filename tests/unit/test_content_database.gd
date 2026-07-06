@@ -13,7 +13,7 @@ func before_each() -> void:
 func test_all_categories_load() -> void:
 	assert_eq(_index.count(&"cards"), 10, "카드 10종 (기본 5 + 강화 5)")
 	assert_eq(_index.count(&"characters"), 1, "캐릭터 1명")
-	assert_eq(_index.count(&"enemies"), 3, "적 3종")
+	assert_eq(_index.count(&"enemies"), 5, "적 5종 (일반 3 + 보스 2)")
 	assert_eq(_index.count(&"relics"), 3, "유물 3종")
 	assert_eq(_index.count(&"statuses"), 5, "상태이상 5종")
 
@@ -28,7 +28,7 @@ func test_database_autoload_reload_all() -> void:
 	var counts: Dictionary = db.call("reload_all")
 	assert_eq(counts[&"cards"], 10)
 	assert_eq(counts[&"characters"], 1)
-	assert_eq(counts[&"enemies"], 3)
+	assert_eq(counts[&"enemies"], 5)
 	assert_eq(counts[&"relics"], 3)
 	assert_eq(counts[&"statuses"], 5)
 	assert_not_null(db.call("get_entry", &"characters", &"ch_novice_gladiator"))

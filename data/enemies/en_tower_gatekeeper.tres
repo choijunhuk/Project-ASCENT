@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="4"]
+
+[sub_resource type="Resource" id="Resource_eff_swipe"]
+script = ExtResource("4")
+effect_type = 0
+amount = 8
+
+[sub_resource type="Resource" id="Resource_mv_swipe"]
+script = ExtResource("2")
+id = &"mv_swipe"
+display_name = "휘두르기"
+intent_type = 0
+intent_value = 8
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_swipe")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_eff_guard"]
+script = ExtResource("4")
+effect_type = 2
+amount = 10
+
+[sub_resource type="Resource" id="Resource_mv_guard"]
+script = ExtResource("2")
+id = &"mv_guard"
+display_name = "방어 자세"
+intent_type = 1
+intent_value = 10
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_guard")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_eff_enrage"]
+script = ExtResource("4")
+effect_type = 5
+amount = 3
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_mv_enrage"]
+script = ExtResource("2")
+id = &"mv_enrage"
+display_name = "격노"
+intent_type = 2
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_enrage")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_eff_crush"]
+script = ExtResource("4")
+effect_type = 0
+amount = 15
+
+[sub_resource type="Resource" id="Resource_mv_crush"]
+script = ExtResource("2")
+id = &"mv_crush"
+display_name = "내리치기"
+intent_type = 0
+intent_value = 15
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_crush")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_pattern"]
+script = ExtResource("3")
+pattern_type = 3
+phases = [{
+"hp_ratio_below": 0.5,
+"moves": ["mv_enrage", "mv_crush"]
+}, {
+"hp_ratio_below": 1.01,
+"moves": ["mv_swipe", "mv_guard"]
+}]
+
+[resource]
+script = ExtResource("1")
+id = &"en_tower_gatekeeper"
+display_name = "탑의 문지기"
+min_hp = 90
+max_hp = 100
+is_boss = true
+ai_pattern = SubResource("Resource_pattern")
+moves = Array[ExtResource("2")]([SubResource("Resource_mv_swipe"), SubResource("Resource_mv_guard"), SubResource("Resource_mv_enrage"), SubResource("Resource_mv_crush")])
