@@ -46,7 +46,7 @@ func _ready() -> void:
 	root.add_child(_detail_label)
 
 	_start_button = Button.new()
-	_start_button.text = "전투 시작 (데모)"
+	_start_button.text = "모험 시작"
 	_start_button.custom_minimum_size = Vector2(220, 52)
 	_start_button.disabled = true
 	_start_button.pressed.connect(_on_start_pressed)
@@ -71,10 +71,7 @@ func _on_character_chosen(ch: CharacterData) -> void:
 func _on_start_pressed() -> void:
 	if _selected_id == &"":
 		return
-	# 런을 시작해 캐릭터 시작 덱/체력/유물을 RunState 에 채운 뒤 전투로 진입한다.
+	# 런을 시작해 캐릭터 시작 덱/체력/유물을 RunState 에 채운 뒤 맵으로 진입한다.
 	var character: CharacterData = Database.get_entry(&"characters", _selected_id) as CharacterData
 	RunManager.start_run_from_character(character)
-	SceneLoader.change_screen(Screens.BATTLE, {
-		"enemy_ids": [&"en_gnawer_rat"],
-		"battle_type": &"normal",
-	})
+	SceneLoader.change_screen(Screens.RUN_MAP)

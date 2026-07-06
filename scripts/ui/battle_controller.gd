@@ -314,7 +314,9 @@ func _go_to_rewards() -> void:
 	var battle_type: StringName = _args.get("battle_type", &"normal")
 	var reward: Dictionary = generator.generate(
 		run_state.rng, battle_type, card_pool, relic_pool, RunManager.owned_relic_ids(), run_state)
-	SceneLoader.change_screen(Screens.REWARD, {"reward": reward, "next_screen": Screens.MAIN_MENU})
+	# 전투 후 복귀 화면(맵 등)을 보상 화면에 이어 넘긴다
+	var next_screen: StringName = _args.get("next_screen", Screens.MAIN_MENU)
+	SceneLoader.change_screen(Screens.REWARD, {"reward": reward, "next_screen": next_screen})
 
 
 func _refresh_all() -> void:

@@ -117,5 +117,12 @@ func visit_node(node_id: int) -> void:
 	visited_node_ids.append(node_id)
 
 
+## 현재 맵(map_data: GameMap)에서 지금 선택 가능한 노드 id 목록.
+func selectable_nodes() -> Array[int]:
+	if map_data == null:
+		return []
+	return (map_data as GameMap).selectable_from(current_node_id)
+
+
 func log_event(entry: Dictionary) -> void:
 	event_log.append(entry)
