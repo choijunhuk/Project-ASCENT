@@ -6,4 +6,13 @@ extends Node
 
 func _ready() -> void:
 	SceneLoader.register_container(screen_container)
+	_add_debug_panel()
 	SceneLoader.change_screen_instant(Screens.MAIN_MENU)
+
+
+## 디버그 빌드에서만 F1 디버그 오버레이를 붙인다.
+func _add_debug_panel() -> void:
+	if not GameManager.debug_enabled:
+		return
+	var panel := load("res://scenes/debug/DebugPanel.tscn").instantiate()
+	add_child(panel)

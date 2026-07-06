@@ -17,6 +17,11 @@ func register_container(container: Node) -> void:
 	_ensure_fade_layer()
 
 
+## 현재 장착된 화면 노드 (DebugPanel 등이 컨텍스트 파악에 사용).
+func get_current_screen() -> Node:
+	return _current_screen
+
+
 func change_screen(screen_id: StringName, args: Dictionary = {}) -> void:
 	if _transitioning:
 		return

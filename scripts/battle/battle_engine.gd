@@ -385,3 +385,34 @@ func _set_state(new_state: State) -> void:
 		return
 	state = new_state
 	state_changed.emit(state)
+
+
+# ── 디버그 도구 (DebugPanel 전용) ────────────────────────────
+
+func debug_set_enemy_hp(enemy: EnemyInstance, hp: int) -> void:
+	enemy.hp = clampi(hp, 0, enemy.max_hp)
+	hp_changed.emit(enemy)
+	if enemy.is_dead():
+		_check_battle_end()
+
+
+## 모든 적을 즉사시켜 즉시 승리 처리.
+func debug_win() -> void:
+	if state != State.PLAYER_TURN and state != State.ENEMY_TURN:
+		return
+	for enemy: EnemyInstance in enemies:
+		if not enemy.is_dead():
+			enemy.hp = 0
+			hp_changed.emit(enemy)
+			enemy_killed.emit(enemy)
+	_check_battle_end()
+
+
+func debug_set_energy(n: int) -> void:
+	player.energy = maxi(0, n)
+	energy_changed.emit(player.energy)
+
+
+func debug_heal_full() -> void:
+	player.hp = player.max_hp
+	hp_changed.emit(player)
