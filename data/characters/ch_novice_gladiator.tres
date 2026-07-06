@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://resources/character_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="4"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="5"]
+[ext_resource type="Resource" path="res://data/cards/atk_venom_jab.tres" id="6"]
+[ext_resource type="Resource" path="res://data/cards/atk_cleave_all.tres" id="7"]
+[ext_resource type="Resource" path="res://data/cards/skl_focus_draw.tres" id="8"]
+[ext_resource type="Resource" path="res://data/relics/rl_whetstone_old.tres" id="9"]
+
+[resource]
+script = ExtResource("1")
+id = &"ch_novice_gladiator"
+display_name = "수습 검투사"
+description = "탑 밑바닥 투기장에서 잔뼈가 굵은 신출내기. 검 한 자루와 낡은 숫돌만 들고 등반을 시작한다."
+play_style_summary = "균형 잡힌 공격/방어의 입문형 캐릭터"
+max_hp = 70
+starting_gold = 99
+starting_deck = Array[ExtResource("2")]([ExtResource("4"), ExtResource("4"), ExtResource("4"), ExtResource("4"), ExtResource("4"), ExtResource("5"), ExtResource("5"), ExtResource("5"), ExtResource("5"), ExtResource("6")])
+starting_relics = Array[ExtResource("3")]([ExtResource("9")])
+card_pool = Array[ExtResource("2")]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])

@@ -38,4 +38,6 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 
 - [x] 1단계: 프로젝트 구조 + autoload + SceneLoader 화면 전환
 - [x] 2단계: RunState / RNGService / Database 로더
-- [ ] 3단계: 카드 Resource 구조 (다음)
+- [x] 3단계: 카드 Resource 구조 (샘플 카드 5종 + 강화판)
+- [x] 4단계: 캐릭터·적·유물·상태이상 데이터 구조 (수습 검투사, 적 3, 유물 3, 상태이상 5)
+- [ ] 5단계: 전투 엔진 프로토타입 (다음)

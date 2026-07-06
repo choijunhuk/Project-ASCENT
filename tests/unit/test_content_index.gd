@@ -38,9 +38,10 @@ func test_load_dir_from_fixtures() -> void:
 	assert_true(index.has_entry(&"dummies", &"dummy_b"))
 	var entry: Resource = index.get_entry(&"dummies", &"dummy_a")
 	assert_eq(entry.get("value"), 10, "리소스 내용 보존")
-	var ids: Array[StringName] = index.get_ids(&"dummies")
+	# StringName 정렬은 사전순이 아니므로 String 으로 비교한다
+	var ids: Array = index.get_ids(&"dummies").map(func(id: StringName) -> String: return String(id))
 	ids.sort()
-	assert_eq(ids, [&"dummy_a", &"dummy_b"] as Array[StringName])
+	assert_eq(ids, ["dummy_a", "dummy_b"])
 
 
 func test_load_dir_missing_path() -> void:

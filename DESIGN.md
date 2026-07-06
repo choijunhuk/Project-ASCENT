@@ -335,8 +335,8 @@ StatusInstance는 소유자(플레이어/적)별 목록으로 관리하고, 같�
 **[프로토타입: 1~9단계 — "전투가 돌아간다"]**
 1. **기술 설계 및 프로젝트 구조**: Godot 프로젝트 생성, 폴더 구조, autoload 스텁, EventBus 시그널 목록 정의. — DoD: 빈 화면들이 SceneLoader로 전환됨. ✅ (2026-07-05 완료)
 2. **핵심 데이터 구조**: RunState, RNGService, Database 로더. DoD: 테스트에서 RunState 생성·수정 가능. ✅ (2026-07-05 완료)
-3. **카드 Resource 구조**: CardData/CardInstance/EffectData 클래스 + 샘플 카드 5종(.tres). DoD: Database에서 카드 조회, 설명 치환 렌더 함수 테스트 통과.
-4. **캐릭터·적·유물·상태이상 데이터 구조**: 각 Resource 클래스 + 샘플 데이터(캐릭터 1, 적 3, 유물 3, 상태이상 5). DoD: 전부 Database 로드 성공.
+3. **카드 Resource 구조**: CardData/CardInstance/EffectData 클래스 + 샘플 카드 5종(.tres). DoD: Database에서 카드 조회, 설명 치환 렌더 함수 테스트 통과. ✅ (2026-07-06 완료)
+4. **캐릭터·적·유물·상태이상 데이터 구조**: 각 Resource 클래스 + 샘플 데이터(캐릭터 1, 적 3, 유물 3, 상태이상 5). DoD: 전부 Database 로드 성공. ✅ (2026-07-06 완료)
 5. **전투 엔진 프로토타입**: BattleEngine 상태 머신, 턴 진행, 승패 판정 — UI 없이 테스트로만 구동. DoD: 스크립트로 전투 1판 시뮬레이션 통과.
 6. **카드 사용·효과 처리**: EffectResolver, TargetResolver, DamageCalculator, 기본 효과 10종. DoD: 효과 조합 카드가 테스트에서 정확히 동작.
 7. **적 AI·의도**: IntentSelector 4종 + 의도 사전 계산. DoD: 패턴별 의도 선정 테스트 통과.

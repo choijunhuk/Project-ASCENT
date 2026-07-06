@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="4"]
+
+[sub_resource type="Resource" id="Resource_eff_web"]
+script = ExtResource("4")
+effect_type = 5
+amount = 1
+status_id = &"st_sap"
+
+[sub_resource type="Resource" id="Resource_mv_web"]
+script = ExtResource("2")
+id = &"mv_web"
+display_name = "거미줄"
+intent_type = 3
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_web")])
+conditions = {
+"turn_eq": 1
+}
+
+[sub_resource type="Resource" id="Resource_eff_fang"]
+script = ExtResource("4")
+effect_type = 0
+amount = 4
+
+[sub_resource type="Resource" id="Resource_eff_fang_toxin"]
+script = ExtResource("4")
+effect_type = 5
+amount = 2
+status_id = &"st_toxin"
+
+[sub_resource type="Resource" id="Resource_mv_fang"]
+script = ExtResource("2")
+id = &"mv_fang"
+display_name = "독니"
+intent_type = 0
+intent_value = 4
+effects = Array[ExtResource("4")]([SubResource("Resource_eff_fang"), SubResource("Resource_eff_fang_toxin")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_pattern"]
+script = ExtResource("3")
+pattern_type = 2
+
+[resource]
+script = ExtResource("1")
+id = &"en_web_lurker"
+display_name = "거미굴 잠복자"
+min_hp = 18
+max_hp = 22
+ai_pattern = SubResource("Resource_pattern")
+moves = Array[ExtResource("2")]([SubResource("Resource_mv_web"), SubResource("Resource_mv_fang")])

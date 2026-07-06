@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3"]
+
+[sub_resource type="Resource" id="Resource_eff"]
+script = ExtResource("3")
+effect_type = 5
+amount = 1
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_trg"]
+script = ExtResource("2")
+timing = 1
+effects = Array[ExtResource("3")]([SubResource("Resource_eff")])
+
+[resource]
+script = ExtResource("1")
+id = &"rl_whetstone_old"
+display_name = "낡은 숫돌"
+description = "전투 시작 시 완력을 1 얻는다."
+rarity = 0
+triggers = Array[ExtResource("2")]([SubResource("Resource_trg")])
