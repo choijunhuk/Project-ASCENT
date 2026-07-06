@@ -20,8 +20,15 @@ func start_new_run(character_id: StringName, run_seed: int = 0, max_hp: int = 70
 
 
 ## CharacterData 로 런 초기화: 시작 체력/골드/덱(CardInstance)/유물(RelicInstance)을 채운다.
-func start_run_from_character(character: CharacterData, run_seed: int = 0) -> RunState:
-	run_state = RunState.new(character.id, character.max_hp, character.starting_gold, run_seed)
+## ascension_level: 승천(난이도). 시작 최대 체력이 승천에 따라 감소한다.
+func start_run_from_character(character: CharacterData, run_seed: int = 0, ascension_level: int = 0) -> RunState:
+	var asc_config: AscensionConfig = Database.get_entry(&"balance", &"ascension_config") as AscensionConfig
+	var ascension: int = asc_config.clamp_level(ascension_level) if asc_config != null else maxi(0, ascension_level)
+	var start_max_hp: int = character.max_hp
+	if asc_config != null:
+		start_max_hp = asc_config.adjusted_max_hp(character.max_hp, ascension)
+	run_state = RunState.new(character.id, start_max_hp, character.starting_gold, run_seed)
+	run_state.ascension = ascension
 	for card_data: CardData in character.starting_deck:
 		run_state.deck.append(CardInstance.new(card_data))
 	for relic_data: RelicData in character.starting_relics:

@@ -36,6 +36,7 @@ func deserialize_run(data: Dictionary, content: Object) -> RunState:
 		int(d.get("gold", 0)), run_seed)
 	run.current_hp = int(d.get("current_hp", run.max_hp))
 	run.act = int(d.get("act", 1))
+	run.ascension = int(d.get("ascension", 0))
 	run.current_node_id = int(d.get("current_node_id", -1))
 
 	run.visited_node_ids.clear()

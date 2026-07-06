@@ -7,7 +7,9 @@ extends AscentTestCase
 var _index: ContentIndex
 
 
-func before_all() -> void:
+func before_each() -> void:
+	if _index != null:
+		return
 	_index = ContentIndex.new()
 	_index.load_dir(&"enemies", "res://data/enemies")
 	_index.load_dir(&"characters", "res://data/characters")

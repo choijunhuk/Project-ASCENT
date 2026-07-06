@@ -24,6 +24,8 @@ var deck: Array = []
 var relics: Array = []
 
 var act: int = 1
+## 승천(난이도) 레벨. 0 = 표준. 런 내내 고정, 저장에 포함.
+var ascension: int = 0
 var current_node_id: int = -1
 var visited_node_ids: Array[int] = []
 ## 맵 구조 (11단계에서 채움)
@@ -175,6 +177,7 @@ func to_save_dict() -> Dictionary:
 		"current_hp": current_hp,
 		"gold": gold,
 		"act": act,
+		"ascension": ascension,
 		"current_node_id": current_node_id,
 		"visited_node_ids": visited_node_ids.duplicate(),
 		"deck": deck_data,
