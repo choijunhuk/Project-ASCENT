@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 진행 중인 같은 브랜치 실행은 취소하고 최신 것만 돌린다.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.5.2-stable
+
+jobs:
+  test:
+    name: 테스트 + 빌드 스모크
+    runs-on: ubuntu-latest
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Godot 캐시
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot-bin
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Godot 내려받기
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot-bin
+          url="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          echo "다운로드: $url"
+          curl -fsSL -o /tmp/godot.zip "$url"
+          unzip -q -o /tmp/godot.zip -d ~/godot-bin
+          mv ~/godot-bin/Godot_v${GODOT_VERSION}_linux.x86_64 ~/godot-bin/godot
+          chmod +x ~/godot-bin/godot
+
+      - name: PATH 등록 + 버전 확인
+        run: |
+          echo "$HOME/godot-bin" >> "$GITHUB_PATH"
+          "$HOME/godot-bin/godot" --version
+
+      - name: 리소스 임포트
+        run: godot --headless --path . --import
+
+      - name: 단위 테스트
+        run: godot --headless --path . --script res://tests/test_runner.gd
+
+      - name: 데모 빌드 + 부팅 스모크
+        run: GODOT=godot bash tools/build_demo.sh
+
+      - name: 데모 zip 업로드
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-ascent-demo
+          path: dist/*.zip
+          if-no-files-found: warn
