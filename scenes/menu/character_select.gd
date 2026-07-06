@@ -115,8 +115,10 @@ func _update_ascension_label() -> void:
 
 func _on_character_chosen(ch: CharacterData) -> void:
 	_selected_id = ch.id
-	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장" % [
-		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size()]
+	var best: int = SaveManager.load_profile().best_ascension_for(ch.id)
+	var best_txt: String = "\n최고 클리어 승천 %d" % best if best >= 0 else ""
+	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장%s" % [
+		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size(), best_txt]
 	_start_button.disabled = false
 
 

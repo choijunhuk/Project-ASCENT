@@ -14,7 +14,20 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue)
 	settings_button.pressed.connect(_on_settings)
 	quit_button.pressed.connect(_on_quit)
+	_add_records_button()
 	_add_version_label()
+
+
+## 기록(메타 진행/통계) 버튼을 설정 버튼 앞에 삽입한다.
+func _add_records_button() -> void:
+	var button := Button.new()
+	button.text = "기록"
+	var parent: Node = settings_button.get_parent()
+	parent.add_child(button)
+	parent.move_child(button, settings_button.get_index())
+	button.pressed.connect(func() -> void:
+		AudioManager.play_sfx(&"sfx_button")
+		SceneLoader.change_screen(Screens.RECORDS))
 
 
 func _add_version_label() -> void:
