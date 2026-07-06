@@ -8,7 +8,8 @@ var _index: Dictionary = {}  # StringName -> Dictionary[StringName, Resource]
 
 
 ## 디렉터리의 .tres/.res 파일을 전부 로드해 카테고리에 등록. 로드한 개수를 반환.
-func load_dir(category: StringName, dir_path: String) -> int:
+## overwrite=true 면 기존 id 를 덮어쓴다(모드용).
+func load_dir(category: StringName, dir_path: String, overwrite: bool = false) -> int:
 	var count: int = 0
 	var dir: DirAccess = DirAccess.open(dir_path)
 	if dir == null:
@@ -21,15 +22,16 @@ func load_dir(category: StringName, dir_path: String) -> int:
 			# 내보내기 빌드에서는 파일명이 .tres.remap 이므로 실제 로드 경로는 .remap 제거.
 			var load_name: String = file_name.trim_suffix(".remap")
 			var res: Resource = load(dir_path.path_join(load_name))
-			if res != null and register(category, res):
+			if res != null and register(category, res, overwrite):
 				count += 1
 		file_name = dir.get_next()
 	dir.list_dir_end()
 	return count
 
 
-## Resource 1개를 카테고리에 등록. id가 없거나 중복이면 false.
-func register(category: StringName, res: Resource) -> bool:
+## Resource 1개를 카테고리에 등록. id가 없으면 false.
+## 중복 id 는 기본적으로 무시(false)하지만 overwrite=true 면 교체한다(모드용).
+func register(category: StringName, res: Resource, overwrite: bool = false) -> bool:
 	var raw_id: Variant = res.get("id")
 	if raw_id == null or String(raw_id).is_empty():
 		push_warning("ContentIndex: id 없는 리소스 무시: %s" % res.resource_path)
@@ -38,7 +40,7 @@ func register(category: StringName, res: Resource) -> bool:
 	if not _index.has(category):
 		_index[category] = {}
 	var bucket: Dictionary = _index[category]
-	if bucket.has(id):
+	if bucket.has(id) and not overwrite:
 		push_warning("ContentIndex: 중복 id 무시: %s/%s" % [category, id])
 		return false
 	bucket[id] = res
