@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_0rxmb"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_dyljc"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_pttfj"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_4m1vn"]
+
+[sub_resource type="Resource" id="Resource_nqjsm"]
+script = ExtResource("1_0rxmb")
+pattern_type = 3
+phases = Array[Dictionary]([{
+"hp_ratio_below": 0.5,
+"moves": ["mv_frenzy", "mv_crush"]
+}, {
+"hp_ratio_below": 1.01,
+"moves": ["mv_chomp", "mv_brace"]
+}])
+
+[sub_resource type="Resource" id="Resource_xgy7j"]
+script = ExtResource("3_pttfj")
+amount = 11
+
+[sub_resource type="Resource" id="Resource_xac06"]
+script = ExtResource("2_dyljc")
+id = &"mv_chomp"
+display_name = "깨물기"
+intent_value = 11
+effects = Array[ExtResource("3_pttfj")]([SubResource("Resource_xgy7j")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_8cmtm"]
+script = ExtResource("3_pttfj")
+effect_type = 2
+amount = 8
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_oby82"]
+script = ExtResource("2_dyljc")
+id = &"mv_brace"
+display_name = "버팀"
+intent_type = 1
+intent_value = 8
+effects = Array[ExtResource("3_pttfj")]([SubResource("Resource_8cmtm")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_lrphd"]
+script = ExtResource("3_pttfj")
+effect_type = 5
+amount = 2
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_olson"]
+script = ExtResource("2_dyljc")
+id = &"mv_frenzy"
+display_name = "광란"
+intent_type = 2
+effects = Array[ExtResource("3_pttfj")]([SubResource("Resource_lrphd")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_oq4ab"]
+script = ExtResource("3_pttfj")
+amount = 16
+
+[sub_resource type="Resource" id="Resource_xih6r"]
+script = ExtResource("2_dyljc")
+id = &"mv_crush"
+display_name = "으깨기"
+intent_value = 16
+effects = Array[ExtResource("3_pttfj")]([SubResource("Resource_oq4ab")])
+weight = 2.0
+
+[resource]
+script = ExtResource("4_4m1vn")
+id = &"en_iron_maw"
+display_name = "강철 아가리"
+min_hp = 45
+max_hp = 50
+is_elite = true
+ai_pattern = SubResource("Resource_nqjsm")
+moves = Array[ExtResource("2_dyljc")]([SubResource("Resource_xac06"), SubResource("Resource_oby82"), SubResource("Resource_olson"), SubResource("Resource_xih6r")])

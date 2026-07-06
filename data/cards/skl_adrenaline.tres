@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_4h40a"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_c4jr3"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_507n2"]
+[ext_resource type="Resource" path="res://data/cards/skl_adrenaline_up.tres" id="4_a5ryg"]
+
+[sub_resource type="Resource" id="Resource_w7sln"]
+script = ExtResource("1_4h40a")
+effect_type = 4
+amount = 1
+
+[sub_resource type="Resource" id="Resource_76p4p"]
+script = ExtResource("1_4h40a")
+effect_type = 3
+amount = 2
+
+[resource]
+script = ExtResource("2_c4jr3")
+id = &"skl_adrenaline"
+display_name = "아드레날린"
+description = "에너지 1. 카드 {draw}장 드로우. 소멸."
+cost = 0
+card_type = 1
+rarity = 3
+target_type = 3
+effects = Array[ExtResource("1_4h40a")]([SubResource("Resource_w7sln"), SubResource("Resource_76p4p")])
+upgraded_version = ExtResource("4_a5ryg")
+exhaust = true
+draw_amount = 2
+sound_key = &"sfx_card"

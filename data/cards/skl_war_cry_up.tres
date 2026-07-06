@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_wvqwa"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_l3a4v"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_rjwqk"]
+
+[sub_resource type="Resource" id="Resource_n0k0r"]
+script = ExtResource("1_wvqwa")
+effect_type = 11
+amount = 3
+
+[resource]
+script = ExtResource("2_l3a4v")
+id = &"skl_war_cry_up"
+display_name = "전투 함성+"
+description = "완력 {magic}. 소멸."
+card_type = 1
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_wvqwa")]([SubResource("Resource_n0k0r")])
+is_upgrade_variant = true
+exhaust = true
+magic_number = 3
+sound_key = &"sfx_card"

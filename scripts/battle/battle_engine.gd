@@ -101,6 +101,8 @@ func play_card(card: CardInstance, target: Combatant = null) -> bool:
 	trigger_hub.fire(TriggerTiming.Timing.BEFORE_CARD_PLAYED, {"battle": self, "card": card})
 	var ctx := _make_ctx(player, targets, card)
 	ctx.card = card
+	# X비용 카드: 소모한 에너지를 x_value 로 전달 (반복 효과용)
+	ctx.x_value = cost if card.is_x_cost() else 1
 	resolver.execute_effects(card.data.effects, ctx)
 	_apply_card_statuses(card, targets)
 
@@ -238,14 +240,17 @@ func gain_energy(n: int) -> void:
 	energy_changed.emit(player.energy)
 
 
-## 피해 계산: DamageCalculator 파이프라인 (힘/약화/취약 + 유물 보정 체인)
+## 피해 계산: DamageCalculator 파이프라인 (힘/약화/취약 + 유물 보정 체인).
+## 유물 보정은 플레이어가 공격자일 때만 적용한다 (적 피해에 새어들지 않도록).
 func calculate_damage(attacker: Combatant, target: Combatant, base_damage: int) -> int:
-	return DamageCalculator.attack_damage(attacker, target, base_damage, relic_modifiers)
+	var mods: Array[Dictionary] = relic_modifiers if attacker == player else ([] as Array[Dictionary])
+	return DamageCalculator.attack_damage(attacker, target, base_damage, mods)
 
 
-## 방어 획득 계산: 민첩/쇠약 + 유물 보정 체인
+## 방어 획득 계산: 민첩/쇠약 + 유물 보정 체인 (플레이어 방어에만 유물 보정).
 func calculate_block(target: Combatant, base_block: int) -> int:
-	return DamageCalculator.block_gain(target, base_block, relic_modifiers)
+	var mods: Array[Dictionary] = relic_modifiers if target == player else ([] as Array[Dictionary])
+	return DamageCalculator.block_gain(target, base_block, mods)
 
 
 ## 적 의도의 예상 피해 — 실제 피해와 동일한 파이프라인으로 계산 (UI 표시용, 8단계).

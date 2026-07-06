@@ -202,13 +202,19 @@ func _enter_battle(node: MapNode) -> void:
 	})
 
 
-## 노드 타입별 임시 인카운터 선택 (16단계에서 인카운터 테이블로 대체)
+## 노드 타입별 인카운터 선택: Database 의 적을 is_elite/is_boss 로 분류해 추첨.
 func _pick_encounter(node_type: StringName) -> Array:
-	match node_type:
-		&"elite":
-			return [&"en_pit_bruiser"]
-		&"boss":
-			return [&"en_tower_gatekeeper"]
-		_:
-			var pool: Array = [&"en_gnawer_rat", &"en_web_lurker"]
-			return [RunManager.run_state.rng.pick(RNGService.STREAM_MAP, pool)]
+	var want_elite: bool = node_type == &"elite"
+	var want_boss: bool = node_type == &"boss"
+	var pool: Array = []
+	for res: Resource in Database.get_all(&"enemies"):
+		var e := res as EnemyData
+		if want_boss and e.is_boss:
+			pool.append(e.id)
+		elif want_elite and e.is_elite:
+			pool.append(e.id)
+		elif not want_boss and not want_elite and not e.is_boss and not e.is_elite:
+			pool.append(e.id)
+	if pool.is_empty():
+		pool = [&"en_gnawer_rat"]
+	return [RunManager.run_state.rng.pick(RNGService.STREAM_MAP, pool)]

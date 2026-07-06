@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_bpwnt"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_17ybr"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_8pu11"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_ssx5t"]
+
+[sub_resource type="Resource" id="Resource_j8xnd"]
+script = ExtResource("1_bpwnt")
+
+[sub_resource type="Resource" id="Resource_pcwpm"]
+script = ExtResource("3_8pu11")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_itko2"]
+script = ExtResource("2_17ybr")
+id = &"mv_bite"
+display_name = "흡혈"
+intent_value = 5
+effects = Array[ExtResource("3_8pu11")]([SubResource("Resource_pcwpm")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_2h5aa"]
+script = ExtResource("3_8pu11")
+effect_type = 5
+amount = 3
+status_id = &"st_toxin"
+
+[sub_resource type="Resource" id="Resource_vgy0i"]
+script = ExtResource("2_17ybr")
+id = &"mv_poison_spit"
+display_name = "독 뱉기"
+intent_type = 3
+effects = Array[ExtResource("3_8pu11")]([SubResource("Resource_2h5aa")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_ssx5t")
+id = &"en_bog_leech"
+display_name = "수렁 거머리"
+min_hp = 18
+max_hp = 22
+ai_pattern = SubResource("Resource_j8xnd")
+moves = Array[ExtResource("2_17ybr")]([SubResource("Resource_itko2"), SubResource("Resource_vgy0i")])

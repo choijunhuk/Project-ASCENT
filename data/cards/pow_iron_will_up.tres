@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_7dpp0"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_b54b7"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_362k2"]
+
+[sub_resource type="Resource" id="Resource_h0kig"]
+script = ExtResource("1_7dpp0")
+effect_type = 12
+amount = 4
+
+[resource]
+script = ExtResource("2_b54b7")
+id = &"pow_iron_will_up"
+display_name = "강철 의지+"
+description = "민첩 {magic}을 얻는다."
+card_type = 2
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_7dpp0")]([SubResource("Resource_h0kig")])
+is_upgrade_variant = true
+magic_number = 4
+sound_key = &"sfx_card"

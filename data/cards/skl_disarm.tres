@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_7r6i1"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_wxtuy"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_lwxbf"]
+[ext_resource type="Resource" path="res://data/cards/skl_disarm_up.tres" id="4_pof0h"]
+
+[sub_resource type="Resource" id="Resource_0qwpc"]
+script = ExtResource("3_lwxbf")
+status_id = &"st_sap"
+stacks = 2
+
+[resource]
+script = ExtResource("2_wxtuy")
+id = &"skl_disarm"
+display_name = "무장 해제"
+description = "적에게 무기력 {magic}."
+card_type = 1
+rarity = 2
+upgraded_version = ExtResource("4_pof0h")
+magic_number = 2
+status_effects = Array[ExtResource("3_lwxbf")]([SubResource("Resource_0qwpc")])
+sound_key = &"sfx_card"

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_buy"]
+script = ExtResource("3")
+result_text = "대장장이가 묵직한 검을 건넨다."
+gold_delta = -40
+add_card_ids = Array[StringName]([&"atk_heavy_swing"])
+
+[sub_resource type="Resource" id="c_buy"]
+script = ExtResource("2")
+text = "무기를 산다 (골드 -40, 묵직한 일격 획득)"
+conditions = {
+"min_gold": 40
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_buy")])
+
+[sub_resource type="Resource" id="o_scrap"]
+script = ExtResource("3")
+result_text = "쓸모없는 장비를 팔아 약간의 돈을 챙겼다."
+gold_delta = 20
+
+[sub_resource type="Resource" id="c_scrap"]
+script = ExtResource("2")
+text = "고철을 판다 (골드 +20)"
+outcomes = Array[ExtResource("3")]([SubResource("o_scrap")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_wandering_smith"
+title = "떠돌이 대장장이"
+description = "모루를 짊어진 대장장이가 화롯불을 피우고 있다. \"쓸 만한 물건 있나?\""
+choices = Array[ExtResource("2")]([SubResource("c_buy"), SubResource("c_scrap")])
+weight = 1.0

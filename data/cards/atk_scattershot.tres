@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_1dgu1"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_w5vqg"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_540li"]
+[ext_resource type="Resource" path="res://data/cards/atk_scattershot_up.tres" id="4_5geib"]
+
+[sub_resource type="Resource" id="Resource_k2o06"]
+script = ExtResource("1_1dgu1")
+effect_type = 1
+amount = 3
+
+[resource]
+script = ExtResource("2_w5vqg")
+id = &"atk_scattershot"
+display_name = "흩뿌리기"
+description = "모든 적에게 {damage} 피해."
+target_type = 1
+effects = Array[ExtResource("1_1dgu1")]([SubResource("Resource_k2o06")])
+upgraded_version = ExtResource("4_5geib")
+damage = 3
+tags = Array[StringName]([&"aoe"])
+sound_key = &"sfx_card"

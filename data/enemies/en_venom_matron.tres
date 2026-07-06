@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_eqqkt"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_kctv0"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_iq46o"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_2d6ya"]
+
+[sub_resource type="Resource" id="Resource_r0xxf"]
+script = ExtResource("1_eqqkt")
+
+[sub_resource type="Resource" id="Resource_74e3k"]
+script = ExtResource("3_iq46o")
+amount = 9
+
+[sub_resource type="Resource" id="Resource_exw02"]
+script = ExtResource("2_kctv0")
+id = &"mv_lash"
+display_name = "채찍질"
+intent_value = 9
+effects = Array[ExtResource("3_iq46o")]([SubResource("Resource_74e3k")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_l1lyc"]
+script = ExtResource("3_iq46o")
+effect_type = 5
+amount = 4
+status_id = &"st_toxin"
+
+[sub_resource type="Resource" id="Resource_8om7o"]
+script = ExtResource("2_kctv0")
+id = &"mv_miasma"
+display_name = "독무 살포"
+intent_type = 3
+effects = Array[ExtResource("3_iq46o")]([SubResource("Resource_l1lyc")])
+weight = 1.5
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_w3r1r"]
+script = ExtResource("3_iq46o")
+effect_type = 2
+amount = 9
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_ax0xe"]
+script = ExtResource("2_kctv0")
+id = &"mv_weave"
+display_name = "실 잣기"
+intent_type = 1
+intent_value = 9
+effects = Array[ExtResource("3_iq46o")]([SubResource("Resource_w3r1r")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_2d6ya")
+id = &"en_venom_matron"
+display_name = "독의 여주인"
+min_hp = 40
+max_hp = 46
+is_elite = true
+ai_pattern = SubResource("Resource_r0xxf")
+moves = Array[ExtResource("2_kctv0")]([SubResource("Resource_exw02"), SubResource("Resource_8om7o"), SubResource("Resource_ax0xe")])

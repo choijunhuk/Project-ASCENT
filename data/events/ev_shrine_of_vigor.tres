@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_offer"]
+script = ExtResource("3")
+result_text = "피를 바치자 몸속 깊은 곳에서 힘이 솟는다. (최대 체력 +8, 체력 -6)"
+max_hp_delta = 8
+hp_delta = -6
+
+[sub_resource type="Resource" id="c_offer"]
+script = ExtResource("2")
+text = "피를 바친다 (최대 체력 +8, 체력 -6)"
+conditions = {
+"min_hp": 8
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_offer")])
+
+[sub_resource type="Resource" id="o_rest"]
+script = ExtResource("3")
+result_text = "사당 앞에서 잠시 숨을 골랐다. (체력 +6)"
+hp_delta = 6
+
+[sub_resource type="Resource" id="c_rest"]
+script = ExtResource("2")
+text = "잠시 쉰다 (체력 +6)"
+outcomes = Array[ExtResource("3")]([SubResource("o_rest")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_shrine_of_vigor"
+title = "활력의 사당"
+description = "핏빛으로 물든 오래된 사당. 제단에 손을 대면 힘을 나눠줄 것만 같다."
+choices = Array[ExtResource("2")]([SubResource("c_offer"), SubResource("c_rest")])
+weight = 1.0

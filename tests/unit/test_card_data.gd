@@ -20,7 +20,7 @@ func _card(id: StringName) -> CardData:
 
 
 func test_database_loads_all_sample_cards() -> void:
-	assert_eq(_index.count(&"cards"), 11, "기본 5종 + 강화판 5종 + 저주 1종")
+	assert_eq(_index.count(&"cards"), 63, "베타 확장 카드 세트")
 	for id: StringName in BASE_CARD_IDS:
 		assert_true(_index.has_entry(&"cards", id), "카드 없음: %s" % id)
 		assert_true(_index.has_entry(&"cards", StringName(String(id) + "_up")), "강화판 없음: %s" % id)
@@ -115,12 +115,19 @@ func test_card_instance_cost_and_save() -> void:
 
 func test_upgrade_variants_excluded_flag() -> void:
 	# 보상/상점 추첨 풀은 강화판(is_upgrade_variant) + 저주/상태 카드를 제외한다.
-	var pool_size: int = 0
+	var pool: Array[CardData] = []
 	for card: Resource in _index.get_all(&"cards"):
 		var c := card as CardData
 		if c.is_upgrade_variant:
 			continue
 		if c.card_type == CardData.CardType.CURSE or c.card_type == CardData.CardType.STATUS:
 			continue
-		pool_size += 1
-	assert_eq(pool_size, 5, "추첨 풀 후보는 기본판 5종 (강화판/저주 제외)")
+		pool.append(c)
+	assert_gt(pool.size(), 20, "확장 카드 세트에서 추첨 풀이 충분히 크다")
+	for c: CardData in pool:
+		assert_false(c.is_upgrade_variant, "강화판 제외: %s" % c.id)
+		assert_ne(c.card_type, CardData.CardType.CURSE, "저주 제외: %s" % c.id)
+	# 저주/강화판이 실제로 배제됐는지 대표 사례 확인
+	var ids: Array = pool.map(func(c: CardData) -> StringName: return c.id)
+	assert_false(ids.has(&"cur_dead_weight"), "저주 카드 배제")
+	assert_false(ids.has(&"atk_strike_basic_up"), "강화판 배제")

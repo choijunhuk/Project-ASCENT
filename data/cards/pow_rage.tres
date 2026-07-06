@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_vue3p"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_0w21j"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_ce8en"]
+[ext_resource type="Resource" path="res://data/cards/pow_rage_up.tres" id="4_mgolx"]
+
+[sub_resource type="Resource" id="Resource_4wpav"]
+script = ExtResource("1_vue3p")
+effect_type = 11
+amount = 3
+
+[resource]
+script = ExtResource("2_0w21j")
+id = &"pow_rage"
+display_name = "격노"
+description = "완력 {magic}을 얻는다."
+card_type = 2
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_vue3p")]([SubResource("Resource_4wpav")])
+upgraded_version = ExtResource("4_mgolx")
+magic_number = 3
+sound_key = &"sfx_card"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_h4tm7"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_wkspi"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_84fbp"]
+
+[sub_resource type="Resource" id="Resource_0s47t"]
+script = ExtResource("1_h4tm7")
+amount = 5
+
+[resource]
+script = ExtResource("2_wkspi")
+id = &"atk_jab_up"
+display_name = "잽+"
+description = "적에게 {damage} 피해."
+cost = 0
+effects = Array[ExtResource("1_h4tm7")]([SubResource("Resource_0s47t")])
+is_upgrade_variant = true
+damage = 5
+sound_key = &"sfx_card"

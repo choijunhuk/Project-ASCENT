@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_uf173"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_8ic6f"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_c3xn8"]
+[ext_resource type="Resource" path="res://data/cards/atk_riposte_up.tres" id="4_due8t"]
+
+[sub_resource type="Resource" id="Resource_nrc0a"]
+script = ExtResource("1_uf173")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_gf3pl"]
+script = ExtResource("1_uf173")
+effect_type = 2
+amount = 5
+
+[resource]
+script = ExtResource("2_8ic6f")
+id = &"atk_riposte"
+display_name = "받아치기"
+description = "적에게 {damage} 피해. 방어도 {block}."
+effects = Array[ExtResource("1_uf173")]([SubResource("Resource_nrc0a"), SubResource("Resource_gf3pl")])
+upgraded_version = ExtResource("4_due8t")
+damage = 5
+block = 5
+sound_key = &"sfx_card"

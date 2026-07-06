@@ -43,6 +43,26 @@ func add_relic(relic_data: RelicData) -> void:
 	EventBus.relic_added.emit(relic_data.id)
 
 
+## 현재 캐릭터의 보상/상점 카드 풀. 캐릭터 전용 풀이 충분하면 그것을,
+## 아니면 Database 의 보상 적격 카드 전체를 쓴다 (단일 캐릭터 단계의 편의).
+## TODO(확장): 캐릭터가 늘면 전용 풀 + 무색 풀 분리로 전환.
+func character_card_pool() -> Array:
+	var character: CharacterData = Database.get_entry(&"characters", run_state.character_id) as CharacterData
+	if character != null and character.card_pool.size() > 8:
+		return character.card_pool
+	var pool: Array = []
+	for res: Resource in Database.get_all(&"cards"):
+		var c := res as CardData
+		if c.is_upgrade_variant:
+			continue
+		if c.rarity == CardData.Rarity.STARTER or c.rarity == CardData.Rarity.SPECIAL:
+			continue
+		if c.card_type == CardData.CardType.CURSE or c.card_type == CardData.CardType.STATUS:
+			continue
+		pool.append(c)
+	return pool
+
+
 ## 보유 유물 id 목록 (보상 추첨의 중복 제외용).
 func owned_relic_ids() -> Array:
 	if run_state == null:

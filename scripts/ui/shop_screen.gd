@@ -41,9 +41,8 @@ func _ensure_stock() -> void:
 	var config: ShopConfig = Database.get_entry(&"balance", &"shop_config") as ShopConfig
 	if config == null:
 		config = ShopConfig.new()
-	var character: CharacterData = Database.get_entry(&"characters", run.character_id) as CharacterData
 	var gen := ShopGenerator.new(config)
-	_stock = gen.generate(run.rng, character.card_pool if character else [],
+	_stock = gen.generate(run.rng, RunManager.character_card_pool(),
 		Database.get_all(&"relics"), RunManager.owned_relic_ids(),
 		int(run.flags.get("card_removals", 0)))
 	run.flags[key] = _stock

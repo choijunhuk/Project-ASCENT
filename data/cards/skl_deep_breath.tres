@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_jdlil"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_p5pvr"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_3m2a0"]
+[ext_resource type="Resource" path="res://data/cards/skl_deep_breath_up.tres" id="4_o5uay"]
+
+[sub_resource type="Resource" id="Resource_45byo"]
+script = ExtResource("1_jdlil")
+effect_type = 3
+amount = 2
+
+[resource]
+script = ExtResource("2_p5pvr")
+id = &"skl_deep_breath"
+display_name = "심호흡"
+description = "카드 {draw}장 드로우."
+cost = 0
+card_type = 1
+target_type = 3
+effects = Array[ExtResource("1_jdlil")]([SubResource("Resource_45byo")])
+upgraded_version = ExtResource("4_o5uay")
+exhaust = true
+draw_amount = 2
+sound_key = &"sfx_card"

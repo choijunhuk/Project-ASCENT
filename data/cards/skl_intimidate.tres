@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_0l0ex"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_d6e7u"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_8x1dw"]
+[ext_resource type="Resource" path="res://data/cards/skl_intimidate_up.tres" id="4_3agxi"]
+
+[sub_resource type="Resource" id="Resource_fnqwu"]
+script = ExtResource("3_8x1dw")
+status_id = &"st_frail"
+
+[resource]
+script = ExtResource("2_d6e7u")
+id = &"skl_intimidate"
+display_name = "위협"
+description = "모든 적에게 쇠약 {magic}. 소멸."
+cost = 0
+card_type = 1
+rarity = 2
+target_type = 1
+upgraded_version = ExtResource("4_3agxi")
+exhaust = true
+magic_number = 1
+status_effects = Array[ExtResource("3_8x1dw")]([SubResource("Resource_fnqwu")])
+sound_key = &"sfx_card"

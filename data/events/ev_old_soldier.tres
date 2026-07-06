@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_listen"]
+script = ExtResource("3")
+result_text = "노병의 이야기 끝에, 그는 낡은 부적을 쥐여 주었다."
+add_relic_id = &"rl_veteran_sigil"
+
+[sub_resource type="Resource" id="c_listen"]
+script = ExtResource("2")
+text = "이야기를 듣는다 (유물 획득)"
+outcomes = Array[ExtResource("3")]([SubResource("o_listen")])
+
+[sub_resource type="Resource" id="o_coin"]
+script = ExtResource("3")
+result_text = "노병에게 동전을 쥐여 주자 축복을 빌어 주었다. (최대 체력 +4)"
+gold_delta = -15
+max_hp_delta = 4
+
+[sub_resource type="Resource" id="c_coin"]
+script = ExtResource("2")
+text = "동전을 건넨다 (골드 -15, 최대 체력 +4)"
+conditions = {
+"min_gold": 15
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_coin")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_old_soldier"
+title = "늙은 병사"
+description = "한쪽 다리를 잃은 늙은 병사가 벽에 기대 앉아 지난 등반 이야기를 들려주려 한다."
+choices = Array[ExtResource("2")]([SubResource("c_listen"), SubResource("c_coin")])
+weight = 1.0

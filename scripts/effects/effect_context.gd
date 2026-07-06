@@ -15,6 +15,8 @@ var rng: RNGService = null
 var card: CardInstance = null
 ## 런 스코프 효과(골드 등)용 — 전투 밖(이벤트)이나 RunState 주입 시에만 설정
 var run_state: RunState = null
+## X비용 카드가 소모한 에너지 (x_scaling 효과의 반복 횟수). 기본 1.
+var x_value: int = 1
 
 
 func _init(p_battle: RefCounted, p_user: Combatant, p_targets: Array[Combatant], p_rng: RNGService) -> void:

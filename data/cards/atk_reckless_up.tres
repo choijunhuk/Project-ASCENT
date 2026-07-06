@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_7fheh"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_64ls5"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_yxeea"]
+
+[sub_resource type="Resource" id="Resource_8hcf1"]
+script = ExtResource("1_7fheh")
+amount = 16
+
+[sub_resource type="Resource" id="Resource_jr0u5"]
+script = ExtResource("1_7fheh")
+effect_type = 3
+amount = 1
+
+[resource]
+script = ExtResource("2_64ls5")
+id = &"atk_reckless_up"
+display_name = "저돌+"
+description = "적에게 {damage} 피해. 카드 1장 드로우. 소멸."
+rarity = 2
+effects = Array[ExtResource("1_7fheh")]([SubResource("Resource_8hcf1"), SubResource("Resource_jr0u5")])
+is_upgrade_variant = true
+exhaust = true
+damage = 16
+draw_amount = 1
+sound_key = &"sfx_card"

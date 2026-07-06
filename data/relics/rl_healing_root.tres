@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_wqp5d"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_m6ppi"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_qdoc4"]
+
+[sub_resource type="Resource" id="Resource_l8iqn"]
+script = ExtResource("3_qdoc4")
+effect_type = 10
+amount = 1
+
+[sub_resource type="Resource" id="Resource_jlqgb"]
+script = ExtResource("2_m6ppi")
+timing = 3
+effects = Array[ExtResource("3_qdoc4")]([SubResource("Resource_l8iqn")])
+
+[resource]
+script = ExtResource("1_wqp5d")
+id = &"rl_healing_root"
+display_name = "치유의 뿌리"
+description = "매 턴 종료 시 체력을 1 회복한다."
+triggers = Array[ExtResource("2_m6ppi")]([SubResource("Resource_jlqgb")])

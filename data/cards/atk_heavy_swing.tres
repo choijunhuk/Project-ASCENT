@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_l5hqo"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_1wch2"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_0xqjc"]
+[ext_resource type="Resource" path="res://data/cards/atk_heavy_swing_up.tres" id="4_lawdx"]
+
+[sub_resource type="Resource" id="Resource_724h7"]
+script = ExtResource("1_l5hqo")
+amount = 14
+
+[resource]
+script = ExtResource("2_1wch2")
+id = &"atk_heavy_swing"
+display_name = "묵직한 일격"
+description = "적에게 {damage} 피해."
+cost = 2
+effects = Array[ExtResource("1_l5hqo")]([SubResource("Resource_724h7")])
+upgraded_version = ExtResource("4_lawdx")
+damage = 14
+sound_key = &"sfx_card"

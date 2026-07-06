@@ -312,7 +312,7 @@ func _go_to_rewards() -> void:
 	if reward_config == null:
 		reward_config = RewardConfig.new()
 	var generator := RewardGenerator.new(reward_config)
-	var card_pool: Array = character.card_pool if character != null else []
+	var card_pool: Array = RunManager.character_card_pool()
 	var relic_pool: Array = Database.get_all(&"relics")
 	var battle_type: StringName = _args.get("battle_type", &"normal")
 	var reward: Dictionary = generator.generate(

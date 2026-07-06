@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_1t2gt"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_aowhk"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_kahfx"]
+
+[sub_resource type="Resource" id="Resource_hc250"]
+script = ExtResource("3_kahfx")
+effect_type = 5
+amount = 2
+status_id = &"st_agility"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_okdsh"]
+script = ExtResource("2_aowhk")
+effects = Array[ExtResource("3_kahfx")]([SubResource("Resource_hc250")])
+
+[resource]
+script = ExtResource("1_1t2gt")
+id = &"rl_meditation_beads"
+display_name = "명상 염주"
+description = "전투 시작 시 민첩을 2 얻는다."
+triggers = Array[ExtResource("2_aowhk")]([SubResource("Resource_okdsh")])

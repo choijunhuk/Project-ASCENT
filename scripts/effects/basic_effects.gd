@@ -9,12 +9,17 @@ class DealDamageEffect:
 	extends Effect
 
 	func execute(data: EffectData, ctx: EffectContext) -> void:
+		# x_scaling 카드는 소모 에너지(x_value)만큼 타격을 반복한다
+		var hits: int = ctx.x_value if data.params.get("x_scaling", false) else 1
 		for target: Combatant in Effect.resolve_targets(data, ctx):
 			if target.is_dead():
 				continue
-			var amount: int = ctx.battle.calculate_damage(ctx.user, target, data.amount)
-			var result: Dictionary = target.take_hit(amount)
-			ctx.battle.on_damage_applied(ctx.user, target, result)
+			for h in hits:
+				if target.is_dead():
+					break
+				var amount: int = ctx.battle.calculate_damage(ctx.user, target, data.amount)
+				var result: Dictionary = target.take_hit(amount)
+				ctx.battle.on_damage_applied(ctx.user, target, result)
 
 
 class DealDamageToAllEffect:

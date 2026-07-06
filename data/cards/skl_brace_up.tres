@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_hq73w"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_uchyc"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_6eogu"]
+
+[sub_resource type="Resource" id="Resource_phiri"]
+script = ExtResource("1_hq73w")
+effect_type = 2
+amount = 11
+
+[resource]
+script = ExtResource("2_uchyc")
+id = &"skl_brace_up"
+display_name = "대비+"
+description = "방어도 {block}."
+card_type = 1
+target_type = 2
+effects = Array[ExtResource("1_hq73w")]([SubResource("Resource_phiri")])
+is_upgrade_variant = true
+block = 11
+sound_key = &"sfx_card"

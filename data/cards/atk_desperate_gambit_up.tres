@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_werqj"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_qvoos"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_msh8u"]
+
+[sub_resource type="Resource" id="Resource_pvakk"]
+script = ExtResource("1_werqj")
+amount = 7
+params = {
+"x_scaling": true
+}
+
+[resource]
+script = ExtResource("2_qvoos")
+id = &"atk_desperate_gambit_up"
+display_name = "필사의 도박+"
+description = "X비용. 소모한 에너지만큼 {damage} 피해를 반복."
+cost = -1
+rarity = 3
+effects = Array[ExtResource("1_werqj")]([SubResource("Resource_pvakk")])
+is_upgrade_variant = true
+damage = 7
+sound_key = &"sfx_card"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_25e48"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_m1isb"]
+
+[resource]
+script = ExtResource("1_25e48")
+id = &"rl_bronze_scales"
+display_name = "청동 비늘"
+description = "방어도를 얻을 때마다 추가로 2 얻는다."
+modifiers = {
+"block_gain_flat": 2
+}

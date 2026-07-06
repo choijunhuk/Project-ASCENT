@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_7kp3h"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ilysj"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_4e714"]
+[ext_resource type="Resource" path="res://data/cards/atk_whirlwind_up.tres" id="4_w3wqw"]
+
+[sub_resource type="Resource" id="Resource_qko8h"]
+script = ExtResource("1_7kp3h")
+effect_type = 1
+amount = 7
+
+[resource]
+script = ExtResource("2_ilysj")
+id = &"atk_whirlwind"
+display_name = "회전 베기"
+description = "모든 적에게 {damage} 피해."
+cost = 2
+rarity = 2
+target_type = 1
+effects = Array[ExtResource("1_7kp3h")]([SubResource("Resource_qko8h")])
+upgraded_version = ExtResource("4_w3wqw")
+damage = 7
+tags = Array[StringName]([&"aoe"])
+sound_key = &"sfx_card"

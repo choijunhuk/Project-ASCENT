@@ -36,7 +36,7 @@ func _new_run(gold: int = 100, hp: int = 50, max_hp: int = 70) -> RunState:
 # ── 이벤트 결과 처리 ─────────────────────────────────────────
 
 func test_event_data_loads() -> void:
-	assert_eq(content.count(&"events"), 5, "샘플 이벤트 5종")
+	assert_eq(content.count(&"events"), 10, "이벤트 10종")
 	var medic: EventData = content.get_entry(&"events", &"ev_wandering_medic") as EventData
 	assert_not_null(medic)
 	assert_eq(medic.choices.size(), 3)
