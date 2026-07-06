@@ -233,4 +233,14 @@ func _pick_encounter(node_type: StringName) -> Array:
 				pool.append(e.id)
 	if pool.is_empty():
 		pool = [&"en_gnawer_rat"]
-	return [RunManager.run_state.rng.pick(RNGService.STREAM_MAP, pool)]
+	var rng: RNGService = RunManager.run_state.rng
+	# 엘리트·보스는 항상 단일. 일반 전투만 확률적으로 무리 구성.
+	var group_size: int = 1
+	if not want_elite and not want_boss:
+		var config: MapConfig = Database.get_entry(&"balance", &"map_config") as MapConfig
+		if config != null and rng.chance(RNGService.STREAM_MAP, config.normal_multi_enemy_chance):
+			group_size = rng.randi_range(RNGService.STREAM_MAP, 2, maxi(2, config.normal_multi_enemy_max))
+	var ids: Array = []
+	for _i in range(group_size):
+		ids.append(rng.pick(RNGService.STREAM_MAP, pool))
+	return ids
