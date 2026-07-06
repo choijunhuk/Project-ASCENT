@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic_up.tres" id="3"]
+
+[sub_resource type="Resource" id="Resource_eff1"]
+script = ExtResource("2")
+effect_type = 2
+amount = 5
+
+[resource]
+script = ExtResource("1")
+id = &"def_guard_basic"
+display_name = "방비"
+description = "방어도를 {block} 얻는다."
+cost = 1
+card_type = 1
+rarity = 0
+target_type = 2
+effects = Array[ExtResource("2")]([SubResource("Resource_eff1")])
+upgraded_version = ExtResource("3")
+block = 5
+sound_key = &"sfx_block"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/cards/atk_cleave_all_up.tres" id="3"]
+
+[sub_resource type="Resource" id="Resource_eff1"]
+script = ExtResource("2")
+effect_type = 1
+amount = 4
+
+[resource]
+script = ExtResource("1")
+id = &"atk_cleave_all"
+display_name = "휩쓸기"
+description = "모든 적에게 {damage} 피해를 준다."
+cost = 1
+card_type = 0
+rarity = 1
+target_type = 1
+effects = Array[ExtResource("2")]([SubResource("Resource_eff1")])
+upgraded_version = ExtResource("3")
+damage = 4
+tags = Array[StringName]([&"aoe"])
+sound_key = &"sfx_attack_heavy"

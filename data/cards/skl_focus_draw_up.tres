@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="2"]
+
+[sub_resource type="Resource" id="Resource_eff1"]
+script = ExtResource("2")
+effect_type = 3
+amount = 3
+
+[resource]
+script = ExtResource("1")
+id = &"skl_focus_draw_up"
+display_name = "집중+"
+description = "카드를 {draw}장 뽑는다."
+cost = 1
+card_type = 1
+rarity = 1
+target_type = 3
+effects = Array[ExtResource("2")]([SubResource("Resource_eff1")])
+is_upgrade_variant = true
+draw_amount = 3
+sound_key = &"sfx_draw"
