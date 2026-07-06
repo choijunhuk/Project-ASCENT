@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Project ASCENT — 데모 빌드 스크립트 (18단계)
+#
+# 내보내기 템플릿(1.3GB) 없이도 동작하도록 --export-pack 으로 .pck 만 굽는다.
+# 템플릿이 설치돼 있으면 --export-release 로 실행 파일까지 만들 수 있다.
+#
+# 사용법:
+#   tools/build_demo.sh              # PCK 만 생성 (템플릿 불필요)
+#   GODOT=godot4 tools/build_demo.sh # Godot 실행 파일명 지정
+set -euo pipefail
+
+GODOT="${GODOT:-godot}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+VERSION="$("$GODOT" --headless --path . --quit-after 1 2>/dev/null >/dev/null; \
+  grep -oP 'config/version="\K[^"]+' project.godot)"
+OUT_DIR="build"
+DIST_DIR="dist"
+PCK="$OUT_DIR/project-ascent.pck"
+
+mkdir -p "$OUT_DIR" "$DIST_DIR"
+
+echo "==> 리소스 임포트 (최초 1회 캐시 생성)"
+"$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+
+echo "==> PCK 내보내기: $PCK"
+"$GODOT" --headless --export-pack "Linux/X11" "$PCK"
+
+echo "==> 스모크 테스트 (부팅 확인)"
+if "$GODOT" --headless --main-pack "$PCK" --quit-after 8 2>&1 \
+    | grep -iE "SCRIPT ERROR|Resource file not found|Failed loading"; then
+  echo "!! 부팅 중 오류 발견 — 빌드 중단" >&2
+  exit 1
+fi
+echo "   부팅 OK (오류 없음)"
+
+echo "==> itch.io 배포용 zip 생성"
+ZIP="$DIST_DIR/project-ascent-${VERSION}.zip"
+rm -f "$ZIP"
+# PCK + 실행 안내를 함께 압축. (실제 실행 파일은 템플릿 설치 후 --export-release)
+cp README.md "$OUT_DIR/README.txt" 2>/dev/null || true
+( cd "$OUT_DIR" && zip -q -r "../$ZIP" project-ascent.pck README.txt )
+rm -f "$OUT_DIR/README.txt"
+
+echo ""
+echo "완료:"
+echo "  PCK : $PCK"
+echo "  ZIP : $ZIP"
+echo ""
+echo "실행: godot --main-pack $PCK"

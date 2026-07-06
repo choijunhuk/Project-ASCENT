@@ -18,7 +18,9 @@ func load_dir(category: StringName, dir_path: String) -> int:
 	var file_name: String = dir.get_next()
 	while file_name != "":
 		if not dir.current_is_dir() and _is_resource_file(file_name):
-			var res: Resource = load(dir_path.path_join(file_name))
+			# 내보내기 빌드에서는 파일명이 .tres.remap 이므로 실제 로드 경로는 .remap 제거.
+			var load_name: String = file_name.trim_suffix(".remap")
+			var res: Resource = load(dir_path.path_join(load_name))
 			if res != null and register(category, res):
 				count += 1
 		file_name = dir.get_next()

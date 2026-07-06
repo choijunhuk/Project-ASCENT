@@ -14,6 +14,18 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue)
 	settings_button.pressed.connect(_on_settings)
 	quit_button.pressed.connect(_on_quit)
+	_add_version_label()
+
+
+func _add_version_label() -> void:
+	var version: String = str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
+	var label := Label.new()
+	label.text = "v%s" % version
+	label.add_theme_font_size_override("font_size", 14)
+	label.modulate = Color(0.7, 0.7, 0.75)
+	label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	label.position += Vector2(-90, -30)
+	add_child(label)
 
 
 func _on_new_game() -> void:

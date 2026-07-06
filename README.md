@@ -44,6 +44,28 @@ godot --headless --path . --import                                # 최초 1회
 godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스트
 ```
 
+## 데모 빌드·배포 (18단계)
+
+배포 산출물은 커밋하지 않는다(`build/`, `dist/`는 `.gitignore`). 아래 스크립트가
+PCK를 굽고 부팅 스모크 테스트까지 수행한 뒤 itch.io 업로드용 zip을 만든다.
+
+```bash
+tools/build_demo.sh          # build/project-ascent.pck + dist/project-ascent-<버전>.zip
+```
+
+빌드된 데모는 엔진 실행 파일만 있으면 클린 머신에서 바로 돈다:
+
+```bash
+godot --main-pack build/project-ascent.pck            # 데모 실행
+xvfb-run -a godot --main-pack build/project-ascent.pck  # 헤드리스 렌더 확인
+```
+
+> **내보내기 템플릿 없이 빌드**: 정식 실행 파일(`.x86_64`/`.exe`)은 1.3GB 내보내기
+> 템플릿이 필요하다. 템플릿이 없어도 `--export-pack`으로 PCK만 구우면 위처럼 엔진
+> 바이너리 + PCK 조합으로 배포·실행할 수 있다(`export_presets.cfg`에 Linux/Windows
+> 프리셋 정의). 템플릿 설치 후에는 `godot --headless --export-release "Linux/X11"`로
+> 단일 실행 파일까지 만들 수 있다.
+
 ## 구조 요약
 
 | 경로 | 내용 |
@@ -74,4 +96,4 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 - [x] 15단계: 디버그 패널(F1) — **알파(10~15단계) 완료: 런이 돌아간다**
 - [x] 16단계: 콘텐츠 확장 (카드 63/적 14/유물 17/이벤트 10/상태 7, 1층 완주)
 - [x] 17단계: 절차적 SFX + 피격 연출 + 설정 화면(볼륨/입력방식)
-- [ ] 18단계: 데모 빌드·배포 준비 (다음)
+- [x] 18단계: 데모 빌드·배포 준비 (`--export-pack` PCK + 부팅 스모크 테스트 + itch.io zip, 클린 실행 확인) — **데모 완성**

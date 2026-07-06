@@ -3,6 +3,12 @@
 *.translation
 export_presets.cfg.secret
 
+# Build 산출물 (배포용 빌드는 커밋하지 않는다)
+build/
+dist/
+*.pck
+*.zip
+
 # Editor/OS
 *.tmp
 .DS_Store
