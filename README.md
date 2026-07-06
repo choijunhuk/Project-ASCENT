@@ -4,6 +4,17 @@ Godot 4 기반 오리지널 턴제 덱빌딩 로그라이크. (작업용 코드�
 
 설계 전문은 [DESIGN.md](DESIGN.md) 참조. 모든 개발은 그 문서의 18단계 로드맵을 따른다.
 
+## 스크린샷
+
+| 메인 메뉴 | 노드 맵 |
+|---|---|
+| ![메인 메뉴](docs/screenshots/main_menu.png) | ![노드 맵](docs/screenshots/run_map.png) |
+| **캐릭터 선택** | **전투** |
+| ![캐릭터 선택](docs/screenshots/character_select.png) | ![전투](docs/screenshots/battle.png) |
+
+> 스크린샷은 `tools/capture_screens.gd` 로 실제 렌더해 자동 생성한다:
+> `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --script res://tools/capture_screens.gd`
+
 ## 요구 사항
 
 - Godot **4.3+** (개발 기준: 4.5.2-stable)
