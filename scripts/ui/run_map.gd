@@ -176,8 +176,8 @@ func _update_hud() -> void:
 	var hud: Label = get_node_or_null("Hud")
 	if hud != null:
 		var asc: String = "   승천 %d" % run.ascension if run.ascension > 0 else ""
-		hud.text = "체력 %d/%d   골드 %d   유물 %d%s" % [
-			run.current_hp, run.max_hp, run.gold, run.relics.size(), asc]
+		hud.text = "체력 %d/%d   골드 %d   유물 %d%s   시드 %d" % [
+			run.current_hp, run.max_hp, run.gold, run.relics.size(), asc, run.run_seed]
 
 
 func _on_node_pressed(node: MapNode) -> void:
