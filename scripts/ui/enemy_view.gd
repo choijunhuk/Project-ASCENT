@@ -114,3 +114,30 @@ func _intent_text() -> String:
 func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		clicked.emit(self)
+
+
+## 피격 연출: 흔들림 + 피해 숫자 팝업 (스킵해도 로직에 영향 없음).
+func play_hit(hp_lost: int, blocked: int) -> void:
+	if not is_node_ready():
+		return
+	var base: Vector2 = position
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "position", base + Vector2(6, 0), 0.03)
+	tween.tween_property(self, "position", base - Vector2(6, 0), 0.03)
+	tween.tween_property(self, "position", base, 0.03)
+	_popup("-%d" % hp_lost if hp_lost > 0 else "막힘", Color(1, 0.5, 0.4) if hp_lost > 0 else Color(0.6, 0.8, 1.0))
+
+
+func _popup(text: String, color: Color) -> void:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 22)
+	label.modulate = color
+	label.position = Vector2(size.x * 0.5 - 12, 10)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(label)
+	var t: Tween = create_tween()
+	t.set_parallel(true)
+	t.tween_property(label, "position:y", -20.0, 0.6)
+	t.tween_property(label, "modulate:a", 0.0, 0.6)
+	t.chain().tween_callback(label.queue_free)

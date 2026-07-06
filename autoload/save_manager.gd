@@ -112,6 +112,38 @@ func delete_run_save() -> void:
 		DirAccess.remove_absolute(RUN_SAVE_PATH)
 
 
+# ── 설정 ─────────────────────────────────────────────────────
+
+const DEFAULT_SETTINGS: Dictionary = {
+	"master_volume": 0.8,
+	"sfx_volume": 0.9,
+	"input_mode": "click",  # click | drag (드래그는 후속 과제)
+}
+
+
+func load_settings() -> Dictionary:
+	var settings: Dictionary = DEFAULT_SETTINGS.duplicate()
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return settings
+	var file: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.READ)
+	if file == null:
+		return settings
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if parsed is Dictionary:
+		settings.merge(parsed, true)
+	return settings
+
+
+func save_settings(settings: Dictionary) -> void:
+	_ensure_dir()
+	var file: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify(settings, "\t"))
+	file.close()
+
+
 # ── 마이그레이션 훅 ──────────────────────────────────────────
 
 func _migrate(data: Dictionary) -> Dictionary:

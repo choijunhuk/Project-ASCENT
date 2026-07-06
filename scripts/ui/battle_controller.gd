@@ -183,7 +183,9 @@ func _subscribe() -> void:
 	engine.enemy_intent_updated.connect(func(_e: EnemyInstance) -> void: _refresh_enemies())
 	engine.piles_changed.connect(_refresh_hand)
 	engine.hp_changed.connect(func(_c: Combatant) -> void: _refresh_combatants())
-	engine.block_gained.connect(func(_c: Combatant, _a: int) -> void: _refresh_combatants())
+	engine.block_gained.connect(func(_c: Combatant, _a: int) -> void:
+		AudioManager.play_sfx(&"sfx_block")
+		_refresh_combatants())
 	engine.status_applied.connect(func(_c: Combatant, _s: StringName, _n: int) -> void: _refresh_combatants())
 	engine.energy_changed.connect(func(_e: int) -> void: _refresh_hand())
 	engine.battle_won.connect(_on_battle_won)
@@ -274,11 +276,17 @@ func _on_turn_started(is_player: bool, turn_number: int) -> void:
 
 func _on_card_played(card: CardInstance) -> void:
 	_log("카드 사용: %s" % card.get_display_name())
+	AudioManager.play_sfx(card.data.sound_key if card.data.sound_key != &"" else &"sfx_card")
 
 
 func _on_damage_dealt(attacker: Combatant, target: Combatant, blocked: int, hp_lost: int) -> void:
 	var src: String = attacker.display_name if attacker != null else "효과"
 	_log("%s → %s: 피해 %d (방어 %d)" % [src, target.display_name, hp_lost, blocked])
+	AudioManager.play_sfx(&"sfx_hit")
+	# 피격 연출: 대상이 적이면 해당 뷰에 흔들림+팝업
+	for view: EnemyView in _enemy_views:
+		if view.enemy == target:
+			view.play_hit(hp_lost, blocked)
 
 
 func _on_enemy_killed(enemy: EnemyInstance) -> void:
@@ -287,6 +295,7 @@ func _on_enemy_killed(enemy: EnemyInstance) -> void:
 
 
 func _on_battle_won() -> void:
+	AudioManager.play_sfx(&"sfx_win")
 	_sync_hp_to_run()
 	if RunManager.has_active_run():
 		_go_to_rewards()
@@ -295,6 +304,7 @@ func _on_battle_won() -> void:
 
 
 func _on_battle_lost() -> void:
+	AudioManager.play_sfx(&"sfx_lose")
 	_sync_hp_to_run()
 	_show_result("패배...", Color(1.0, 0.5, 0.5))
 

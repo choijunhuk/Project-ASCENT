@@ -17,6 +17,7 @@ func _ready() -> void:
 
 
 func _on_new_game() -> void:
+	AudioManager.play_sfx(&"sfx_button")
 	SceneLoader.change_screen(Screens.CHARACTER_SELECT)
 
 
