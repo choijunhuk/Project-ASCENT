@@ -5,7 +5,8 @@ extends AscentTestCase
 ## - 구조 무결성(풀 9종+/시작 덱/유물/체력)
 ## - 보상 성장 모델로 1막을 여러 시드 중 다수 완주
 
-const CHARACTERS: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent"]
+const CHARACTERS: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent",
+	"ch_flame_duelist", "ch_blood_berserker"]
 const SEEDS: Array = [11, 3003, 707]
 
 

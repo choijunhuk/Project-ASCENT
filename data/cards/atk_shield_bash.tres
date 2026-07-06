@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_ywmo6"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_1a5hp"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_5bejb"]
+[ext_resource type="Resource" path="res://data/cards/atk_shield_bash_up.tres" id="4_mjiwg"]
+
+[sub_resource type="Resource" id="Resource_qils7"]
+script = ExtResource("1_ywmo6")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_dfxha"]
+script = ExtResource("3_5bejb")
+status_id = &"st_frail"
+
+[resource]
+script = ExtResource("2_1a5hp")
+id = &"atk_shield_bash"
+display_name = "방패 강타"
+description = "적에게 {damage} 피해. 쇠약 {magic}."
+effects = Array[ExtResource("1_ywmo6")]([SubResource("Resource_qils7")])
+upgraded_version = ExtResource("4_mjiwg")
+damage = 8
+magic_number = 1
+status_effects = Array[ExtResource("3_5bejb")]([SubResource("Resource_dfxha")])
+sound_key = &"sfx_card"

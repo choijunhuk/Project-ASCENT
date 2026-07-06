@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = &"ascension_config"
-max_level = 10
+max_level = 20
 enemy_hp_mult_per_level = 0.06
 enemy_might_per_level = 0.5
 player_hp_penalty_per_level = 3

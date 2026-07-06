@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_mv4dy"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_vrscy"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_fnf2m"]
+
+[sub_resource type="Resource" id="Resource_r0y5t"]
+script = ExtResource("3_fnf2m")
+effect_type = 3
+amount = 2
+
+[sub_resource type="Resource" id="Resource_tg34w"]
+script = ExtResource("2_vrscy")
+timing = 2
+effects = Array[ExtResource("3_fnf2m")]([SubResource("Resource_r0y5t")])
+once_per_battle = true
+
+[resource]
+script = ExtResource("1_mv4dy")
+id = &"rl_focus_lens"
+display_name = "집중의 렌즈"
+description = "전투의 첫 턴에 카드를 2장 더 뽑는다."
+rarity = 1
+triggers = Array[ExtResource("2_vrscy")]([SubResource("Resource_tg34w")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_6oeny"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_nxxg8"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_6sepe"]
+[ext_resource type="Resource" path="res://data/cards/skl_rally_up.tres" id="4_xtcnk"]
+
+[sub_resource type="Resource" id="Resource_yth7n"]
+script = ExtResource("1_6oeny")
+effect_type = 2
+amount = 5
+
+[sub_resource type="Resource" id="Resource_wth6v"]
+script = ExtResource("1_6oeny")
+effect_type = 11
+amount = 2
+
+[resource]
+script = ExtResource("2_nxxg8")
+id = &"skl_rally"
+display_name = "결집"
+description = "방어도 {block}. 완력 {magic}. 소멸."
+card_type = 1
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_6oeny")]([SubResource("Resource_yth7n"), SubResource("Resource_wth6v")])
+upgraded_version = ExtResource("4_xtcnk")
+exhaust = true
+block = 5
+magic_number = 2
+sound_key = &"sfx_card"

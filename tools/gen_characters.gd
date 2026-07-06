@@ -63,6 +63,42 @@ var CHARACTERS: Array = [
 			"def_guard_basic",
 		],
 	},
+	{
+		"id": "ch_flame_duelist",
+		"name": "불꽃 검객",
+		"desc": "화염 검술을 익힌 결투가. 적을 불사르며 연속 검격으로 몰아붙인다.",
+		"style": "화상과 연속 공격으로 화력을 쏟아붓는 공세형",
+		"max_hp": 66,
+		"gold": 99,
+		"deck": [
+			["atk_strike_basic", 4], ["def_guard_basic", 3], ["atk_immolate", 1],
+			["atk_lacerate", 1], ["skl_focus_mind", 1],
+		],
+		"relics": ["rl_berserker_mask"],
+		"pool": [
+			"atk_immolate", "atk_lacerate", "atk_cross_slash", "atk_pierce",
+			"atk_heavy_swing", "atk_earthshaker", "skl_war_cry", "skl_focus_mind",
+			"pow_kindle", "pow_rage", "def_guard_basic",
+		],
+	},
+	{
+		"id": "ch_blood_berserker",
+		"name": "피의 광전사",
+		"desc": "체력을 태워 힘을 쥐어짜는 광전사. 적을 쓰러뜨릴수록 되살아난다.",
+		"style": "체력을 소모·회복하며 몰아치는 고체력 공세형",
+		"max_hp": 80,
+		"gold": 99,
+		"deck": [
+			["atk_strike_basic", 4], ["def_guard_basic", 3], ["atk_bloodletter", 2],
+			["skl_rally", 1],
+		],
+		"relics": ["rl_vampiric_talon"],
+		"pool": [
+			"atk_bloodletter", "atk_reckless", "atk_cross_slash", "atk_heavy_swing",
+			"atk_finisher", "skl_rally", "skl_iron_guard", "pow_bloodlust",
+			"pow_flowing_blood", "pow_kindle", "def_guard_basic",
+		],
+	},
 ]
 
 

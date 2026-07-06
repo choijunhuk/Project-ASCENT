@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_ix8pv"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ebu65"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_cnlyk"]
+[ext_resource type="Resource" path="res://data/cards/atk_lacerate_up.tres" id="4_4rtej"]
+
+[sub_resource type="Resource" id="Resource_gvnie"]
+script = ExtResource("1_ix8pv")
+amount = 5
+
+[sub_resource type="Resource" id="Resource_brf18"]
+script = ExtResource("3_cnlyk")
+status_id = &"st_toxin"
+stacks = 2
+
+[resource]
+script = ExtResource("2_ebu65")
+id = &"atk_lacerate"
+display_name = "난자"
+description = "적에게 {damage} 피해. 맹독 {magic}."
+effects = Array[ExtResource("1_ix8pv")]([SubResource("Resource_gvnie")])
+upgraded_version = ExtResource("4_4rtej")
+damage = 5
+magic_number = 2
+status_effects = Array[ExtResource("3_cnlyk")]([SubResource("Resource_brf18")])
+sound_key = &"sfx_card"

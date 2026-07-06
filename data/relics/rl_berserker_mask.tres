@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_decs0"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_jmki5"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_tdjur"]
+
+[sub_resource type="Resource" id="Resource_th50g"]
+script = ExtResource("3_tdjur")
+effect_type = 5
+amount = 3
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_mlmxc"]
+script = ExtResource("2_jmki5")
+effects = Array[ExtResource("3_tdjur")]([SubResource("Resource_th50g")])
+
+[resource]
+script = ExtResource("1_decs0")
+id = &"rl_berserker_mask"
+display_name = "광전사의 가면"
+description = "전투 시작 시 완력을 3 얻는다."
+rarity = 1
+triggers = Array[ExtResource("2_jmki5")]([SubResource("Resource_mlmxc")])

@@ -21,7 +21,8 @@ func _rm() -> Node:
 
 func _initialize() -> void:
 	print("=== 밸런스 시뮬 (%d시드 × 3막) ===" % SEEDS.size())
-	var characters: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent"]
+	var characters: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent",
+		"ch_flame_duelist", "ch_blood_berserker"]
 	for cid: String in characters:
 		var full_wins: int = 0
 		var act_clears: Array = [0, 0, 0]  # 각 막 클리어 수

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_vrraf"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_hw82v"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_erljs"]
+[ext_resource type="Resource" path="res://data/cards/skl_focus_mind_up.tres" id="4_qi6ur"]
+
+[sub_resource type="Resource" id="Resource_xnt44"]
+script = ExtResource("1_vrraf")
+effect_type = 3
+amount = 1
+
+[sub_resource type="Resource" id="Resource_tpkej"]
+script = ExtResource("1_vrraf")
+effect_type = 12
+amount = 1
+
+[resource]
+script = ExtResource("2_hw82v")
+id = &"skl_focus_mind"
+display_name = "정신 집중"
+description = "카드 {draw}장 드로우. 민첩 1. 소멸."
+cost = 0
+card_type = 1
+target_type = 3
+effects = Array[ExtResource("1_vrraf")]([SubResource("Resource_xnt44"), SubResource("Resource_tpkej")])
+upgraded_version = ExtResource("4_qi6ur")
+exhaust = true
+draw_amount = 1
+sound_key = &"sfx_card"

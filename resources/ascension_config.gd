@@ -7,7 +7,7 @@ extends Resource
 @export var id: StringName = &"ascension_config"
 
 ## 선택 가능한 최고 승천 레벨 (0 = 표준 난이도).
-@export var max_level: int = 10
+@export var max_level: int = 20
 
 @export_group("적 강화")
 ## 레벨당 적 최대 체력 배수 증가 (0.06 = 레벨당 +6%).

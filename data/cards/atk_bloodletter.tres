@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_fijpi"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_jn1dt"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_8sphy"]
+[ext_resource type="Resource" path="res://data/cards/atk_bloodletter_up.tres" id="4_eyyxq"]
+
+[sub_resource type="Resource" id="Resource_cpv62"]
+script = ExtResource("1_fijpi")
+amount = 6
+
+[sub_resource type="Resource" id="Resource_sempr"]
+script = ExtResource("1_fijpi")
+effect_type = 10
+amount = 3
+
+[resource]
+script = ExtResource("2_jn1dt")
+id = &"atk_bloodletter"
+display_name = "방혈"
+description = "적에게 {damage} 피해. 체력 3 회복."
+rarity = 2
+effects = Array[ExtResource("1_fijpi")]([SubResource("Resource_cpv62"), SubResource("Resource_sempr")])
+upgraded_version = ExtResource("4_eyyxq")
+damage = 6
+sound_key = &"sfx_card"

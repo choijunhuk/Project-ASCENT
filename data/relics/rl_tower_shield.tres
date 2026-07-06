@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_ay6b5"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_w1ujj"]
+
+[resource]
+script = ExtResource("1_ay6b5")
+id = &"rl_tower_shield"
+display_name = "탑 방패"
+description = "방어도를 얻을 때마다 추가로 3 얻는다."
+rarity = 1
+modifiers = {
+"block_gain_flat": 3
+}

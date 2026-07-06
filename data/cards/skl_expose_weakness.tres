@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_gwxrf"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_a2io2"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_iyim5"]
+[ext_resource type="Resource" path="res://data/cards/skl_expose_weakness_up.tres" id="4_rc4q8"]
+
+[sub_resource type="Resource" id="Resource_fe3ck"]
+script = ExtResource("3_iyim5")
+status_id = &"st_expose"
+stacks = 3
+
+[resource]
+script = ExtResource("2_a2io2")
+id = &"skl_expose_weakness"
+display_name = "약점 간파"
+description = "적에게 노출 {magic}. 소멸."
+cost = 0
+card_type = 1
+upgraded_version = ExtResource("4_rc4q8")
+exhaust = true
+magic_number = 3
+status_effects = Array[ExtResource("3_iyim5")]([SubResource("Resource_fe3ck")])
+sound_key = &"sfx_card"

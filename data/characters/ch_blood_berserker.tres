@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_3nkw8"]
+[ext_resource type="Resource" path="res://data/cards/atk_bloodletter.tres" id="2_n7upt"]
+[ext_resource type="Resource" path="res://data/cards/atk_reckless.tres" id="3_ho5mc"]
+[ext_resource type="Resource" path="res://data/cards/atk_cross_slash.tres" id="4_cb14q"]
+[ext_resource type="Resource" path="res://data/cards/atk_heavy_swing.tres" id="5_hlsr0"]
+[ext_resource type="Resource" path="res://data/cards/atk_finisher.tres" id="6_xhw7l"]
+[ext_resource type="Resource" path="res://data/cards/skl_rally.tres" id="7_bhjt7"]
+[ext_resource type="Resource" path="res://data/cards/skl_iron_guard.tres" id="8_25wes"]
+[ext_resource type="Resource" path="res://data/cards/pow_bloodlust.tres" id="9_y8obu"]
+[ext_resource type="Resource" path="res://data/cards/pow_flowing_blood.tres" id="10_fnh0c"]
+[ext_resource type="Resource" path="res://data/cards/pow_kindle.tres" id="11_ypnhq"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="12_ktuho"]
+[ext_resource type="Script" path="res://resources/character_data.gd" id="13_np7ed"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="14_pmu1l"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="15_ra0it"]
+[ext_resource type="Resource" path="res://data/relics/rl_vampiric_talon.tres" id="16_hmk1k"]
+
+[resource]
+script = ExtResource("13_np7ed")
+id = &"ch_blood_berserker"
+display_name = "피의 광전사"
+description = "체력을 태워 힘을 쥐어짜는 광전사. 적을 쓰러뜨릴수록 되살아난다."
+play_style_summary = "체력을 소모·회복하며 몰아치는 고체력 공세형"
+max_hp = 80
+starting_deck = Array[ExtResource("1_3nkw8")]([ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("12_ktuho"), ExtResource("12_ktuho"), ExtResource("12_ktuho"), ExtResource("2_n7upt"), ExtResource("2_n7upt"), ExtResource("7_bhjt7")])
+starting_relics = Array[ExtResource("15_ra0it")]([ExtResource("16_hmk1k")])
+card_pool = Array[ExtResource("1_3nkw8")]([ExtResource("2_n7upt"), ExtResource("3_ho5mc"), ExtResource("4_cb14q"), ExtResource("5_hlsr0"), ExtResource("6_xhw7l"), ExtResource("7_bhjt7"), ExtResource("8_25wes"), ExtResource("9_y8obu"), ExtResource("10_fnh0c"), ExtResource("11_ypnhq"), ExtResource("12_ktuho")])
