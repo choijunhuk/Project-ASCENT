@@ -42,6 +42,8 @@ func _start() -> void:
 	_ensure_map()
 	_build_ui()
 	_render_map()
+	# 노드 완료 후 맵 복귀 = 자동 저장 시점 (런 시작 시에도 초기 저장)
+	SaveManager.autosave()
 
 
 func _ensure_map() -> void:

@@ -119,3 +119,21 @@ func set_state(state: Dictionary) -> void:
 		if not _streams.has(stream_name):
 			_create_stream(stream_name)
 		_streams[stream_name].state = int(streams[key])
+
+
+## JSON 저장용: 64비트 상태를 문자열로 인코딩해 double 정밀도 손실을 막는다.
+func get_save_state() -> Dictionary:
+	var streams: Dictionary = {}
+	for stream_name: StringName in _streams:
+		streams[String(stream_name)] = str(_streams[stream_name].state)
+	return {"run_seed": str(run_seed), "streams": streams}
+
+
+func set_save_state(state: Dictionary) -> void:
+	run_seed = int(str(state.get("run_seed", run_seed)))
+	var streams: Dictionary = state.get("streams", {})
+	for key: String in streams:
+		var stream_name := StringName(key)
+		if not _streams.has(stream_name):
+			_create_stream(stream_name)
+		_streams[stream_name].state = int(str(streams[key]))

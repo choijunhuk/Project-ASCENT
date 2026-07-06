@@ -21,7 +21,8 @@ func _on_new_game() -> void:
 
 
 func _on_continue() -> void:
-	pass  # TODO(14단계): SaveManager.load_run() → run_map 복귀
+	if SaveManager.load_run():
+		SceneLoader.change_screen(Screens.RUN_MAP)
 
 
 func _on_settings() -> void:

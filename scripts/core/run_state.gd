@@ -126,3 +126,58 @@ func selectable_nodes() -> Array[int]:
 
 func log_event(entry: Dictionary) -> void:
 	event_log.append(entry)
+
+
+# ── 저장/복원 ────────────────────────────────────────────────
+## 맵은 (run_seed, act) 로 재생성 가능하므로 저장하지 않는다 (SaveManager 가 로드 시 재생성).
+## 모든 콘텐츠는 id 로 저장하고 로드 시 Database 로 재해석한다 (수치를 굽지 않음).
+
+func to_save_dict() -> Dictionary:
+	var deck_data: Array = []
+	for card: Variant in deck:
+		deck_data.append((card as CardInstance).to_save_dict())
+	var relic_data: Array = []
+	for relic: Variant in relics:
+		relic_data.append((relic as RelicInstance).to_save_dict())
+	return {
+		"run_seed": str(run_seed),
+		"character_id": String(character_id),
+		"max_hp": max_hp,
+		"current_hp": current_hp,
+		"gold": gold,
+		"act": act,
+		"current_node_id": current_node_id,
+		"visited_node_ids": visited_node_ids.duplicate(),
+		"deck": deck_data,
+		"relics": relic_data,
+		"event_log": event_log.duplicate(true),
+		"flags": _json_safe_flags(),
+		"rng": rng.get_save_state(),
+	}
+
+
+## JSON 직렬화 불가능한 flags 항목(상점 재고 등 Resource 참조)을 제외한다.
+func _json_safe_flags() -> Dictionary:
+	var safe: Dictionary = {}
+	for key: String in flags:
+		if _is_json_safe(flags[key]):
+			safe[key] = flags[key]
+	return safe
+
+
+static func _is_json_safe(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_INT, TYPE_FLOAT, TYPE_BOOL, TYPE_STRING, TYPE_STRING_NAME:
+			return true
+		TYPE_ARRAY:
+			for item: Variant in value:
+				if not _is_json_safe(item):
+					return false
+			return true
+		TYPE_DICTIONARY:
+			for k: Variant in value:
+				if not _is_json_safe(value[k]):
+					return false
+			return true
+		_:
+			return false

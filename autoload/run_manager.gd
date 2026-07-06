@@ -53,10 +53,30 @@ func owned_relic_ids() -> Array:
 	return ids
 
 
+## 로드된 RunState 를 현재 런으로 채택: 유물 관리자·맵 재생성·시그널 연결.
+func adopt_loaded_run(loaded: RunState) -> void:
+	run_state = loaded
+	relic_manager = RelicManager.new(run_state)
+	_regenerate_map()
+	_connect_relays(run_state)
+	GameManager.app_mode = GameManager.AppMode.IN_RUN
+
+
+## (run_seed, act) 로 맵 재생성 — 저장에는 맵 구조가 없다.
+func _regenerate_map() -> void:
+	var config: MapConfig = Database.get_entry(&"balance", &"map_config") as MapConfig
+	if config == null:
+		config = MapConfig.new()
+	var seed: int = MapGenerator.derive_map_seed(run_state.run_seed, run_state.act)
+	run_state.map_data = MapGenerator.generate(seed, config, run_state.act)
+
+
 func end_run(victory: bool) -> void:
 	GameManager.app_mode = GameManager.AppMode.RESULT
 	EventBus.run_ended.emit(victory)
 	run_state = null
+	relic_manager = null
+	SaveManager.delete_run_save()
 
 
 func _connect_relays(state: RunState) -> void:
