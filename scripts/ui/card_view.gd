@@ -24,6 +24,7 @@ var _cost_label: Label
 var _name_label: Label
 var _type_label: Label
 var _desc_label: Label
+var _badge_row: HBoxContainer
 
 
 func _ready() -> void:
@@ -62,6 +63,12 @@ func _ensure_built() -> void:
 	_desc_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_desc_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
+	_badge_row = HBoxContainer.new()
+	_badge_row.add_theme_constant_override("separation", 4)
+	_badge_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_child(_badge_row)
+
 	gui_input.connect(_on_gui_input)
 
 
@@ -99,9 +106,30 @@ func _render() -> void:
 	_name_label.text = card.get_display_name()
 	_type_label.text = CARD_TYPE_NAMES.get(card.data.card_type, "")
 	_desc_label.text = card.get_description()
+	_render_badges()
 	modulate = Color.WHITE if playable else Color(0.55, 0.55, 0.55)
 	position.y = -18.0 if selected else 0.0
 	self_modulate = Color(1.3, 1.3, 0.8) if selected else Color.WHITE
+
+
+func _render_badges() -> void:
+	for child: Node in _badge_row.get_children():
+		child.queue_free()
+	if card.data.exhaust:
+		_add_badge("소멸", Color(1.0, 0.6, 0.4))
+	if card.data.ethereal:
+		_add_badge("휘발", Color(0.7, 0.7, 1.0))
+	if card.data.retain:
+		_add_badge("보존", Color(0.6, 1.0, 0.7))
+
+
+func _add_badge(text: String, color: Color) -> void:
+	var badge := Label.new()
+	badge.add_theme_font_size_override("font_size", 11)
+	badge.text = text
+	badge.modulate = color
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_row.add_child(badge)
 
 
 func _on_gui_input(event: InputEvent) -> void:

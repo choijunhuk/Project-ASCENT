@@ -341,7 +341,7 @@ StatusInstance는 소유자(플레이어/적)별 목록으로 관리하고, 같�
 6. **카드 사용·효과 처리**: EffectResolver, TargetResolver, DamageCalculator, 기본 효과 10종. DoD: 효과 조합 카드가 테스트에서 정확히 동작. ✅ (2026-07-06 완료 — 효과 18종 전부 구현, TriggerHub 훅 선행 구축)
 7. **적 AI·의도**: IntentSelector 4종 + 의도 사전 계산. DoD: 패턴별 의도 선정 테스트 통과. ✅ (2026-07-06 완료 — 패턴 5종 전부 구현, 보스 2종 추가)
 8. **기본 전투 UI**: BattleScene, CardView, EnemyView, PlayerPanel — 플레이스홀더 아트로 실제 플레이 가능. DoD: 마우스로 전투 1판 완주. ✅ (2026-07-06 완료 — BattleController + BattleFactory, 클릭 입력 방식, Xvfb 렌더 확인)
-9. **덱/더미 시스템 완성 + 전투 UI 연결**: 더미 열람, retain/ethereal/exhaust UI 반영. DoD: 프로토타입 전투 데모 완성.
+9. **덱/더미 시스템 완성 + 전투 UI 연결**: 더미 열람, retain/ethereal/exhaust UI 반영. DoD: 프로토타입 전투 데모 완성. ✅ (2026-07-06 완료 — PileViewer 오버레이 + 카드 속성 뱃지. **프로토타입 1~9단계 완료**)
 
 **[알파: 10~15단계 — "런이 돌아간다"]**
 10. **보상 시스템**: 보상 추첨기 + RewardScreen. DoD: 승리→보상→덱 반영.

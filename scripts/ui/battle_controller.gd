@@ -15,7 +15,11 @@ var _enemy_row: HBoxContainer
 var _hand_row: HBoxContainer
 var _player_panel: PlayerPanel
 var _end_turn_button: Button
-var _pile_label: Label
+var _draw_button: Button
+var _discard_button: Button
+var _exhaust_button: Button
+var _pile_viewer: PileViewer = null
+var _overlay_layer: CanvasLayer
 var _log_box: VBoxContainer
 var _banner: Label
 var _result_overlay: Control
@@ -111,9 +115,25 @@ func _build_ui() -> void:
 	_end_turn_button.custom_minimum_size = Vector2(120, 48)
 	_end_turn_button.pressed.connect(_on_end_turn_pressed)
 	right.add_child(_end_turn_button)
-	_pile_label = Label.new()
-	_pile_label.add_theme_font_size_override("font_size", 13)
-	right.add_child(_pile_label)
+
+	# 더미 카운트 = 클릭 시 열람 버튼
+	_draw_button = _make_pile_button(right, _on_view_draw)
+	_discard_button = _make_pile_button(right, _on_view_discard)
+	_exhaust_button = _make_pile_button(right, _on_view_exhaust)
+
+	# 오버레이(더미 열람/결과)는 전용 레이어에 올려 항상 최상단에 그린다
+	_overlay_layer = CanvasLayer.new()
+	_overlay_layer.layer = 50
+	add_child(_overlay_layer)
+
+
+func _make_pile_button(parent: Node, handler: Callable) -> Button:
+	var button := Button.new()
+	button.add_theme_font_size_override("font_size", 13)
+	button.custom_minimum_size = Vector2(120, 30)
+	button.pressed.connect(handler)
+	parent.add_child(button)
+	return button
 
 
 # ── 전투 시작/배선 ───────────────────────────────────────────
@@ -216,6 +236,30 @@ func _on_end_turn_pressed() -> void:
 	engine.end_player_turn()
 
 
+# ── 더미 열람 ────────────────────────────────────────────────
+
+func _on_view_draw() -> void:
+	# 뽑기 더미는 순서를 감추려 이름순 정렬해 보여준다
+	_open_pile_viewer("뽑기 더미", engine.piles.draw_pile, true)
+
+
+func _on_view_discard() -> void:
+	_open_pile_viewer("버림 더미", engine.piles.discard_pile, false)
+
+
+func _on_view_exhaust() -> void:
+	_open_pile_viewer("소멸 더미", engine.piles.exhaust_pile, false)
+
+
+func _open_pile_viewer(title: String, cards: Array[CardInstance], sort_by_name: bool) -> void:
+	if _pile_viewer != null and is_instance_valid(_pile_viewer):
+		_pile_viewer.queue_free()
+	_pile_viewer = PileViewer.new()
+	_overlay_layer.add_child(_pile_viewer)
+	_pile_viewer.closed.connect(func() -> void: _pile_viewer = null)
+	_pile_viewer.show_pile(title, cards, sort_by_name)
+
+
 # ── 시그널 → 갱신 ────────────────────────────────────────────
 
 func _on_turn_started(is_player: bool, turn_number: int) -> void:
@@ -271,7 +315,9 @@ func _refresh_hand() -> void:
 		view.set_card(card, _is_playable(card))
 		view.clicked.connect(_on_card_clicked)
 	var c: Dictionary = engine.piles.counts()
-	_pile_label.text = "뽑기 %d  버림 %d  소멸 %d" % [c["draw"], c["discard"], c["exhaust"]]
+	_draw_button.text = "뽑기 %d" % c["draw"]
+	_discard_button.text = "버림 %d" % c["discard"]
+	_exhaust_button.text = "소멸 %d" % c["exhaust"]
 	_end_turn_button.disabled = engine.state != BattleEngine.State.PLAYER_TURN
 
 
@@ -312,8 +358,8 @@ func _show_result(text: String, color: Color) -> void:
 		return
 	_result_overlay = ColorRect.new()
 	_result_overlay.color = Color(0, 0, 0, 0.7)
-	_result_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_result_overlay)
+	_result_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_overlay_layer.add_child(_result_overlay)
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
