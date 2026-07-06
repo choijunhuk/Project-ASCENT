@@ -41,4 +41,5 @@ godot --headless --path . --script res://tests/test_runner.gd    # 전체 테스
 - [x] 3단계: 카드 Resource 구조 (샘플 카드 5종 + 강화판)
 - [x] 4단계: 캐릭터·적·유물·상태이상 데이터 구조 (수습 검투사, 적 3, 유물 3, 상태이상 5)
 - [x] 5단계: 전투 엔진 프로토타입 (상태 머신 + 더미 + 상태이상 틱 + 시뮬레이션)
-- [ ] 6단계: 카드 사용·효과 처리 — DamageCalculator 파이프라인 (다음)
+- [x] 6단계: 카드 사용·효과 처리 (DamageCalculator 파이프라인 + 효과 18종 + TriggerHub)
+- [ ] 7단계: 적 AI·의도 (가중치/조건/페이즈 패턴) (다음)

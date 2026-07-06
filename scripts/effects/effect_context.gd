@@ -13,6 +13,8 @@ var battle: RefCounted = null
 var rng: RNGService = null
 ## 카드 효과일 때 사용된 카드
 var card: CardInstance = null
+## 런 스코프 효과(골드 등)용 — 전투 밖(이벤트)이나 RunState 주입 시에만 설정
+var run_state: RunState = null
 
 
 func _init(p_battle: RefCounted, p_user: Combatant, p_targets: Array[Combatant], p_rng: RNGService) -> void:

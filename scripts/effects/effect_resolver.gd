@@ -20,6 +20,15 @@ func _init() -> void:
 	register(EffectData.EffectType.REMOVE_STATUS, BasicEffects.RemoveStatusEffect.new())
 	register(EffectData.EffectType.HEAL, BasicEffects.HealEffect.new())
 	register(EffectData.EffectType.LOSE_HP, BasicEffects.LoseHpEffect.new())
+	register(EffectData.EffectType.EXHAUST_CARD, BasicEffects.ExhaustCardEffect.new())
+	register(EffectData.EffectType.DISCARD_CARD, BasicEffects.DiscardCardEffect.new())
+	register(EffectData.EffectType.ADD_TEMP_CARD, BasicEffects.AddTemporaryCardEffect.new())
+	register(EffectData.EffectType.DUPLICATE_CARD, BasicEffects.DuplicateCardEffect.new())
+	register(EffectData.EffectType.UPGRADE_CARD, BasicEffects.UpgradeCardEffect.new())
+	register(EffectData.EffectType.TRANSFORM_CARD, BasicEffects.TransformCardEffect.new())
+	register(EffectData.EffectType.MODIFY_STRENGTH, BasicEffects.ModifyStrengthEffect.new())
+	register(EffectData.EffectType.MODIFY_DEXTERITY, BasicEffects.ModifyDexterityEffect.new())
+	register(EffectData.EffectType.GAIN_GOLD, BasicEffects.GainGoldEffect.new())
 
 
 func register(effect_type: EffectData.EffectType, handler: Effect) -> void:

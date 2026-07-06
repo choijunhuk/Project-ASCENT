@@ -14,6 +14,7 @@ signal state_changed(state: State)
 signal turn_started(is_player: bool, turn_number: int)
 signal turn_ended(is_player: bool, turn_number: int)
 signal card_played(card: CardInstance)
+signal card_exhausted(card: CardInstance)
 signal cards_drawn(cards: Array[CardInstance])
 signal shuffled()
 signal piles_changed()
@@ -36,8 +37,15 @@ var enemies: Array[EnemyInstance] = []
 var piles: PileManager
 var state: State = State.IDLE
 var turn_number: int = 0
+## TriggerTiming 훅 허브 — 유물(13단계)/파워가 구독한다
+var trigger_hub: TriggerHub = TriggerHub.new()
+## 런 스코프 효과(골드 등)용 — 옵션 주입
+var run_state: RunState = null
+## 수치 보정형 유물 등록 지점 (13단계 RelicManager 가 채움) — DamageCalculator 체인에 전달
+var relic_modifiers: Array[Dictionary] = []
 
 var _status_db: Dictionary = {}   # StringName -> StatusData
+var _card_db: Dictionary = {}     # StringName -> CardData (임시 카드 생성/변환용)
 var _selectors: Dictionary = {}   # EnemyInstance -> IntentSelector
 
 
@@ -48,13 +56,15 @@ func _init(p_config: BattleConfig, p_rng: RNGService, p_resolver: EffectResolver
 	piles = PileManager.new(rng)
 
 
-## 전투 구성. status_db 는 id → StatusData (Database 의존을 피하기 위한 주입).
-func setup(p_player: PlayerCombatant, p_enemies: Array[EnemyInstance], deck: Array[CardInstance], status_db: Dictionary = {}) -> void:
+## 전투 구성. status_db/card_db 는 id → Resource (Database 의존을 피하기 위한 주입).
+func setup(p_player: PlayerCombatant, p_enemies: Array[EnemyInstance], deck: Array[CardInstance],
+		status_db: Dictionary = {}, card_db: Dictionary = {}) -> void:
 	assert(p_enemies.size() >= 1 and p_enemies.size() <= config.max_enemies,
 		"적은 1~%d기" % config.max_enemies)
 	player = p_player
 	enemies = p_enemies
 	_status_db = status_db
+	_card_db = card_db
 	piles.setup(deck)
 	_selectors.clear()
 	for enemy: EnemyInstance in enemies:
@@ -65,6 +75,7 @@ func start_battle() -> void:
 	assert(state == State.IDLE, "start_battle 은 IDLE 에서만")
 	turn_number = 0
 	_select_all_intents()
+	trigger_hub.fire(TriggerTiming.Timing.ON_BATTLE_START, {"battle": self})
 	battle_started.emit()
 	_begin_player_turn()
 
@@ -87,18 +98,21 @@ func play_card(card: CardInstance, target: Combatant = null) -> bool:
 	energy_changed.emit(player.energy)
 
 	var targets: Array[Combatant] = TargetResolver.resolve(card.data, target, self)
-	var ctx := EffectContext.new(self, player, targets, rng)
+	trigger_hub.fire(TriggerTiming.Timing.BEFORE_CARD_PLAYED, {"battle": self, "card": card})
+	var ctx := _make_ctx(player, targets, card)
 	ctx.card = card
-	ctx.source = card
 	resolver.execute_effects(card.data.effects, ctx)
 	_apply_card_statuses(card, targets)
 
 	# 사용한 카드 이동: exhaust 속성이면 소멸 더미로
 	if card.data.exhaust:
-		piles.exhaust_from_hand(card)
+		if piles.exhaust_from_hand(card):
+			card_exhausted.emit(card)
+			trigger_hub.fire(TriggerTiming.Timing.ON_CARD_EXHAUSTED, {"battle": self, "card": card})
 	else:
 		piles.discard_from_hand(card)
 	card_played.emit(card)
+	trigger_hub.fire(TriggerTiming.Timing.AFTER_CARD_PLAYED, {"battle": self, "card": card})
 	piles_changed.emit()
 	_check_battle_end()
 	return true
@@ -107,7 +121,11 @@ func play_card(card: CardInstance, target: Combatant = null) -> bool:
 func end_player_turn() -> void:
 	if state != State.PLAYER_TURN:
 		return
+	trigger_hub.fire(TriggerTiming.Timing.ON_TURN_END, {"battle": self, "turn": turn_number})
 	var cleanup: Dictionary = piles.end_turn_cleanup()
+	for exhausted: CardInstance in cleanup["exhausted"]:
+		card_exhausted.emit(exhausted)
+		trigger_hub.fire(TriggerTiming.Timing.ON_CARD_EXHAUSTED, {"battle": self, "card": exhausted})
 	if not cleanup["discarded"].is_empty() or not cleanup["exhausted"].is_empty():
 		piles_changed.emit()
 	_tick_statuses(player, false)
@@ -128,6 +146,7 @@ func _begin_player_turn() -> void:
 	_tick_statuses(player, true)  # 턴 시작 지속 피해(맹독 등) 처리
 	if _check_battle_end():
 		return
+	trigger_hub.fire(TriggerTiming.Timing.ON_TURN_START, {"battle": self, "turn": turn_number})
 	draw_cards(config.draw_per_turn)
 	turn_started.emit(true, turn_number)
 
@@ -144,8 +163,7 @@ func _run_enemy_turn() -> void:
 			return
 		if enemy.is_dead() or enemy.intent == null:
 			continue
-		var ctx := EffectContext.new(self, enemy, [player as Combatant], rng)
-		ctx.source = enemy.intent
+		var ctx := _make_ctx(enemy, [player as Combatant], enemy.intent)
 		resolver.execute_effects(enemy.intent.effects, ctx)
 		enemy.record_move(enemy.intent.id)
 		if _check_battle_end():
@@ -162,8 +180,7 @@ func _tick_statuses(owner: Combatant, is_turn_start: bool) -> void:
 		var effects: Array[EffectData] = status.data.turn_start_effects if is_turn_start else status.data.turn_end_effects
 		if effects.is_empty():
 			continue
-		var ctx := EffectContext.new(self, owner, [owner], rng)
-		ctx.source = status
+		var ctx := _make_ctx(owner, [owner], status)
 		resolver.execute_effects(effects, ctx)
 	var decay_type: StatusData.Decay = StatusData.Decay.TURN_START_DECREASE if is_turn_start else StatusData.Decay.TURN_END_DECREASE
 	for removed_id: StringName in owner.decay_statuses(decay_type):
@@ -207,8 +224,11 @@ func draw_cards(n: int) -> Array[CardInstance]:
 	var drawn: Array[CardInstance] = piles.draw(n, config.max_hand_size)
 	if piles.shuffled_this_draw:
 		shuffled.emit()
+		trigger_hub.fire(TriggerTiming.Timing.ON_SHUFFLE, {"battle": self})
 	if not drawn.is_empty():
 		cards_drawn.emit(drawn)
+		for card: CardInstance in drawn:
+			trigger_hub.fire(TriggerTiming.Timing.ON_CARD_DRAWN, {"battle": self, "card": card})
 	piles_changed.emit()
 	return drawn
 
@@ -218,26 +238,99 @@ func gain_energy(n: int) -> void:
 	energy_changed.emit(player.energy)
 
 
-## 피해 계산 진입점. 5단계는 기본 피해 그대로 —
-## TODO(6단계): DamageCalculator 파이프라인(힘/약화/취약/유물 보정)으로 교체
-func calculate_damage(_attacker: Combatant, _target: Combatant, base_damage: int) -> int:
-	return base_damage
+## 피해 계산: DamageCalculator 파이프라인 (힘/약화/취약 + 유물 보정 체인)
+func calculate_damage(attacker: Combatant, target: Combatant, base_damage: int) -> int:
+	return DamageCalculator.attack_damage(attacker, target, base_damage, relic_modifiers)
 
 
-## 방어 획득 계산 진입점. TODO(6단계): 민첩/쇠약 보정
-func calculate_block(_target: Combatant, base_block: int) -> int:
-	return base_block
+## 방어 획득 계산: 민첩/쇠약 + 유물 보정 체인
+func calculate_block(target: Combatant, base_block: int) -> int:
+	return DamageCalculator.block_gain(target, base_block, relic_modifiers)
+
+
+## 적 의도의 예상 피해 — 실제 피해와 동일한 파이프라인으로 계산 (UI 표시용, 8단계).
+## 약화가 걸리면 표시 수치도 함께 줄어든다.
+func get_intent_preview(enemy: EnemyInstance) -> int:
+	if enemy.intent == null:
+		return 0
+	var total: int = 0
+	for effect: EffectData in enemy.intent.effects:
+		match effect.effect_type:
+			EffectData.EffectType.DEAL_DAMAGE, EffectData.EffectType.DEAL_DAMAGE_ALL:
+				total += calculate_damage(enemy, player, effect.amount)
+	return total
 
 
 func get_status_data(status_id: StringName) -> StatusData:
 	return _status_db.get(status_id, null)
 
 
+func get_card_data(card_id: StringName) -> CardData:
+	return _card_db.get(card_id, null)
+
+
+## 변환용 무작위 카드 — 강화판 제외 풀에서 추첨
+func random_pool_card(p_rng: RNGService) -> CardData:
+	var pool: Array = []
+	for id: StringName in _card_db:
+		var card: CardData = _card_db[id]
+		if not card.is_upgrade_variant:
+			pool.append(card)
+	return p_rng.pick(RNGService.STREAM_BATTLE, pool)
+
+
+## 손패의 카드를 소멸 더미로 (효과에 의한 소멸)
+func exhaust_card(card: CardInstance) -> bool:
+	if not piles.exhaust_from_hand(card):
+		return false
+	card_exhausted.emit(card)
+	trigger_hub.fire(TriggerTiming.Timing.ON_CARD_EXHAUSTED, {"battle": self, "card": card})
+	piles_changed.emit()
+	return true
+
+
+## 손패의 카드를 버림 더미로 (효과에 의한 버림)
+func discard_card(card: CardInstance) -> bool:
+	if not piles.discard_from_hand(card):
+		return false
+	piles_changed.emit()
+	return true
+
+
+## 생성 카드 투입 (임시 카드/복제). destination: "hand" | "discard" | "draw"
+func add_card(card: CardInstance, destination: String = "hand") -> void:
+	match destination:
+		"hand":
+			if piles.hand.size() >= config.max_hand_size:
+				piles.discard_pile.append(card)  # 손패 초과분은 버림
+			else:
+				piles.hand.append(card)
+		"discard":
+			piles.discard_pile.append(card)
+		"draw":
+			piles.draw_pile.append(card)
+		_:
+			push_warning("BattleEngine.add_card: 알 수 없는 목적지 %s" % destination)
+			piles.discard_pile.append(card)
+	piles_changed.emit()
+
+
+func notify_piles_changed() -> void:
+	piles_changed.emit()
+
+
 func on_damage_applied(attacker: Combatant, target: Combatant, result: Dictionary) -> void:
 	damage_dealt.emit(attacker, target, result["blocked"], result["hp_lost"])
 	hp_changed.emit(target)
+	if attacker != null:
+		trigger_hub.fire(TriggerTiming.Timing.AFTER_DAMAGE_DEALT,
+			{"battle": self, "attacker": attacker, "target": target, "result": result})
+	if target == player:
+		trigger_hub.fire(TriggerTiming.Timing.AFTER_DAMAGE_TAKEN,
+			{"battle": self, "attacker": attacker, "target": target, "result": result})
 	if target.is_dead() and target is EnemyInstance:
 		enemy_killed.emit(target as EnemyInstance)
+		trigger_hub.fire(TriggerTiming.Timing.ON_ENEMY_KILLED, {"battle": self, "enemy": target})
 
 
 func on_block_gained(target: Combatant, amount: int) -> void:
@@ -275,7 +368,16 @@ func _check_battle_end() -> bool:
 func _end_with_victory() -> void:
 	player.clear_battle_statuses()
 	_set_state(State.WON)
+	trigger_hub.fire(TriggerTiming.Timing.ON_BATTLE_WON, {"battle": self})
 	battle_won.emit()
+
+
+## 컨텍스트 생성 헬퍼 — run_state 를 일괄 주입
+func _make_ctx(user: Combatant, targets: Array[Combatant], source: Variant) -> EffectContext:
+	var ctx := EffectContext.new(self, user, targets, rng)
+	ctx.source = source
+	ctx.run_state = run_state
+	return ctx
 
 
 func _set_state(new_state: State) -> void:
