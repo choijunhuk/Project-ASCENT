@@ -25,6 +25,7 @@ var _name_label: Label
 var _type_label: Label
 var _desc_label: Label
 var _badge_row: HBoxContainer
+var _art_rect: TextureRect
 
 
 func _ready() -> void:
@@ -55,6 +56,15 @@ func _ensure_built() -> void:
 
 	_name_label = _make_label(vbox, 16)
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	# 아트 영역: art_path 가 있으면 여기 그림을 넣고, 없으면 숨겨 텍스트로 폴백.
+	_art_rect = TextureRect.new()
+	_art_rect.custom_minimum_size = Vector2(0, 72)
+	_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_art_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art_rect.visible = false
+	vbox.add_child(_art_rect)
 
 	vbox.add_child(HSeparator.new())
 
@@ -106,6 +116,9 @@ func _render() -> void:
 	_name_label.text = card.get_display_name()
 	_type_label.text = CARD_TYPE_NAMES.get(card.data.card_type, "")
 	_desc_label.text = card.get_description()
+	var art: Texture2D = ArtUtil.load_texture(card.data.art_path)
+	_art_rect.texture = art
+	_art_rect.visible = art != null
 	_render_badges()
 	modulate = Color.WHITE if playable else Color(0.55, 0.55, 0.55)
 	position.y = -18.0 if selected else 0.0

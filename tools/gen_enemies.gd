@@ -109,7 +109,45 @@ var ENEMIES: Array = [
 			{"id": "mv_reap", "name": "수확", "intent": IT.ATTACK, "value": 22, "eff": [[E.DEAL_DAMAGE, 22]], "weight": 2.0},
 		]},
 
-	# ── 3층 보스 (신규) ─────────────────────────────────────
+	# ── 4층 일반 (신규, 최상층) ─────────────────────────────
+	{"id": "en_chaos_spawn", "name": "혼돈의 산물", "hp": [34, 40], "act": 4, "pattern": P.WEIGHTED_RANDOM,
+		"moves": [
+			{"id": "mv_lash_out", "name": "난격", "intent": IT.ATTACK, "value": 9, "eff": [[E.DEAL_DAMAGE, 9], [E.DEAL_DAMAGE, 5]], "weight": 2.0},
+			{"id": "mv_warp", "name": "일그러짐", "intent": IT.BUFF, "value": 0, "eff": [[E.APPLY_STATUS, 2, "st_might"], [E.APPLY_STATUS, 2, "st_agility"]], "self": true, "weight": 1.0, "max_consec": 1},
+		]},
+	{"id": "en_null_warden", "name": "공허 파수관", "hp": [44, 50], "act": 4, "pattern": P.FIXED_SEQUENCE,
+		"seq": ["mv_aegis", "mv_purge", "mv_smite"],
+		"moves": [
+			{"id": "mv_aegis", "name": "결계 전개", "intent": IT.DEFEND, "value": 18, "eff": [[E.GAIN_BLOCK, 18]], "self": true},
+			{"id": "mv_purge", "name": "정화", "intent": IT.DEBUFF, "value": 0, "eff": [[E.APPLY_STATUS, 3, "st_frail"]]},
+			{"id": "mv_smite", "name": "심판", "intent": IT.ATTACK, "value": 18, "eff": [[E.DEAL_DAMAGE, 18]]},
+		]},
+
+	# ── 4층 엘리트 (신규) ───────────────────────────────────
+	{"id": "en_oblivion_knight", "name": "망각의 기사", "hp": [78, 86], "elite": true, "act": 4, "pattern": P.PHASE,
+		"phases": [{"hp_ratio_below": 0.5, "moves": ["mv_execute", "mv_dark_ward"]}, {"hp_ratio_below": 1.01, "moves": ["mv_cleave", "mv_dark_ward"]}],
+		"moves": [
+			{"id": "mv_cleave", "name": "가르기", "intent": IT.ATTACK, "value": 16, "eff": [[E.DEAL_DAMAGE, 16]], "weight": 2.0},
+			{"id": "mv_dark_ward", "name": "암흑 방벽", "intent": IT.DEFEND, "value": 14, "eff": [[E.GAIN_BLOCK, 14], [E.APPLY_STATUS, 1, "st_might"]], "self": true, "max_consec": 1},
+			{"id": "mv_execute", "name": "처형", "intent": IT.ATTACK, "value": 26, "eff": [[E.DEAL_DAMAGE, 26]], "weight": 2.0},
+		]},
+
+	# ── 4층 최종 보스 (신규) ────────────────────────────────
+	{"id": "en_first_flame", "name": "원초의 불꽃", "hp": [180, 180], "boss": true, "act": 4, "pattern": P.PHASE,
+		"phases": [
+			{"hp_ratio_below": 0.35, "moves": ["mv_supernova", "mv_ignite", "mv_ember_ward"]},
+			{"hp_ratio_below": 0.7, "moves": ["mv_pyre_strike", "mv_ignite", "mv_ember_ward"]},
+			{"hp_ratio_below": 1.01, "moves": ["mv_flare_up", "mv_pyre_strike", "mv_ember_ward"]},
+		],
+		"moves": [
+			{"id": "mv_flare_up", "name": "점화", "intent": IT.ATTACK, "value": 14, "eff": [[E.DEAL_DAMAGE, 14], [E.APPLY_STATUS, 2, "st_burn"]], "weight": 2.0},
+			{"id": "mv_pyre_strike", "name": "화장의 일격", "intent": IT.ATTACK, "value": 20, "eff": [[E.DEAL_DAMAGE, 20]], "weight": 2.0},
+			{"id": "mv_ember_ward", "name": "불티 방벽", "intent": IT.DEFEND, "value": 18, "eff": [[E.GAIN_BLOCK, 18]], "self": true, "max_consec": 1},
+			{"id": "mv_ignite", "name": "맹화", "intent": IT.DEBUFF, "value": 0, "eff": [[E.APPLY_STATUS, 4, "st_burn"], [E.APPLY_STATUS, 2, "st_frail"]], "max_consec": 1},
+			{"id": "mv_supernova", "name": "초신성", "intent": IT.ATTACK, "value": 15, "eff": [[E.DEAL_DAMAGE, 15], [E.DEAL_DAMAGE, 15]], "weight": 2.0},
+		]},
+
+	# ── 3층 보스 ────────────────────────────────────────────
 	{"id": "en_ascendant_tyrant", "name": "정점의 폭군", "hp": [140, 140], "boss": true, "act": 3, "pattern": P.PHASE,
 		"phases": [
 			{"hp_ratio_below": 0.4, "moves": ["mv_annihilate", "mv_empower", "mv_sovereign_guard"]},

@@ -49,6 +49,15 @@ static func build(content: Object, config: BattleConfig, encounter: Dictionary,
 	var enemy_ids: Array = encounter.get("enemy_ids", [&"en_gnawer_rat"])
 	var enemies: Array[EnemyInstance] = make_enemies(content, enemy_ids, rng)
 
+	# 승천(난이도): 적 체력 배수. 시작 완력은 setup 이후 상태로 부여한다.
+	var ascension: int = run_state.ascension if run_state != null else 0
+	var asc_config: AscensionConfig = content.get_entry(&"balance", &"ascension_config") as AscensionConfig
+	if asc_config != null and ascension > 0:
+		var hp_mult: float = asc_config.enemy_hp_multiplier(ascension)
+		for enemy: EnemyInstance in enemies:
+			enemy.max_hp = maxi(1, int(round(enemy.max_hp * hp_mult)))
+			enemy.hp = enemy.max_hp
+
 	var player: PlayerCombatant
 	var deck: Array[CardInstance]
 	if run_state != null:
@@ -62,5 +71,15 @@ static func build(content: Object, config: BattleConfig, encounter: Dictionary,
 		player = PlayerCombatant.new(character.max_hp, character.max_hp)
 		deck = fresh_deck(character.starting_deck)
 
-	engine.setup(player, enemies, deck, status_db(content), card_db(content))
+	var statuses: Dictionary = status_db(content)
+	engine.setup(player, enemies, deck, statuses, card_db(content))
+
+	# 승천 시작 완력을 적에게 부여 (상태 시스템 재사용 — 데미지 파이프라인 무변경).
+	if asc_config != null and ascension > 0:
+		var might_stacks: int = asc_config.enemy_starting_might(ascension)
+		var might_data: StatusData = statuses.get(&"st_might", null) as StatusData
+		if might_stacks > 0 and might_data != null:
+			for enemy: EnemyInstance in enemies:
+				enemy.apply_status(might_data, might_stacks)
+
 	return engine

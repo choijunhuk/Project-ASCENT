@@ -20,6 +20,7 @@ var _battle: RefCounted = null
 var _built: bool = false
 var _name_label: Label
 var _intent_label: Label
+var _art_rect: TextureRect
 var _hp_bar: ProgressBar
 var _hp_label: Label
 var _block_label: Label
@@ -48,6 +49,15 @@ func _ensure_built() -> void:
 
 	_name_label = _mk_label(vbox, 16)
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+	# 아트 영역: art_path 가 있으면 스프라이트 표시, 없으면 숨겨 텍스트 폴백.
+	_art_rect = TextureRect.new()
+	_art_rect.custom_minimum_size = Vector2(0, 80)
+	_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_art_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_art_rect.visible = false
+	vbox.add_child(_art_rect)
 
 	_hp_bar = ProgressBar.new()
 	_hp_bar.custom_minimum_size = Vector2(0, 20)
@@ -93,6 +103,9 @@ func refresh() -> void:
 		return
 	_ensure_built()
 	_name_label.text = enemy.display_name
+	var art: Texture2D = ArtUtil.load_texture(enemy.data.art_path)
+	_art_rect.texture = art
+	_art_rect.visible = art != null
 	_hp_bar.max_value = enemy.max_hp
 	_hp_bar.value = enemy.hp
 	_hp_label.text = "%d / %d" % [enemy.hp, enemy.max_hp]

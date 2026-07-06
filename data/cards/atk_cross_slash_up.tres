@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_lug81"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_4w2ll"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_2ooky"]
+
+[sub_resource type="Resource" id="Resource_pdhy0"]
+script = ExtResource("1_lug81")
+amount = 11
+
+[sub_resource type="Resource" id="Resource_835ot"]
+script = ExtResource("1_lug81")
+amount = 11
+
+[resource]
+script = ExtResource("2_4w2ll")
+id = &"atk_cross_slash_up"
+display_name = "교차 베기+"
+description = "적에게 {damage} 피해를 두 번."
+cost = 2
+rarity = 2
+effects = Array[ExtResource("1_lug81")]([SubResource("Resource_pdhy0"), SubResource("Resource_835ot")])
+is_upgrade_variant = true
+damage = 11
+sound_key = &"sfx_card"

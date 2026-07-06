@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_s4s2l"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_su8ws"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_tw4yu"]
+
+[sub_resource type="Resource" id="Resource_musei"]
+script = ExtResource("3_tw4yu")
+effect_type = 10
+amount = 3
+
+[sub_resource type="Resource" id="Resource_ip562"]
+script = ExtResource("2_su8ws")
+timing = 10
+effects = Array[ExtResource("3_tw4yu")]([SubResource("Resource_musei")])
+
+[resource]
+script = ExtResource("1_s4s2l")
+id = &"rl_vampiric_talon"
+display_name = "흡혈 발톱"
+description = "적을 처치할 때마다 체력을 3 회복한다."
+rarity = 1
+triggers = Array[ExtResource("2_su8ws")]([SubResource("Resource_ip562")])

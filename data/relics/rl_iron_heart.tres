@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_1mblj"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_hvo3q"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_q01x6"]
+
+[sub_resource type="Resource" id="Resource_hyint"]
+script = ExtResource("3_q01x6")
+effect_type = 10
+amount = 3
+
+[sub_resource type="Resource" id="Resource_050j2"]
+script = ExtResource("2_hvo3q")
+effects = Array[ExtResource("3_q01x6")]([SubResource("Resource_hyint")])
+
+[resource]
+script = ExtResource("1_1mblj")
+id = &"rl_iron_heart"
+display_name = "무쇠 심장"
+description = "전투 시작 시 체력을 3 회복한다."
+triggers = Array[ExtResource("2_hvo3q")]([SubResource("Resource_050j2")])

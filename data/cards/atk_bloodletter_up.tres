@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_nmou8"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_s57v3"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_uqr52"]
+
+[sub_resource type="Resource" id="Resource_q2g6t"]
+script = ExtResource("1_nmou8")
+amount = 8
+
+[sub_resource type="Resource" id="Resource_1eqo7"]
+script = ExtResource("1_nmou8")
+effect_type = 10
+amount = 5
+
+[resource]
+script = ExtResource("2_s57v3")
+id = &"atk_bloodletter_up"
+display_name = "방혈+"
+description = "적에게 {damage} 피해. 체력 5 회복."
+rarity = 2
+effects = Array[ExtResource("1_nmou8")]([SubResource("Resource_q2g6t"), SubResource("Resource_1eqo7")])
+is_upgrade_variant = true
+damage = 8
+sound_key = &"sfx_card"

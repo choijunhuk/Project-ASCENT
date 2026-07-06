@@ -8,7 +8,7 @@ extends SceneTree
 
 const SEEDS: Array = [11, 202, 3003, 44004, 55, 707, 8080, 919, 1234, 6789,
 	2468, 13579, 314, 2718, 1618, 42, 9001, 555, 77777, 100]
-const ACTS: Array = [1, 2, 3]
+const ACTS: Array = [1, 2, 3, 4]
 
 
 func _db() -> Node:
@@ -21,7 +21,8 @@ func _rm() -> Node:
 
 func _initialize() -> void:
 	print("=== 밸런스 시뮬 (%d시드 × 3막) ===" % SEEDS.size())
-	var characters: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent"]
+	var characters: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent",
+		"ch_flame_duelist", "ch_blood_berserker"]
 	for cid: String in characters:
 		var full_wins: int = 0
 		var act_clears: Array = [0, 0, 0]  # 각 막 클리어 수

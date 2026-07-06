@@ -13,6 +13,7 @@ const REST := &"rest"
 const RESULT := &"result"
 const SETTINGS := &"settings"
 const DECK_VIEW := &"deck_view"
+const RECORDS := &"records"
 
 const SCENE_PATHS: Dictionary = {
 	MAIN_MENU: "res://scenes/menu/MainMenu.tscn",
@@ -26,4 +27,5 @@ const SCENE_PATHS: Dictionary = {
 	RESULT: "res://scenes/ui/ResultScreen.tscn",
 	SETTINGS: "res://scenes/ui/SettingsScreen.tscn",
 	DECK_VIEW: "res://scenes/ui/DeckViewScreen.tscn",
+	RECORDS: "res://scenes/ui/RecordsScreen.tscn",
 }

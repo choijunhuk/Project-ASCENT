@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_4hq1f"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_84vko"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_sv3sv"]
+
+[sub_resource type="Resource" id="Resource_ccfwi"]
+script = ExtResource("3_sv3sv")
+effect_type = 5
+amount = 1
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_kyey1"]
+script = ExtResource("3_sv3sv")
+effect_type = 5
+amount = 1
+status_id = &"st_agility"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_3y34d"]
+script = ExtResource("2_84vko")
+effects = Array[ExtResource("3_sv3sv")]([SubResource("Resource_ccfwi"), SubResource("Resource_kyey1")])
+
+[resource]
+script = ExtResource("1_4hq1f")
+id = &"rl_battle_standard"
+display_name = "전투 군기"
+description = "전투 시작 시 완력과 민첩을 각각 1 얻는다."
+rarity = 1
+triggers = Array[ExtResource("2_84vko")]([SubResource("Resource_3y34d")])

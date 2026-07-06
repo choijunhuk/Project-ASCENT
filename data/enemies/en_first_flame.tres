@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_rc2i7"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_krx80"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_ap18s"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_syies"]
+
+[sub_resource type="Resource" id="Resource_v5hq4"]
+script = ExtResource("1_rc2i7")
+pattern_type = 3
+phases = Array[Dictionary]([{
+"hp_ratio_below": 0.35,
+"moves": ["mv_supernova", "mv_ignite", "mv_ember_ward"]
+}, {
+"hp_ratio_below": 0.7,
+"moves": ["mv_pyre_strike", "mv_ignite", "mv_ember_ward"]
+}, {
+"hp_ratio_below": 1.01,
+"moves": ["mv_flare_up", "mv_pyre_strike", "mv_ember_ward"]
+}])
+
+[sub_resource type="Resource" id="Resource_axerj"]
+script = ExtResource("3_ap18s")
+amount = 14
+
+[sub_resource type="Resource" id="Resource_y0xng"]
+script = ExtResource("3_ap18s")
+effect_type = 5
+amount = 2
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_n78wl"]
+script = ExtResource("2_krx80")
+id = &"mv_flare_up"
+display_name = "점화"
+intent_value = 14
+effects = Array[ExtResource("3_ap18s")]([SubResource("Resource_axerj"), SubResource("Resource_y0xng")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_x1x1p"]
+script = ExtResource("3_ap18s")
+amount = 20
+
+[sub_resource type="Resource" id="Resource_g7f0u"]
+script = ExtResource("2_krx80")
+id = &"mv_pyre_strike"
+display_name = "화장의 일격"
+intent_value = 20
+effects = Array[ExtResource("3_ap18s")]([SubResource("Resource_x1x1p")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_6leys"]
+script = ExtResource("3_ap18s")
+effect_type = 2
+amount = 18
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_273lt"]
+script = ExtResource("2_krx80")
+id = &"mv_ember_ward"
+display_name = "불티 방벽"
+intent_type = 1
+intent_value = 18
+effects = Array[ExtResource("3_ap18s")]([SubResource("Resource_6leys")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_5w7fc"]
+script = ExtResource("3_ap18s")
+effect_type = 5
+amount = 4
+status_id = &"st_burn"
+
+[sub_resource type="Resource" id="Resource_igs5h"]
+script = ExtResource("3_ap18s")
+effect_type = 5
+amount = 2
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_qdyik"]
+script = ExtResource("2_krx80")
+id = &"mv_ignite"
+display_name = "맹화"
+intent_type = 3
+effects = Array[ExtResource("3_ap18s")]([SubResource("Resource_5w7fc"), SubResource("Resource_igs5h")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_407sr"]
+script = ExtResource("3_ap18s")
+amount = 15
+
+[sub_resource type="Resource" id="Resource_mx140"]
+script = ExtResource("3_ap18s")
+amount = 15
+
+[sub_resource type="Resource" id="Resource_mvnci"]
+script = ExtResource("2_krx80")
+id = &"mv_supernova"
+display_name = "초신성"
+intent_value = 15
+effects = Array[ExtResource("3_ap18s")]([SubResource("Resource_407sr"), SubResource("Resource_mx140")])
+weight = 2.0
+
+[resource]
+script = ExtResource("4_syies")
+id = &"en_first_flame"
+display_name = "원초의 불꽃"
+min_hp = 180
+max_hp = 180
+is_boss = true
+min_act = 4
+max_act = 4
+ai_pattern = SubResource("Resource_v5hq4")
+moves = Array[ExtResource("2_krx80")]([SubResource("Resource_n78wl"), SubResource("Resource_g7f0u"), SubResource("Resource_273lt"), SubResource("Resource_qdyik"), SubResource("Resource_mvnci")])

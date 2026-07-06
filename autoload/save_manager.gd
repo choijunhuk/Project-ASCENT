@@ -36,6 +36,7 @@ func deserialize_run(data: Dictionary, content: Object) -> RunState:
 		int(d.get("gold", 0)), run_seed)
 	run.current_hp = int(d.get("current_hp", run.max_hp))
 	run.act = int(d.get("act", 1))
+	run.ascension = int(d.get("ascension", 0))
 	run.current_node_id = int(d.get("current_node_id", -1))
 
 	run.visited_node_ids.clear()
@@ -142,6 +143,37 @@ func save_settings(settings: Dictionary) -> void:
 		return
 	file.store_string(JSON.stringify(settings, "\t"))
 	file.close()
+
+
+# ── 플레이어 프로필 (메타 진행/통계) ────────────────────────
+func load_profile() -> PlayerProfile:
+	if not FileAccess.file_exists(PROFILE_PATH):
+		return PlayerProfile.new()
+	var file: FileAccess = FileAccess.open(PROFILE_PATH, FileAccess.READ)
+	if file == null:
+		return PlayerProfile.new()
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if parsed is Dictionary:
+		return PlayerProfile.from_dict(parsed)
+	return PlayerProfile.new()
+
+
+func save_profile(profile: PlayerProfile) -> void:
+	_ensure_dir()
+	var file: FileAccess = FileAccess.open(PROFILE_PATH, FileAccess.WRITE)
+	if file == null:
+		return
+	file.store_string(JSON.stringify(profile.to_dict(), "\t"))
+	file.close()
+
+
+## 한 런 종료를 프로필에 기록(로드→추가→저장). 갱신된 프로필을 반환.
+func record_run_result(entry: Dictionary) -> PlayerProfile:
+	var profile: PlayerProfile = load_profile()
+	profile.record(entry)
+	save_profile(profile)
+	return profile
 
 
 # ── 마이그레이션 훅 ──────────────────────────────────────────

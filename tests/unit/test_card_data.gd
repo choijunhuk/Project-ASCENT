@@ -20,7 +20,7 @@ func _card(id: StringName) -> CardData:
 
 
 func test_database_loads_all_sample_cards() -> void:
-	assert_eq(_index.count(&"cards"), 63, "베타 확장 카드 세트")
+	assert_eq(_index.count(&"cards"), 87, "포스트-데모 확장 카드 세트")
 	for id: StringName in BASE_CARD_IDS:
 		assert_true(_index.has_entry(&"cards", id), "카드 없음: %s" % id)
 		assert_true(_index.has_entry(&"cards", StringName(String(id) + "_up")), "강화판 없음: %s" % id)

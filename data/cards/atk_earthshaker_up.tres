@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_vsn2v"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_67m21"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_ey3qv"]
+
+[sub_resource type="Resource" id="Resource_5h4gr"]
+script = ExtResource("1_vsn2v")
+effect_type = 1
+amount = 11
+
+[sub_resource type="Resource" id="Resource_ocv1i"]
+script = ExtResource("3_ey3qv")
+status_id = &"st_frail"
+stacks = 2
+
+[resource]
+script = ExtResource("2_67m21")
+id = &"atk_earthshaker_up"
+display_name = "대지 분쇄+"
+description = "모든 적에게 {damage} 피해. 쇠약 {magic}."
+cost = 2
+rarity = 3
+target_type = 1
+effects = Array[ExtResource("1_vsn2v")]([SubResource("Resource_5h4gr")])
+is_upgrade_variant = true
+damage = 11
+magic_number = 2
+status_effects = Array[ExtResource("3_ey3qv")]([SubResource("Resource_ocv1i")])
+tags = Array[StringName]([&"aoe"])
+sound_key = &"sfx_card"

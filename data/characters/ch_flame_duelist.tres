@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_m4qlr"]
+[ext_resource type="Resource" path="res://data/cards/atk_immolate.tres" id="2_cfr8n"]
+[ext_resource type="Resource" path="res://data/cards/atk_lacerate.tres" id="3_omxgx"]
+[ext_resource type="Resource" path="res://data/cards/atk_cross_slash.tres" id="4_wvkjq"]
+[ext_resource type="Resource" path="res://data/cards/atk_pierce.tres" id="5_ukrtf"]
+[ext_resource type="Resource" path="res://data/cards/atk_heavy_swing.tres" id="6_4wl05"]
+[ext_resource type="Resource" path="res://data/cards/atk_earthshaker.tres" id="7_okoux"]
+[ext_resource type="Resource" path="res://data/cards/skl_war_cry.tres" id="8_kmh6v"]
+[ext_resource type="Resource" path="res://data/cards/skl_focus_mind.tres" id="9_p0h7b"]
+[ext_resource type="Resource" path="res://data/cards/pow_kindle.tres" id="10_xch13"]
+[ext_resource type="Resource" path="res://data/cards/pow_rage.tres" id="11_l5j1q"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="12_vvu5f"]
+[ext_resource type="Script" path="res://resources/character_data.gd" id="13_fqaho"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="14_tb4xy"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="15_7ar8t"]
+[ext_resource type="Resource" path="res://data/relics/rl_berserker_mask.tres" id="16_baggx"]
+
+[resource]
+script = ExtResource("13_fqaho")
+id = &"ch_flame_duelist"
+display_name = "불꽃 검객"
+description = "화염 검술을 익힌 결투가. 적을 불사르며 연속 검격으로 몰아붙인다."
+play_style_summary = "화상과 연속 공격으로 화력을 쏟아붓는 공세형"
+max_hp = 66
+starting_deck = Array[ExtResource("1_m4qlr")]([ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("12_vvu5f"), ExtResource("12_vvu5f"), ExtResource("12_vvu5f"), ExtResource("2_cfr8n"), ExtResource("3_omxgx"), ExtResource("9_p0h7b")])
+starting_relics = Array[ExtResource("15_7ar8t")]([ExtResource("16_baggx")])
+card_pool = Array[ExtResource("1_m4qlr")]([ExtResource("2_cfr8n"), ExtResource("3_omxgx"), ExtResource("4_wvkjq"), ExtResource("5_ukrtf"), ExtResource("6_4wl05"), ExtResource("7_okoux"), ExtResource("8_kmh6v"), ExtResource("9_p0h7b"), ExtResource("10_xch13"), ExtResource("11_l5j1q"), ExtResource("12_vvu5f")])

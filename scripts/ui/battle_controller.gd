@@ -298,6 +298,10 @@ func _on_battle_won() -> void:
 	AudioManager.play_sfx(&"sfx_win")
 	_sync_hp_to_run()
 	if RunManager.has_active_run():
+		# 마지막 층 보스 처치 = 런 승리. 프로필에 기록(런 상태는 보상까지 유지).
+		var battle_type: StringName = _args.get("battle_type", &"normal")
+		if battle_type == &"boss" and RunManager.run_state.is_final_act():
+			_record_run_end(true)
 		_go_to_rewards()
 	else:
 		_show_result("승리!", Color(0.6, 1.0, 0.6))
@@ -306,7 +310,22 @@ func _on_battle_won() -> void:
 func _on_battle_lost() -> void:
 	AudioManager.play_sfx(&"sfx_lose")
 	_sync_hp_to_run()
+	_record_run_end(false)
 	_show_result("패배...", Color(1.0, 0.5, 0.5))
+
+
+## 런 종료 결과를 영구 프로필에 기록(승/패, 캐릭터, 승천, 도달 층, 턴 수).
+func _record_run_end(won: bool) -> void:
+	if not RunManager.has_active_run():
+		return
+	var run: RunState = RunManager.run_state
+	SaveManager.record_run_result({
+		"character": String(run.character_id),
+		"ascension": run.ascension,
+		"act": run.act,
+		"won": won,
+		"turns": engine.turn_number if engine != null else 0,
+	})
 
 
 ## 전투 종료 시 전투용 PlayerCombatant 체력을 런 상태로 반영 (전투 상태는 소멸).

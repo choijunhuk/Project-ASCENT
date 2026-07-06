@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_ngapn"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_jrn4t"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_a0o4m"]
+
+[sub_resource type="Resource" id="Resource_uees3"]
+script = ExtResource("1_ngapn")
+effect_type = 2
+amount = 16
+
+[sub_resource type="Resource" id="Resource_ba1ax"]
+script = ExtResource("1_ngapn")
+effect_type = 11
+amount = 1
+
+[resource]
+script = ExtResource("2_jrn4t")
+id = &"skl_iron_guard_up"
+display_name = "철벽 태세+"
+description = "방어도 {block}. 완력 {magic}."
+cost = 2
+card_type = 1
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_ngapn")]([SubResource("Resource_uees3"), SubResource("Resource_ba1ax")])
+is_upgrade_variant = true
+block = 16
+magic_number = 1
+sound_key = &"sfx_card"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_hf3bl"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_43pq3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_2ghmv"]
+
+[sub_resource type="Resource" id="Resource_kh2tx"]
+script = ExtResource("3_2ghmv")
+effect_type = 2
+amount = 6
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_0ic56"]
+script = ExtResource("2_43pq3")
+timing = 2
+effects = Array[ExtResource("3_2ghmv")]([SubResource("Resource_kh2tx")])
+once_per_battle = true
+
+[resource]
+script = ExtResource("1_hf3bl")
+id = &"rl_second_breath"
+display_name = "두 번째 호흡"
+description = "전투의 첫 턴에 방어도를 6 얻는다."
+triggers = Array[ExtResource("2_43pq3")]([SubResource("Resource_0ic56")])

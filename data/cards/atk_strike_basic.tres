@@ -12,6 +12,7 @@ amount = 6
 [resource]
 script = ExtResource("1")
 id = &"atk_strike_basic"
+art_path = "res://assets/art/cards/strike.png"
 display_name = "일격"
 description = "적 하나에게 {damage} 피해를 준다."
 cost = 1

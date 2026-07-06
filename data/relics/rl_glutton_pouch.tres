@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_x5tka"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_pwo11"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_eg51i"]
+
+[sub_resource type="Resource" id="Resource_tgfq8"]
+script = ExtResource("3_eg51i")
+effect_type = 15
+amount = 20
+
+[sub_resource type="Resource" id="Resource_nx7xh"]
+script = ExtResource("2_pwo11")
+timing = 11
+effects = Array[ExtResource("3_eg51i")]([SubResource("Resource_tgfq8")])
+
+[resource]
+script = ExtResource("1_x5tka")
+id = &"rl_glutton_pouch"
+display_name = "포식가의 주머니"
+description = "전투에서 승리하면 골드를 20 얻는다."
+rarity = 3
+triggers = Array[ExtResource("2_pwo11")]([SubResource("Resource_nx7xh")])

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_o6878"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_ax6oy"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_k3jtx"]
+[ext_resource type="Resource" path="res://data/cards/atk_pierce_up.tres" id="4_7yb20"]
+
+[sub_resource type="Resource" id="Resource_qb07f"]
+script = ExtResource("1_o6878")
+amount = 6
+
+[sub_resource type="Resource" id="Resource_dm2n5"]
+script = ExtResource("3_k3jtx")
+status_id = &"st_expose"
+
+[resource]
+script = ExtResource("2_ax6oy")
+id = &"atk_pierce"
+display_name = "관통"
+description = "적에게 {damage} 피해. 노출 {magic}."
+rarity = 2
+effects = Array[ExtResource("1_o6878")]([SubResource("Resource_qb07f")])
+upgraded_version = ExtResource("4_7yb20")
+damage = 6
+magic_number = 1
+status_effects = Array[ExtResource("3_k3jtx")]([SubResource("Resource_dm2n5")])
+sound_key = &"sfx_card"

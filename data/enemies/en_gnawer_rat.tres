@@ -39,6 +39,7 @@ sequence = Array[StringName]([&"mv_bite", &"mv_bite", &"mv_crouch"])
 [resource]
 script = ExtResource("1")
 id = &"en_gnawer_rat"
+art_path = "res://assets/art/enemies/rat.png"
 min_act = 1
 max_act = 1
 display_name = "이빨쥐"

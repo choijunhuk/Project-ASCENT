@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_y2jgp"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_f5wt0"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_vuf4b"]
+[ext_resource type="Resource" path="res://data/cards/pow_flowing_blood_up.tres" id="4_abigg"]
+
+[sub_resource type="Resource" id="Resource_2u8ym"]
+script = ExtResource("1_y2jgp")
+effect_type = 12
+amount = 2
+
+[sub_resource type="Resource" id="Resource_ua1p3"]
+script = ExtResource("1_y2jgp")
+effect_type = 10
+amount = 6
+
+[resource]
+script = ExtResource("2_f5wt0")
+id = &"pow_flowing_blood"
+display_name = "흐르는 피"
+description = "민첩 {magic}. 체력 6 회복."
+cost = 2
+card_type = 2
+rarity = 3
+target_type = 2
+effects = Array[ExtResource("1_y2jgp")]([SubResource("Resource_2u8ym"), SubResource("Resource_ua1p3")])
+upgraded_version = ExtResource("4_abigg")
+magic_number = 2
+sound_key = &"sfx_card"

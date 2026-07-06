@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_j574u"]
+[ext_resource type="Script" path="res://resources/card_data.gd" id="2_3aixo"]
+[ext_resource type="Script" path="res://resources/status_application.gd" id="3_n4vjj"]
+[ext_resource type="Resource" path="res://data/cards/pow_kindle_up.tres" id="4_eqwne"]
+
+[sub_resource type="Resource" id="Resource_gv5e5"]
+script = ExtResource("1_j574u")
+effect_type = 11
+amount = 2
+
+[sub_resource type="Resource" id="Resource_70xeg"]
+script = ExtResource("1_j574u")
+effect_type = 12
+amount = 1
+
+[resource]
+script = ExtResource("2_3aixo")
+id = &"pow_kindle"
+display_name = "투지 점화"
+description = "완력 {magic}. 민첩 1."
+card_type = 2
+rarity = 2
+target_type = 2
+effects = Array[ExtResource("1_j574u")]([SubResource("Resource_gv5e5"), SubResource("Resource_70xeg")])
+upgraded_version = ExtResource("4_eqwne")
+magic_number = 2
+sound_key = &"sfx_card"
