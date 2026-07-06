@@ -49,7 +49,7 @@ func test_character_definition() -> void:
 	assert_eq(strike_count, 5, "일격 5장")
 	assert_eq(ch.starting_relics.size(), 1)
 	assert_eq(ch.starting_relics[0].id, &"rl_whetstone_old")
-	assert_eq(ch.card_pool.size(), 5, "전용 카드 풀 5종")
+	assert_eq(ch.card_pool.size(), 12, "전용 카드 풀 12종 (밸런스 튜닝으로 확장 — 보상 희석 방지)")
 	for card: CardData in ch.card_pool:
 		assert_false(card.is_upgrade_variant, "카드 풀에 강화판 금지")
 

@@ -10,6 +10,25 @@ const OUT: String = "res://data/characters/%s.tres"
 # deck 은 [card_id, 장수] 리스트, pool 은 card_id 리스트.
 var CHARACTERS: Array = [
 	{
+		# 기존 수습 검투사 — 시작 덱/유물은 유지하고 카드 풀만 확장(9종+)해
+		# 보상이 63종 전체로 희석되지 않도록 한다(밸런스 튜닝).
+		"id": "ch_novice_gladiator",
+		"name": "수습 검투사",
+		"desc": "탑 밑바닥 투기장에서 잔뼈가 굵은 신출내기. 검 한 자루와 낡은 숫돌만 들고 등반을 시작한다.",
+		"style": "균형 잡힌 공격/방어의 입문형 캐릭터",
+		"max_hp": 70,
+		"gold": 99,
+		"deck": [
+			["atk_strike_basic", 5], ["def_guard_basic", 4], ["atk_venom_jab", 1],
+		],
+		"relics": ["rl_whetstone_old"],
+		"pool": [
+			"atk_strike_basic", "atk_heavy_swing", "atk_cleave_all", "atk_flurry",
+			"atk_sunder", "atk_finisher", "def_guard_basic", "skl_focus_draw",
+			"skl_brace", "skl_war_cry", "skl_second_wind", "pow_rage",
+		],
+	},
+	{
 		"id": "ch_bulwark_warden",
 		"name": "철벽 수문장",
 		"desc": "탑의 관문을 지키던 노병. 방패 뒤에서 적의 공세를 흘려보내고 반격의 순간을 노린다.",
@@ -17,11 +36,12 @@ var CHARACTERS: Array = [
 		"max_hp": 84,
 		"gold": 99,
 		"deck": [
-			["atk_strike_basic", 4], ["def_guard_basic", 5], ["skl_brace", 1],
+			["atk_strike_basic", 4], ["atk_heavy_swing", 1], ["def_guard_basic", 4], ["skl_brace", 1],
 		],
 		"relics": ["rl_bulwark_crest"],
 		"pool": [
 			"atk_strike_basic", "atk_heavy_swing", "atk_riposte", "atk_sunder",
+			"atk_whirlwind", "atk_finisher", "atk_reckless",
 			"def_guard_basic", "skl_brace", "skl_bulwark", "skl_shield_draw",
 			"skl_second_wind", "pow_iron_will",
 		],
@@ -31,16 +51,16 @@ var CHARACTERS: Array = [
 		"name": "독칼 밀정",
 		"desc": "그림자에서 움직이는 암살자. 독과 상처를 누적시켜 강적을 서서히 무너뜨린다.",
 		"style": "독·상태이상을 쌓아 지속 피해로 승부하는 소모전형",
-		"max_hp": 64,
+		"max_hp": 58,
 		"gold": 99,
 		"deck": [
-			["atk_strike_basic", 4], ["atk_venom_jab", 2], ["def_guard_basic", 3], ["skl_nimble", 1],
+			["atk_strike_basic", 4], ["atk_venom_jab", 1], ["def_guard_basic", 4], ["skl_nimble", 1],
 		],
-		"relics": ["rl_cruel_spur"],
+		"relics": ["rl_traveler_flask"],
 		"pool": [
 			"atk_venom_jab", "atk_toxic_cloud", "atk_hamstring", "atk_jab",
 			"atk_flurry", "skl_disarm", "skl_nimble", "skl_adrenaline",
-			"atk_immolate", "pow_bloodlust", "def_guard_basic",
+			"def_guard_basic",
 		],
 	},
 ]
