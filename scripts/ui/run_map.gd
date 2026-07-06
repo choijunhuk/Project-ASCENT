@@ -39,6 +39,10 @@ func _start() -> void:
 		var ch: CharacterData = Database.get_entry(&"characters", &"ch_novice_gladiator") as CharacterData
 		if ch != null:
 			RunManager.start_run_from_character(ch)
+	# 직전 층의 보스를 잡고 돌아온 경우 다음 층으로 진입(맵 재생성).
+	var run: RunState = RunManager.run_state
+	if run != null and run.is_act_cleared() and not run.is_final_act():
+		run.advance_act()
 	_ensure_map()
 	_build_ui()
 	_render_map()
@@ -193,8 +197,10 @@ func _on_node_pressed(node: MapNode) -> void:
 func _enter_battle(node: MapNode) -> void:
 	var battle_type: StringName = node.type if node.type != &"battle" else &"normal"
 	var enemy_ids: Array = _pick_encounter(node.type)
-	# 보스 처치 후에는 결과 화면(층 클리어)으로, 그 외에는 맵으로 복귀
-	var next_screen: StringName = Screens.RESULT if node.type == &"boss" else Screens.RUN_MAP
+	# 마지막 층 보스 처치 시 결과 화면(런 승리), 그 외 보스는 맵 복귀 후 다음 층 진입.
+	var next_screen: StringName = Screens.RUN_MAP
+	if node.type == &"boss" and RunManager.run_state.is_final_act():
+		next_screen = Screens.RESULT
 	SceneLoader.change_screen(Screens.BATTLE, {
 		"enemy_ids": enemy_ids,
 		"battle_type": battle_type,
@@ -202,19 +208,28 @@ func _enter_battle(node: MapNode) -> void:
 	})
 
 
-## 노드 타입별 인카운터 선택: Database 의 적을 is_elite/is_boss 로 분류해 추첨.
+## 노드 타입별 인카운터 선택: Database 의 적을 is_elite/is_boss 로 분류해 현재 층에서 추첨.
 func _pick_encounter(node_type: StringName) -> Array:
 	var want_elite: bool = node_type == &"elite"
 	var want_boss: bool = node_type == &"boss"
+	var act: int = RunManager.run_state.act
 	var pool: Array = []
 	for res: Resource in Database.get_all(&"enemies"):
 		var e := res as EnemyData
+		if not e.appears_in_act(act):
+			continue
 		if want_boss and e.is_boss:
 			pool.append(e.id)
 		elif want_elite and e.is_elite:
 			pool.append(e.id)
 		elif not want_boss and not want_elite and not e.is_boss and not e.is_elite:
 			pool.append(e.id)
+	# 해당 층 전용 풀이 비면 층 무관 전체에서 다시 추첨(안전망).
+	if pool.is_empty():
+		for res: Resource in Database.get_all(&"enemies"):
+			var e := res as EnemyData
+			if want_boss == e.is_boss and want_elite == e.is_elite:
+				pool.append(e.id)
 	if pool.is_empty():
 		pool = [&"en_gnawer_rat"]
 	return [RunManager.run_state.rng.pick(RNGService.STREAM_MAP, pool)]

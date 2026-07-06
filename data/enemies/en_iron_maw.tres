@@ -81,5 +81,7 @@ display_name = "강철 아가리"
 min_hp = 45
 max_hp = 50
 is_elite = true
+min_act = 3
+max_act = 3
 ai_pattern = SubResource("Resource_nqjsm")
 moves = Array[ExtResource("2_dyljc")]([SubResource("Resource_xac06"), SubResource("Resource_oby82"), SubResource("Resource_olson"), SubResource("Resource_xih6r")])

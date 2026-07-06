@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_bsegy"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_0emo4"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_4sanb"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_8kky8"]
+
+[sub_resource type="Resource" id="Resource_u8q7m"]
+script = ExtResource("1_bsegy")
+pattern_type = 0
+sequence = Array[StringName]([&"mv_plate", &"mv_hammer", &"mv_hammer"])
+
+[sub_resource type="Resource" id="Resource_3tpxj"]
+script = ExtResource("3_4sanb")
+effect_type = 2
+amount = 14
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_v2qob"]
+script = ExtResource("2_0emo4")
+id = &"mv_plate"
+display_name = "철판 두르기"
+intent_type = 1
+intent_value = 14
+effects = Array[ExtResource("3_4sanb")]([SubResource("Resource_3tpxj")])
+
+[sub_resource type="Resource" id="Resource_oq8w7"]
+script = ExtResource("3_4sanb")
+amount = 13
+
+[sub_resource type="Resource" id="Resource_c0ywn"]
+script = ExtResource("2_0emo4")
+id = &"mv_hammer"
+display_name = "내려치기"
+intent_value = 13
+effects = Array[ExtResource("3_4sanb")]([SubResource("Resource_oq8w7")])
+
+[resource]
+script = ExtResource("4_8kky8")
+id = &"en_rust_golem"
+display_name = "녹슨 골렘"
+min_hp = 30
+max_hp = 36
+min_act = 2
+max_act = 2
+ai_pattern = SubResource("Resource_u8q7m")
+moves = Array[ExtResource("2_0emo4")]([SubResource("Resource_v2qob"), SubResource("Resource_c0ywn")])

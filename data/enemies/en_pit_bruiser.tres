@@ -57,6 +57,8 @@ pattern_type = 1
 [resource]
 script = ExtResource("1")
 id = &"en_pit_bruiser"
+min_act = 1
+max_act = 1
 display_name = "구덩이 싸움꾼"
 min_hp = 24
 max_hp = 28

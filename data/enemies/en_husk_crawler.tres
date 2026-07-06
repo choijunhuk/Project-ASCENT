@@ -43,5 +43,6 @@ id = &"en_husk_crawler"
 display_name = "허물 기는 것"
 min_hp = 13
 max_hp = 17
+max_act = 1
 ai_pattern = SubResource("Resource_y227f")
 moves = Array[ExtResource("2_co36r")]([SubResource("Resource_5jyo1"), SubResource("Resource_00abx")])

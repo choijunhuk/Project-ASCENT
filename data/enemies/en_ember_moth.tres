@@ -46,5 +46,6 @@ id = &"en_ember_moth"
 display_name = "불나방"
 min_hp = 11
 max_hp = 14
+max_act = 1
 ai_pattern = SubResource("Resource_g6q3f")
 moves = Array[ExtResource("2_t26mr")]([SubResource("Resource_leuv5"), SubResource("Resource_6qb1v")])

@@ -7,6 +7,9 @@ signal hp_changed(current: int, max_hp: int, delta: int)
 signal gold_changed(current: int, delta: int)
 signal deck_changed()
 
+## 탑의 마지막 층. 이 층의 보스를 처치하면 런 승리.
+const FINAL_ACT: int = 3
+
 var run_seed: int = 0
 var character_id: StringName = &""
 var rng: RNGService
@@ -122,6 +125,32 @@ func selectable_nodes() -> Array[int]:
 	if map_data == null:
 		return []
 	return (map_data as GameMap).selectable_from(current_node_id)
+
+
+## 현재 층이 마지막 층인지 (여기서 보스 처치 시 런 승리).
+func is_final_act() -> bool:
+	return act >= FINAL_ACT
+
+
+## 현재 맵의 보스 노드를 이미 방문했는지 = 이 층을 클리어했는지.
+func is_act_cleared() -> bool:
+	if map_data == null:
+		return false
+	var map := map_data as GameMap
+	for id: int in map.nodes:
+		var node: MapNode = map.get_node(id)
+		if node.type == &"boss" and visited_node_ids.has(id):
+			return true
+	return false
+
+
+## 다음 층으로 진입. 층을 올리고 맵/노드 진행 상태를 초기화한다.
+## (맵은 (run_seed, act) 로 재생성되므로 map_data 만 비우면 된다.)
+func advance_act() -> void:
+	act += 1
+	map_data = null
+	current_node_id = -1
+	visited_node_ids.clear()
 
 
 func log_event(entry: Dictionary) -> void:

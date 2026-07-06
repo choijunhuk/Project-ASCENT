@@ -40,5 +40,7 @@ id = &"en_bog_leech"
 display_name = "수렁 거머리"
 min_hp = 18
 max_hp = 22
+min_act = 2
+max_act = 2
 ai_pattern = SubResource("Resource_j8xnd")
 moves = Array[ExtResource("2_17ybr")]([SubResource("Resource_itko2"), SubResource("Resource_vgy0i")])

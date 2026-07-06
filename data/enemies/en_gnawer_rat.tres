@@ -39,6 +39,8 @@ sequence = Array[StringName]([&"mv_bite", &"mv_bite", &"mv_crouch"])
 [resource]
 script = ExtResource("1")
 id = &"en_gnawer_rat"
+min_act = 1
+max_act = 1
 display_name = "이빨쥐"
 min_hp = 12
 max_hp = 16

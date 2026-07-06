@@ -39,6 +39,8 @@ script_path = "res://scripts/enemies/bosses/charge_blast_selector.gd"
 [resource]
 script = ExtResource("1")
 id = &"en_rift_devourer"
+min_act = 2
+max_act = 2
 display_name = "균열의 포식자"
 min_hp = 120
 max_hp = 120

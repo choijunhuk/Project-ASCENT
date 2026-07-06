@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_el7tf"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_fikv3"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_82mo0"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_epbx4"]
+
+[sub_resource type="Resource" id="Resource_75s05"]
+script = ExtResource("1_el7tf")
+pattern_type = 2
+
+[sub_resource type="Resource" id="Resource_6t7cw"]
+script = ExtResource("3_82mo0")
+effect_type = 5
+amount = 2
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_rngys"]
+script = ExtResource("3_82mo0")
+effect_type = 5
+amount = 2
+status_id = &"st_sap"
+
+[sub_resource type="Resource" id="Resource_gqos6"]
+script = ExtResource("2_fikv3")
+id = &"mv_curse"
+display_name = "저주"
+intent_type = 3
+effects = Array[ExtResource("3_82mo0")]([SubResource("Resource_6t7cw"), SubResource("Resource_rngys")])
+conditions = {
+"turn_eq": 1
+}
+
+[sub_resource type="Resource" id="Resource_svr4y"]
+script = ExtResource("3_82mo0")
+amount = 10
+
+[sub_resource type="Resource" id="Resource_6hn8w"]
+script = ExtResource("2_fikv3")
+id = &"mv_hex_bolt"
+display_name = "주술 화살"
+intent_value = 10
+effects = Array[ExtResource("3_82mo0")]([SubResource("Resource_svr4y")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_2pfw5"]
+script = ExtResource("3_82mo0")
+amount = 7
+
+[sub_resource type="Resource" id="Resource_83cph"]
+script = ExtResource("3_82mo0")
+effect_type = 5
+amount = 2
+status_id = &"st_toxin"
+
+[sub_resource type="Resource" id="Resource_7bguk"]
+script = ExtResource("2_fikv3")
+id = &"mv_drain"
+display_name = "정기 흡수"
+intent_value = 7
+effects = Array[ExtResource("3_82mo0")]([SubResource("Resource_2pfw5"), SubResource("Resource_83cph")])
+max_consecutive = 1
+
+[resource]
+script = ExtResource("4_epbx4")
+id = &"en_void_acolyte"
+display_name = "공허 시자"
+min_hp = 26
+max_hp = 30
+min_act = 3
+max_act = 3
+ai_pattern = SubResource("Resource_75s05")
+moves = Array[ExtResource("2_fikv3")]([SubResource("Resource_gqos6"), SubResource("Resource_6hn8w"), SubResource("Resource_7bguk")])

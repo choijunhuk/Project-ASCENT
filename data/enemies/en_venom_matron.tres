@@ -59,5 +59,7 @@ display_name = "독의 여주인"
 min_hp = 40
 max_hp = 46
 is_elite = true
+min_act = 2
+max_act = 2
 ai_pattern = SubResource("Resource_r0xxf")
 moves = Array[ExtResource("2_kctv0")]([SubResource("Resource_exw02"), SubResource("Resource_8om7o"), SubResource("Resource_ax0xe")])

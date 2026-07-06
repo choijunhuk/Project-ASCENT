@@ -78,6 +78,8 @@ phases = [{
 [resource]
 script = ExtResource("1")
 id = &"en_tower_gatekeeper"
+min_act = 1
+max_act = 1
 display_name = "탑의 문지기"
 min_hp = 90
 max_hp = 100

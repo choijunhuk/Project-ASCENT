@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_c7aq3"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_qkgvk"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_hy7an"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_unp58"]
+
+[sub_resource type="Resource" id="Resource_enhjf"]
+script = ExtResource("1_c7aq3")
+pattern_type = 3
+phases = Array[Dictionary]([{
+"hp_ratio_below": 0.4,
+"moves": ["mv_annihilate", "mv_empower", "mv_sovereign_guard"]
+}, {
+"hp_ratio_below": 1.01,
+"moves": ["mv_royal_smite", "mv_decree", "mv_sovereign_guard"]
+}])
+
+[sub_resource type="Resource" id="Resource_s4lpa"]
+script = ExtResource("3_hy7an")
+amount = 16
+
+[sub_resource type="Resource" id="Resource_s4yej"]
+script = ExtResource("2_qkgvk")
+id = &"mv_royal_smite"
+display_name = "왕의 강타"
+intent_value = 16
+effects = Array[ExtResource("3_hy7an")]([SubResource("Resource_s4lpa")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_o6uim"]
+script = ExtResource("3_hy7an")
+effect_type = 5
+amount = 2
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_oj8ju"]
+script = ExtResource("3_hy7an")
+effect_type = 5
+amount = 2
+status_id = &"st_expose"
+
+[sub_resource type="Resource" id="Resource_p7aj5"]
+script = ExtResource("2_qkgvk")
+id = &"mv_decree"
+display_name = "칙령"
+intent_type = 3
+effects = Array[ExtResource("3_hy7an")]([SubResource("Resource_o6uim"), SubResource("Resource_oj8ju")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_itqvg"]
+script = ExtResource("3_hy7an")
+effect_type = 2
+amount = 16
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_sqo3r"]
+script = ExtResource("2_qkgvk")
+id = &"mv_sovereign_guard"
+display_name = "군주의 방벽"
+intent_type = 1
+intent_value = 16
+effects = Array[ExtResource("3_hy7an")]([SubResource("Resource_itqvg")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_3ncgx"]
+script = ExtResource("3_hy7an")
+effect_type = 5
+amount = 3
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_offe6"]
+script = ExtResource("2_qkgvk")
+id = &"mv_empower"
+display_name = "군림"
+intent_type = 2
+effects = Array[ExtResource("3_hy7an")]([SubResource("Resource_3ncgx")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_ma6pb"]
+script = ExtResource("3_hy7an")
+amount = 12
+
+[sub_resource type="Resource" id="Resource_0geb7"]
+script = ExtResource("3_hy7an")
+amount = 12
+
+[sub_resource type="Resource" id="Resource_155sv"]
+script = ExtResource("2_qkgvk")
+id = &"mv_annihilate"
+display_name = "절멸"
+intent_value = 12
+effects = Array[ExtResource("3_hy7an")]([SubResource("Resource_ma6pb"), SubResource("Resource_0geb7")])
+weight = 2.0
+
+[resource]
+script = ExtResource("4_unp58")
+id = &"en_ascendant_tyrant"
+display_name = "정점의 폭군"
+min_hp = 140
+max_hp = 140
+is_boss = true
+min_act = 3
+max_act = 3
+ai_pattern = SubResource("Resource_enhjf")
+moves = Array[ExtResource("2_qkgvk")]([SubResource("Resource_s4yej"), SubResource("Resource_p7aj5"), SubResource("Resource_sqo3r"), SubResource("Resource_offe6"), SubResource("Resource_155sv")])

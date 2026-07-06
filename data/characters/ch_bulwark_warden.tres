@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://resources/card_data.gd" id="1_qapfj"]
+[ext_resource type="Resource" path="res://data/cards/atk_strike_basic.tres" id="2_wob8y"]
+[ext_resource type="Resource" path="res://data/cards/atk_heavy_swing.tres" id="3_2qvl6"]
+[ext_resource type="Resource" path="res://data/cards/atk_riposte.tres" id="4_ii6t3"]
+[ext_resource type="Resource" path="res://data/cards/atk_sunder.tres" id="5_5y64n"]
+[ext_resource type="Resource" path="res://data/cards/def_guard_basic.tres" id="6_c8bss"]
+[ext_resource type="Resource" path="res://data/cards/skl_brace.tres" id="7_hkgm8"]
+[ext_resource type="Resource" path="res://data/cards/skl_bulwark.tres" id="8_10kmo"]
+[ext_resource type="Resource" path="res://data/cards/skl_shield_draw.tres" id="9_s6tlj"]
+[ext_resource type="Resource" path="res://data/cards/skl_second_wind.tres" id="10_vomwe"]
+[ext_resource type="Resource" path="res://data/cards/pow_iron_will.tres" id="11_pv03r"]
+[ext_resource type="Script" path="res://resources/character_data.gd" id="12_vakpe"]
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="13_p3s66"]
+[ext_resource type="Resource" path="res://data/relics/rl_bulwark_crest.tres" id="14_4kmm8"]
+
+[resource]
+script = ExtResource("12_vakpe")
+id = &"ch_bulwark_warden"
+display_name = "철벽 수문장"
+description = "탑의 관문을 지키던 노병. 방패 뒤에서 적의 공세를 흘려보내고 반격의 순간을 노린다."
+play_style_summary = "방어도를 쌓아 버티며 반격으로 되갚는 지구전형"
+max_hp = 84
+starting_deck = Array[ExtResource("1_qapfj")]([ExtResource("2_wob8y"), ExtResource("2_wob8y"), ExtResource("2_wob8y"), ExtResource("2_wob8y"), ExtResource("6_c8bss"), ExtResource("6_c8bss"), ExtResource("6_c8bss"), ExtResource("6_c8bss"), ExtResource("6_c8bss"), ExtResource("7_hkgm8")])
+starting_relics = Array[ExtResource("13_p3s66")]([ExtResource("14_4kmm8")])
+card_pool = Array[ExtResource("1_qapfj")]([ExtResource("2_wob8y"), ExtResource("3_2qvl6"), ExtResource("4_ii6t3"), ExtResource("5_5y64n"), ExtResource("6_c8bss"), ExtResource("7_hkgm8"), ExtResource("8_10kmo"), ExtResource("9_s6tlj"), ExtResource("10_vomwe"), ExtResource("11_pv03r")])

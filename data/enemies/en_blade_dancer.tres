@@ -61,5 +61,6 @@ display_name = "칼춤꾼"
 min_hp = 42
 max_hp = 48
 is_elite = true
+max_act = 1
 ai_pattern = SubResource("Resource_65ts5")
 moves = Array[ExtResource("2_ataf6")]([SubResource("Resource_2haoj"), SubResource("Resource_tkg7f"), SubResource("Resource_vjbbh")])

@@ -70,10 +70,12 @@ func _pick_target(engine: BattleEngine, card: CardInstance) -> Combatant:
 	return null
 
 
-func _pick_enemy(want_elite: bool, want_boss: bool) -> Array:
+func _pick_enemy(want_elite: bool, want_boss: bool, act: int = 1) -> Array:
 	var pool: Array = []
 	for res: Resource in _db().get_all(&"enemies"):
 		var e := res as EnemyData
+		if not e.appears_in_act(act):
+			continue
 		if want_boss and e.is_boss:
 			pool.append(e.id)
 		elif want_elite and e.is_elite:
@@ -91,9 +93,9 @@ func test_act1_run_completes() -> void:
 	var map := run.map_data as GameMap
 
 	# 맵을 따라 진행 (탐욕적으로 next 첫 노드 선택). 전투 노드만 시뮬.
-	var normal_pool: Array = _pick_enemy(false, false)
-	var elite_pool: Array = _pick_enemy(true, false)
-	var boss_pool: Array = _pick_enemy(false, true)
+	var normal_pool: Array = _pick_enemy(false, false, 1)
+	var elite_pool: Array = _pick_enemy(true, false, 1)
+	var boss_pool: Array = _pick_enemy(false, true, 1)
 	assert_gt(normal_pool.size(), 0, "일반 적 풀")
 	assert_gt(elite_pool.size(), 0, "엘리트 풀")
 	assert_gt(boss_pool.size(), 0, "보스 풀")

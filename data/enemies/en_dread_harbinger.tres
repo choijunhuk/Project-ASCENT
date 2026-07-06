@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://resources/ai_pattern_data.gd" id="1_1ddiv"]
+[ext_resource type="Script" path="res://resources/enemy_move_data.gd" id="2_syg4f"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_bpvlq"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="4_awowy"]
+
+[sub_resource type="Resource" id="Resource_jbtuf"]
+script = ExtResource("1_1ddiv")
+pattern_type = 3
+phases = Array[Dictionary]([{
+"hp_ratio_below": 0.5,
+"moves": ["mv_doom", "mv_reap"]
+}, {
+"hp_ratio_below": 1.01,
+"moves": ["mv_scythe", "mv_ward"]
+}])
+
+[sub_resource type="Resource" id="Resource_ku7as"]
+script = ExtResource("3_bpvlq")
+amount = 14
+
+[sub_resource type="Resource" id="Resource_mc8sa"]
+script = ExtResource("2_syg4f")
+id = &"mv_scythe"
+display_name = "낫질"
+intent_value = 14
+effects = Array[ExtResource("3_bpvlq")]([SubResource("Resource_ku7as")])
+weight = 2.0
+
+[sub_resource type="Resource" id="Resource_xglyd"]
+script = ExtResource("3_bpvlq")
+effect_type = 2
+amount = 12
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_74s4v"]
+script = ExtResource("2_syg4f")
+id = &"mv_ward"
+display_name = "결계"
+intent_type = 1
+intent_value = 12
+effects = Array[ExtResource("3_bpvlq")]([SubResource("Resource_xglyd")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_kdde6"]
+script = ExtResource("3_bpvlq")
+effect_type = 5
+amount = 3
+status_id = &"st_frail"
+
+[sub_resource type="Resource" id="Resource_5028l"]
+script = ExtResource("3_bpvlq")
+effect_type = 5
+amount = 3
+status_id = &"st_sap"
+
+[sub_resource type="Resource" id="Resource_o8184"]
+script = ExtResource("2_syg4f")
+id = &"mv_doom"
+display_name = "파멸 선고"
+intent_type = 3
+effects = Array[ExtResource("3_bpvlq")]([SubResource("Resource_kdde6"), SubResource("Resource_5028l")])
+max_consecutive = 1
+
+[sub_resource type="Resource" id="Resource_dxypn"]
+script = ExtResource("3_bpvlq")
+amount = 22
+
+[sub_resource type="Resource" id="Resource_sd56y"]
+script = ExtResource("2_syg4f")
+id = &"mv_reap"
+display_name = "수확"
+intent_value = 22
+effects = Array[ExtResource("3_bpvlq")]([SubResource("Resource_dxypn")])
+weight = 2.0
+
+[resource]
+script = ExtResource("4_awowy")
+id = &"en_dread_harbinger"
+display_name = "공포의 전조"
+min_hp = 64
+max_hp = 70
+is_elite = true
+min_act = 3
+max_act = 3
+ai_pattern = SubResource("Resource_jbtuf")
+moves = Array[ExtResource("2_syg4f")]([SubResource("Resource_mc8sa"), SubResource("Resource_74s4v"), SubResource("Resource_o8184"), SubResource("Resource_sd56y")])

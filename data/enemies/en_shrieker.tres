@@ -43,5 +43,6 @@ id = &"en_shrieker"
 display_name = "비명지르는 자"
 min_hp = 15
 max_hp = 19
+max_act = 1
 ai_pattern = SubResource("Resource_d2a01")
 moves = Array[ExtResource("2_15fur")]([SubResource("Resource_n6oym"), SubResource("Resource_pdufb")])

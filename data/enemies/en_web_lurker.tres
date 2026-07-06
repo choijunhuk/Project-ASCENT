@@ -48,6 +48,8 @@ pattern_type = 2
 [resource]
 script = ExtResource("1")
 id = &"en_web_lurker"
+min_act = 1
+max_act = 1
 display_name = "거미굴 잠복자"
 min_hp = 18
 max_hp = 22

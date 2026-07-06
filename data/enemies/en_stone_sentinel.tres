@@ -43,5 +43,7 @@ id = &"en_stone_sentinel"
 display_name = "돌 파수병"
 min_hp = 22
 max_hp = 26
+min_act = 2
+max_act = 2
 ai_pattern = SubResource("Resource_eo8rc")
 moves = Array[ExtResource("2_fi7e7")]([SubResource("Resource_234fw"), SubResource("Resource_4emo5")])
