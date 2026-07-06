@@ -14,5 +14,6 @@ func _ready() -> void:
 func _add_debug_panel() -> void:
 	if not GameManager.debug_enabled:
 		return
-	var panel := load("res://scenes/debug/DebugPanel.tscn").instantiate()
+	var packed: PackedScene = load("res://scenes/debug/DebugPanel.tscn")
+	var panel: Node = packed.instantiate()
 	add_child(panel)
