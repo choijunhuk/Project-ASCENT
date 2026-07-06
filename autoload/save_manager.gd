@@ -38,6 +38,9 @@ func deserialize_run(data: Dictionary, content: Object) -> RunState:
 	run.act = int(d.get("act", 1))
 	run.ascension = int(d.get("ascension", 0))
 	run.current_node_id = int(d.get("current_node_id", -1))
+	run.potions.clear()
+	for pid: Variant in d.get("potions", []):
+		run.potions.append(StringName(pid))
 
 	run.visited_node_ids.clear()
 	for v: Variant in d.get("visited_node_ids", []):

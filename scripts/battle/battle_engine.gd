@@ -120,6 +120,32 @@ func play_card(card: CardInstance, target: Combatant = null) -> bool:
 	return true
 
 
+## 물약 사용 — 에너지 소모 없이 즉시 효과 발동. target 은 SINGLE_ENEMY 물약에만 필요.
+## 성공 시 true. (인벤토리에서 제거는 호출측/UI가 run_state 로 처리)
+func use_potion(potion: PotionData, target: Combatant = null) -> bool:
+	if state != State.PLAYER_TURN or potion == null:
+		return false
+	var targets: Array[Combatant] = _potion_targets(potion, target)
+	var ctx := _make_ctx(player, targets, potion)
+	resolver.execute_effects(potion.effects, ctx)
+	piles_changed.emit()
+	_check_battle_end()
+	return true
+
+
+func _potion_targets(potion: PotionData, target: Combatant) -> Array[Combatant]:
+	match potion.target_type:
+		CardData.TargetType.ALL_ENEMIES:
+			return alive_enemies()
+		CardData.TargetType.SINGLE_ENEMY:
+			var out: Array[Combatant] = []
+			if target != null:
+				out.append(target)
+			return out
+		_:
+			return [player] as Array[Combatant]
+
+
 func end_player_turn() -> void:
 	if state != State.PLAYER_TURN:
 		return

@@ -16,12 +16,23 @@ func _init(p_config: RewardConfig) -> void:
 ## 전투 보상 일체. battle_type: &"normal" | &"elite" | &"boss".
 ## card_pool: 캐릭터 카드 풀(CardData), relic_pool: 후보 유물(RelicData), owned_relic_ids: 보유 유물.
 func generate(rng: RNGService, battle_type: StringName, card_pool: Array,
-		relic_pool: Array, owned_relic_ids: Array, run_state: RunState = null) -> Dictionary:
+		relic_pool: Array, owned_relic_ids: Array, run_state: RunState = null,
+		potion_pool: Array = []) -> Dictionary:
 	return {
 		"gold": roll_gold(rng, battle_type),
 		"cards": roll_card_choices(rng, card_pool, run_state),
 		"relic": roll_relic(rng, battle_type, relic_pool, owned_relic_ids),
+		"potion": roll_potion(rng, potion_pool),
 	}
+
+
+## 물약 드랍(확률). potion_pool 이 비었거나 확률 미달이면 null.
+func roll_potion(rng: RNGService, potion_pool: Array) -> PotionData:
+	if potion_pool.is_empty():
+		return null
+	if not rng.chance(RNGService.STREAM_CARD_REWARDS, config.potion_drop_chance):
+		return null
+	return rng.pick(RNGService.STREAM_CARD_REWARDS, potion_pool) as PotionData
 
 
 func roll_gold(rng: RNGService, battle_type: StringName) -> int:

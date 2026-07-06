@@ -22,6 +22,7 @@ var _pile_viewer: PileViewer = null
 var _overlay_layer: CanvasLayer
 var _log_box: VBoxContainer
 var _banner: Label
+var _potion_bar: HBoxContainer
 var _result_overlay: Control
 
 var _enemy_views: Array[EnemyView] = []
@@ -85,6 +86,14 @@ func _build_ui() -> void:
 	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_banner)
+
+	# 물약 바 (상단 우측) — 클릭 시 사용
+	_potion_bar = HBoxContainer.new()
+	_potion_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_potion_bar.position = Vector2(-24, 24)
+	_potion_bar.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_potion_bar.add_theme_constant_override("separation", 8)
+	add_child(_potion_bar)
 
 	# 하단 바: 플레이어 패널 + 손패 + 턴 종료
 	var bottom := HBoxContainer.new()
@@ -344,8 +353,10 @@ func _go_to_rewards() -> void:
 	var card_pool: Array = RunManager.character_card_pool()
 	var relic_pool: Array = Database.get_all(&"relics")
 	var battle_type: StringName = _args.get("battle_type", &"normal")
+	var potion_pool: Array = Database.get_all(&"potions")
 	var reward: Dictionary = generator.generate(
-		run_state.rng, battle_type, card_pool, relic_pool, RunManager.owned_relic_ids(), run_state)
+		run_state.rng, battle_type, card_pool, relic_pool, RunManager.owned_relic_ids(),
+		run_state, potion_pool)
 	# 전투 후 복귀 화면(맵 등)을 보상 화면에 이어 넘긴다
 	var next_screen: StringName = _args.get("next_screen", Screens.MAIN_MENU)
 	SceneLoader.change_screen(Screens.REWARD, {"reward": reward, "next_screen": next_screen})
@@ -354,6 +365,46 @@ func _go_to_rewards() -> void:
 func _refresh_all() -> void:
 	_refresh_hand()
 	_refresh_combatants()
+	_refresh_potions()
+
+
+## 물약 바 재구성 — 런 인벤토리의 물약을 버튼으로. 클릭 시 사용.
+func _refresh_potions() -> void:
+	if _potion_bar == null:
+		return
+	for child: Node in _potion_bar.get_children():
+		child.queue_free()
+	if not RunManager.has_active_run():
+		return
+	for pid: StringName in RunManager.run_state.potions:
+		var potion: PotionData = Database.get_entry(&"potions", pid) as PotionData
+		if potion == null:
+			continue
+		var button := Button.new()
+		button.text = "🧪 %s" % potion.display_name
+		button.tooltip_text = potion.description
+		button.custom_minimum_size = Vector2(0, 40)
+		button.pressed.connect(_on_potion_pressed.bind(pid))
+		_potion_bar.add_child(button)
+
+
+func _on_potion_pressed(potion_id: StringName) -> void:
+	if engine == null or engine.state != BattleEngine.State.PLAYER_TURN:
+		return
+	var potion: PotionData = Database.get_entry(&"potions", potion_id) as PotionData
+	if potion == null:
+		return
+	# 데모 물약은 SELF/ALL_ENEMIES 라 대상 지정 불필요. 단일 대상 물약은 첫 적에게.
+	var target: Combatant = null
+	if potion.target_type == CardData.TargetType.SINGLE_ENEMY:
+		var alive: Array[Combatant] = engine.alive_enemies()
+		if alive.is_empty():
+			return
+		target = alive[0]
+	if engine.use_potion(potion, target):
+		AudioManager.play_sfx(&"sfx_card")
+		RunManager.run_state.remove_potion(potion_id)
+		_refresh_all()
 
 
 func _refresh_combatants() -> void:

@@ -10,6 +10,7 @@ const CATEGORY_DIRS: Dictionary = {
 	&"relics": "res://data/relics",
 	&"events": "res://data/events",
 	&"statuses": "res://data/statuses",
+	&"potions": "res://data/potions",
 	&"balance": "res://data/balance",
 }
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PotionData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_ph0i1"]
+[ext_resource type="Script" path="res://resources/potion_data.gd" id="2_t2lo4"]
+
+[sub_resource type="Resource" id="Resource_g6neq"]
+script = ExtResource("1_ph0i1")
+effect_type = 1
+amount = 10
+
+[resource]
+script = ExtResource("2_t2lo4")
+id = &"pot_fire_bomb"
+display_name = "화염병"
+description = "모든 적에게 10 피해."
+target_type = 1
+effects = Array[ExtResource("1_ph0i1")]([SubResource("Resource_g6neq")])

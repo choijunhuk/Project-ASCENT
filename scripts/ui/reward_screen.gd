@@ -73,11 +73,26 @@ func _populate_rewards() -> void:
 	else:
 		_relic_claimed = true
 
+	var potion: PotionData = _reward.get("potion", null)
+	if potion != null:
+		_add_reward_button("물약 획득: %s — %s" % [potion.display_name, potion.description], _claim_potion)
+
 	var cards: Array = _reward.get("cards", [])
 	if cards.is_empty():
 		_card_resolved = true
 	else:
 		_add_card_reward(cards)
+
+
+func _claim_potion(button: Button) -> void:
+	var potion: PotionData = _reward.get("potion", null)
+	if potion == null or not RunManager.has_active_run():
+		return
+	if RunManager.run_state.add_potion(potion.id):
+		button.queue_free()
+	else:
+		button.text = "물약 슬롯이 가득 참 (%d/%d)" % [RunManager.run_state.potions.size(), RunState.MAX_POTIONS]
+		button.disabled = true
 
 
 func _add_reward_button(text: String, handler: Callable) -> Button:
