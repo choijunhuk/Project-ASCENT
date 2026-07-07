@@ -13,8 +13,13 @@ GODOT="${GODOT:-godot}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="$("$GODOT" --headless --path . --quit-after 1 2>/dev/null >/dev/null; \
-  grep -oP 'config/version="\K[^"]+' project.godot)"
+if ! command -v "$GODOT" >/dev/null 2>&1; then
+	echo "Godot 실행 파일을 찾을 수 없음: $GODOT" >&2
+	echo "README의 Godot CLI 설치/연결 안내를 참고하거나 GODOT=godot4처럼 지정하세요." >&2
+	exit 127
+fi
+
+VERSION="$(sed -n 's/^config\/version="\([^"]*\)".*/\1/p' project.godot | head -n 1)"
 OUT_DIR="build"
 DIST_DIR="dist"
 PCK="$OUT_DIR/project-ascent.pck"
