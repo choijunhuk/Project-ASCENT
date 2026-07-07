@@ -33,6 +33,17 @@ func start_run_from_character(character: CharacterData, run_seed: int = 0, ascen
 		run_state.deck.append(CardInstance.new(card_data))
 	for relic_data: RelicData in character.starting_relics:
 		run_state.relics.append(RelicInstance.new(relic_data))
+	# 캐릭터 시그니처 패시브 유물 자동 부여
+	if character.signature_relic_id != &"":
+		var sig: RelicData = Database.get_entry(&"relics", character.signature_relic_id) as RelicData
+		if sig != null:
+			run_state.relics.append(RelicInstance.new(sig))
+	# 승천 레벨별 고유 규칙: 시작 저주
+	if asc_config != null and asc_config.applies_curse(ascension):
+		var curse: CardData = Database.get_entry(&"cards", asc_config.curse_card_id) as CardData
+		if curse != null:
+			for _i in range(asc_config.curse_count):
+				run_state.deck.append(CardInstance.new(curse))
 	relic_manager = RelicManager.new(run_state)
 	_connect_relays(run_state)
 	GameManager.app_mode = GameManager.AppMode.IN_RUN

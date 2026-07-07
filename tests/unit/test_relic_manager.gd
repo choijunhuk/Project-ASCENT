@@ -180,7 +180,7 @@ func test_relics_fire_in_acquisition_order() -> void:
 # ── 데이터 로드 ──────────────────────────────────────────────
 
 func test_all_relics_load() -> void:
-	assert_eq(relics_index.count(&"relics"), 25, "유물 25종")
+	assert_eq(relics_index.count(&"relics"), 30, "유물 30종")
 	for rid: StringName in [&"rl_whetstone_old", &"rl_traveler_flask", &"rl_battle_drum",
 			&"rl_honed_edge", &"rl_stone_carapace", &"rl_crimson_pendant", &"rl_war_horn", &"rl_lucky_coin"]:
 		assert_not_null(_relic(rid), "유물 없음: %s" % rid)

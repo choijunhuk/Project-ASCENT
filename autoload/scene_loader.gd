@@ -58,6 +58,37 @@ func _mount_screen(screen_id: StringName, args: Dictionary) -> void:
 	if screen.has_method("setup"):
 		screen.call("setup", args)
 	EventBus.screen_changed.emit(screen_id)
+	# 키보드/게임패드 내비게이션: 화면 진입 시 첫 조작 컨트롤에 포커스.
+	# (UI가 지연 빌드될 수 있으므로 다음 프레임에 시도)
+	call_deferred("_grab_initial_focus", screen)
+
+
+## 화면의 첫 조작 가능한 컨트롤에 포커스를 준다 (키보드/게임패드 진입점).
+## 화면이 default_focus_control() 을 제공하면 그것을 우선한다.
+func _grab_initial_focus(screen: Node) -> void:
+	if screen == null or not is_instance_valid(screen) or not screen.is_inside_tree():
+		return
+	var target: Control = null
+	if screen.has_method("default_focus_control"):
+		target = screen.call("default_focus_control") as Control
+	if target == null:
+		target = _first_focusable(screen)
+	if target != null and target.is_inside_tree():
+		target.grab_focus()
+
+
+func _first_focusable(node: Node) -> Control:
+	for child: Node in node.get_children():
+		if child is Control:
+			var c := child as Control
+			if c.visible and c.focus_mode != Control.FOCUS_NONE and not (c is Label):
+				# 버튼처럼 실제 포커스 가능한 것 우선
+				if c is Button or c is LineEdit or c is BaseButton:
+					return c
+		var deeper: Control = _first_focusable(child)
+		if deeper != null:
+			return deeper
+	return null
 
 
 func _ensure_fade_layer() -> void:

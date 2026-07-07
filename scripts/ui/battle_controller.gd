@@ -31,6 +31,7 @@ var _selected_card_view: CardView = null
 
 func setup(args: Dictionary) -> void:
 	_args = args
+	EnemyView.shake_enabled = bool(SaveManager.load_settings().get("screen_shake", true))
 	_start()
 
 
@@ -292,8 +293,10 @@ func _on_damage_dealt(attacker: Combatant, target: Combatant, blocked: int, hp_l
 	var src: String = attacker.display_name if attacker != null else "효과"
 	_log("%s → %s: 피해 %d (방어 %d)" % [src, target.display_name, hp_lost, blocked])
 	AudioManager.play_sfx(&"sfx_hit")
-	# 피격 연출: 대상이 적이면 해당 뷰에 흔들림+팝업
+	# 연출: 공격자가 적이면 러지, 대상이 적이면 흔들림+팝업
 	for view: EnemyView in _enemy_views:
+		if view.enemy == attacker:
+			view.play_attack()
 		if view.enemy == target:
 			view.play_hit(hp_lost, blocked)
 
@@ -351,7 +354,9 @@ func _go_to_rewards() -> void:
 		reward_config = RewardConfig.new()
 	var generator := RewardGenerator.new(reward_config)
 	var card_pool: Array = RunManager.character_card_pool()
-	var relic_pool: Array = Database.get_all(&"relics")
+	# 시그니처 패시브 유물(sig_)은 보상 풀에서 제외 (캐릭터 전용).
+	var relic_pool: Array = Database.get_all(&"relics").filter(
+		func(r: RelicData) -> bool: return not String(r.id).begins_with("sig_"))
 	var battle_type: StringName = _args.get("battle_type", &"normal")
 	var potion_pool: Array = Database.get_all(&"potions")
 	var reward: Dictionary = generator.generate(

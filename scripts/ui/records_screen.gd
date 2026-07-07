@@ -47,6 +47,9 @@ func _build() -> void:
 	root.add_child(_section_label("업적"))
 	root.add_child(_achievements_view(profile))
 
+	root.add_child(_section_label("로드된 모드"))
+	root.add_child(_mods_view())
+
 	root.add_child(_section_label("최근 런"))
 	root.add_child(_history_view(profile))
 
@@ -122,6 +125,18 @@ func _achievements_view(profile: PlayerProfile) -> Control:
 		label.add_theme_font_size_override("font_size", 15)
 		label.modulate = Color(0.7, 1.0, 0.7) if earned else Color(0.6, 0.6, 0.65)
 		box.add_child(label)
+	return box
+
+
+func _mods_view() -> Control:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	var mods: Array = Database.loaded_mods()
+	if mods.is_empty():
+		box.add_child(_dim_label("로드된 모드 없음 (user://mods/ 에 설치)"))
+		return box
+	for mod_name: String in mods:
+		box.add_child(_dim_label("🧩 %s" % mod_name))
 	return box
 
 

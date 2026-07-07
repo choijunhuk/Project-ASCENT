@@ -45,6 +45,18 @@ var RELICS: Array = [
 		"trig": {"timing": TT.ON_BATTLE_START, "eff": [[E.APPLY_STATUS, 3, "st_might", true]]}},
 	{"id": "rl_focus_lens", "name": "집중의 렌즈", "desc": "전투의 첫 턴에 카드를 2장 더 뽑는다.", "rar": RR.RARE,
 		"trig": {"timing": TT.ON_TURN_START, "eff": [[E.DRAW_CARDS, 2]], "once_battle": true}},
+
+	# ── 캐릭터 시그니처 패시브 유물 (보상 풀 제외 — sig_ 접두사) ──
+	{"id": "sig_gladiator_instinct", "name": "검투사의 투지", "desc": "[패시브] 전투 시작 시 완력을 1 얻는다.", "rar": RR.BOSS,
+		"trig": {"timing": TT.ON_BATTLE_START, "eff": [[E.APPLY_STATUS, 1, "st_might", true]]}},
+	{"id": "sig_warden_vow", "name": "수문장의 맹세", "desc": "[패시브] 매 턴 시작 시 방어도를 3 얻는다.", "rar": RR.BOSS,
+		"trig": {"timing": TT.ON_TURN_START, "eff": [[E.GAIN_BLOCK, 3, "", true]]}},
+	{"id": "sig_serpent_grace", "name": "독사의 유연함", "desc": "[패시브] 전투 시작 시 민첩을 2 얻는다.", "rar": RR.BOSS,
+		"trig": {"timing": TT.ON_BATTLE_START, "eff": [[E.APPLY_STATUS, 2, "st_agility", true]]}},
+	{"id": "sig_burning_wrath", "name": "타오르는 분노", "desc": "[패시브] 전투 시작 시 완력을 2 얻는다.", "rar": RR.BOSS,
+		"trig": {"timing": TT.ON_BATTLE_START, "eff": [[E.APPLY_STATUS, 2, "st_might", true]]}},
+	{"id": "sig_blood_hunger", "name": "피의 굶주림", "desc": "[패시브] 적을 처치할 때마다 체력을 2 회복한다.", "rar": RR.BOSS,
+		"trig": {"timing": TT.ON_ENEMY_KILLED, "eff": [[E.HEAL, 2]]}},
 ]
 
 

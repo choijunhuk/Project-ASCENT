@@ -122,6 +122,7 @@ const DEFAULT_SETTINGS: Dictionary = {
 	"master_volume": 0.8,
 	"sfx_volume": 0.9,
 	"input_mode": "click",  # click | drag (드래그는 후속 과제)
+	"screen_shake": true,   # 전투 피격/공격 흔들림 연출
 }
 
 

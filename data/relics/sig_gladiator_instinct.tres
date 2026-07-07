@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_lvh0l"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_6klvs"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_6i1ip"]
+
+[sub_resource type="Resource" id="Resource_cg6td"]
+script = ExtResource("3_6i1ip")
+effect_type = 5
+amount = 1
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_x7x4k"]
+script = ExtResource("2_6klvs")
+effects = Array[ExtResource("3_6i1ip")]([SubResource("Resource_cg6td")])
+
+[resource]
+script = ExtResource("1_lvh0l")
+id = &"sig_gladiator_instinct"
+display_name = "검투사의 투지"
+description = "[패시브] 전투 시작 시 완력을 1 얻는다."
+rarity = 2
+triggers = Array[ExtResource("2_6klvs")]([SubResource("Resource_x7x4k")])

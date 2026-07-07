@@ -26,4 +26,5 @@ play_style_summary = "화상과 연속 공격으로 화력을 쏟아붓는 공�
 max_hp = 66
 starting_deck = Array[ExtResource("1_m4qlr")]([ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("14_tb4xy"), ExtResource("12_vvu5f"), ExtResource("12_vvu5f"), ExtResource("12_vvu5f"), ExtResource("2_cfr8n"), ExtResource("3_omxgx"), ExtResource("9_p0h7b")])
 starting_relics = Array[ExtResource("15_7ar8t")]([ExtResource("16_baggx")])
+signature_relic_id = &"sig_burning_wrath"
 card_pool = Array[ExtResource("1_m4qlr")]([ExtResource("2_cfr8n"), ExtResource("3_omxgx"), ExtResource("4_wvkjq"), ExtResource("5_ukrtf"), ExtResource("6_4wl05"), ExtResource("7_okoux"), ExtResource("8_kmh6v"), ExtResource("9_p0h7b"), ExtResource("10_xch13"), ExtResource("11_l5j1q"), ExtResource("12_vvu5f")])

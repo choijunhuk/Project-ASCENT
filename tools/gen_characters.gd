@@ -22,6 +22,7 @@ var CHARACTERS: Array = [
 			["atk_strike_basic", 5], ["def_guard_basic", 4], ["atk_venom_jab", 1],
 		],
 		"relics": ["rl_whetstone_old"],
+		"sig": "sig_gladiator_instinct",
 		"pool": [
 			"atk_strike_basic", "atk_heavy_swing", "atk_cleave_all", "atk_flurry",
 			"atk_sunder", "atk_finisher", "def_guard_basic", "skl_focus_draw",
@@ -39,6 +40,7 @@ var CHARACTERS: Array = [
 			["atk_strike_basic", 4], ["atk_heavy_swing", 1], ["def_guard_basic", 4], ["skl_brace", 1],
 		],
 		"relics": ["rl_bulwark_crest"],
+		"sig": "sig_warden_vow",
 		"pool": [
 			"atk_strike_basic", "atk_heavy_swing", "atk_riposte", "atk_sunder",
 			"atk_whirlwind", "atk_finisher", "atk_reckless",
@@ -57,6 +59,7 @@ var CHARACTERS: Array = [
 			["atk_strike_basic", 4], ["atk_venom_jab", 1], ["def_guard_basic", 4], ["skl_nimble", 1],
 		],
 		"relics": ["rl_traveler_flask"],
+		"sig": "sig_serpent_grace",
 		"pool": [
 			"atk_venom_jab", "atk_toxic_cloud", "atk_hamstring", "atk_jab",
 			"atk_flurry", "skl_disarm", "skl_nimble", "skl_adrenaline",
@@ -75,6 +78,7 @@ var CHARACTERS: Array = [
 			["atk_lacerate", 1], ["skl_focus_mind", 1],
 		],
 		"relics": ["rl_berserker_mask"],
+		"sig": "sig_burning_wrath",
 		"pool": [
 			"atk_immolate", "atk_lacerate", "atk_cross_slash", "atk_pierce",
 			"atk_heavy_swing", "atk_earthshaker", "skl_war_cry", "skl_focus_mind",
@@ -93,6 +97,7 @@ var CHARACTERS: Array = [
 			["skl_rally", 1],
 		],
 		"relics": ["rl_vampiric_talon"],
+		"sig": "sig_blood_hunger",
 		"pool": [
 			"atk_bloodletter", "atk_reckless", "atk_cross_slash", "atk_heavy_swing",
 			"atk_finisher", "skl_rally", "skl_iron_guard", "pow_bloodlust",
@@ -128,6 +133,7 @@ func _initialize() -> void:
 			if r != null:
 				relics.append(r)
 		ch.starting_relics = relics
+		ch.signature_relic_id = StringName(spec.get("sig", ""))
 
 		var pool: Array[CardData] = []
 		for cid: String in spec["pool"]:

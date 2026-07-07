@@ -26,4 +26,5 @@ description = "탑 밑바닥 투기장에서 잔뼈가 굵은 신출내기. 검 
 play_style_summary = "균형 잡힌 공격/방어의 입문형 캐릭터"
 starting_deck = Array[ExtResource("1_j8fwp")]([ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("2_ko3ak"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("8_v3rua"), ExtResource("15_pnyot")])
 starting_relics = Array[ExtResource("16_2tjeq")]([ExtResource("17_bd8xf")])
+signature_relic_id = &"sig_gladiator_instinct"
 card_pool = Array[ExtResource("1_j8fwp")]([ExtResource("2_ko3ak"), ExtResource("3_s4rrq"), ExtResource("4_60y11"), ExtResource("5_7du1f"), ExtResource("6_k64l4"), ExtResource("7_wt5sk"), ExtResource("8_v3rua"), ExtResource("9_bg1tp"), ExtResource("10_7id4h"), ExtResource("11_cfpfl"), ExtResource("12_mbu7b"), ExtResource("13_qxb47")])

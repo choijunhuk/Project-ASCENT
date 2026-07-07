@@ -27,4 +27,5 @@ play_style_summary = "방어도를 쌓아 버티며 반격으로 되갚는 지�
 max_hp = 84
 starting_deck = Array[ExtResource("1_ii6t3")]([ExtResource("2_5y64n"), ExtResource("2_5y64n"), ExtResource("2_5y64n"), ExtResource("2_5y64n"), ExtResource("3_c8bss"), ExtResource("9_vakpe"), ExtResource("9_vakpe"), ExtResource("9_vakpe"), ExtResource("9_vakpe"), ExtResource("10_p3s66")])
 starting_relics = Array[ExtResource("16_osh0a")]([ExtResource("17_37j8v")])
+signature_relic_id = &"sig_warden_vow"
 card_pool = Array[ExtResource("1_ii6t3")]([ExtResource("2_5y64n"), ExtResource("3_c8bss"), ExtResource("4_hkgm8"), ExtResource("5_10kmo"), ExtResource("6_s6tlj"), ExtResource("7_vomwe"), ExtResource("8_pv03r"), ExtResource("9_vakpe"), ExtResource("10_p3s66"), ExtResource("11_4kmm8"), ExtResource("12_pnino"), ExtResource("13_acv37"), ExtResource("14_h5g8y")])

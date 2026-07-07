@@ -14,7 +14,7 @@ func test_all_categories_load() -> void:
 	assert_eq(_index.count(&"cards"), 87, "카드 87종 (포스트-데모 확장)")
 	assert_eq(_index.count(&"characters"), 5, "캐릭터 5명")
 	assert_eq(_index.count(&"enemies"), 26, "적 26종 (Act 1~4, 일반16 + 엘리트6 + 보스4)")
-	assert_eq(_index.count(&"relics"), 25, "유물 25종")
+	assert_eq(_index.count(&"relics"), 30, "유물 30종 (시그니처 패시브 5종 포함)")
 	assert_eq(_index.count(&"statuses"), 7, "상태이상 7종")
 
 
@@ -29,7 +29,7 @@ func test_database_autoload_reload_all() -> void:
 	assert_eq(counts[&"cards"], 87)
 	assert_eq(counts[&"characters"], 5)
 	assert_eq(counts[&"enemies"], 26)
-	assert_eq(counts[&"relics"], 25)
+	assert_eq(counts[&"relics"], 30)
 	assert_eq(counts[&"statuses"], 7)
 	assert_not_null(db.call("get_entry", &"characters", &"ch_novice_gladiator"))
 

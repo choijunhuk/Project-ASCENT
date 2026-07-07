@@ -164,17 +164,27 @@ func _update_ascension_label() -> void:
 	if _ascension <= 0:
 		_ascension_label.text = "승천 0 (표준)"
 		_ascension_label.modulate = Color(0.8, 0.8, 0.85)
+		_ascension_label.tooltip_text = ""
 	else:
 		_ascension_label.text = "승천 %d" % _ascension
 		_ascension_label.modulate = Color(1.0, 0.6, 0.5)
+		var cfg: AscensionConfig = Database.get_entry(&"balance", &"ascension_config") as AscensionConfig
+		if cfg != null:
+			var rules: Array[String] = cfg.active_rules(_ascension)
+			_ascension_label.tooltip_text = "활성 규칙: " + (", ".join(rules) if not rules.is_empty() else "없음")
 
 
 func _on_character_chosen(ch: CharacterData) -> void:
 	_selected_id = ch.id
 	var best: int = SaveManager.load_profile().best_ascension_for(ch.id)
 	var best_txt: String = "\n최고 클리어 승천 %d" % best if best >= 0 else ""
-	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장%s" % [
-		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size(), best_txt]
+	var passive_txt: String = ""
+	if ch.signature_relic_id != &"":
+		var sig: RelicData = Database.get_entry(&"relics", ch.signature_relic_id) as RelicData
+		if sig != null:
+			passive_txt = "\n\n[패시브] %s — %s" % [sig.display_name, sig.description.replace("[패시브] ", "")]
+	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장%s%s" % [
+		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size(), passive_txt, best_txt]
 	_start_button.disabled = false
 
 

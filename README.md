@@ -171,8 +171,26 @@ xvfb-run -a godot --main-pack build/project-ascent.pck  # 헤드리스 렌더 �
 > **템플릿 없이 빌드**: 정식 단독 실행 파일(`.x86_64`/`.exe`)은 ~1.3GB 내보내기
 > 템플릿이 필요하다. 템플릿이 없어도 `--export-pack`으로 PCK만 구우면 엔진 바이너리 +
 > PCK 조합으로 배포·실행할 수 있다(`export_presets.cfg`에 Linux/Windows 프리셋 정의).
-> 템플릿 설치 후에는 `godot --headless --export-release "Linux/X11"`로 단일 실행
-> 파일까지 만든다.
+
+### 단독 실행(설치 불필요) 패키지
+
+`tools/build_standalone.sh`가 **Godot 설치 없이 실행되는** 패키지를 만든다.
+
+```bash
+tools/build_standalone.sh linux     # dist/ProjectASCENT-linux/ (+zip)
+tools/build_standalone.sh windows   # dist/ProjectASCENT-windows/ (+zip)
+```
+
+- **내보내기 템플릿이 설치돼 있으면** → `--export-release`로 **엔진 내장 단일 실행
+  파일**(`.x86_64`/`.exe`)을 만든다. 가장 깔끔한 배포물.
+- **템플릿이 없으면** → `엔진 바이너리 + project-ascent.pck + 런처`를 한 폴더에 묶는다.
+  PCK가 엔진과 같은 이름이면 자동 로드되고, 런처(`run.sh`/`run.bat`)가 확실히 실행한다.
+  → 사용자는 Godot을 따로 설치하지 않는다.
+
+**Windows `.exe` 만들기 (내 PC에서, 1회):** Godot 4.5.2 + 내보내기 템플릿을 설치한 뒤
+`Project > Export`에서 Windows 프리셋으로 Export, 또는 `tools/build_standalone.sh windows`.
+템플릿 없이 간단히: godotengine.org에서 Windows용 Godot를 받아 `project-ascent.exe`로
+이름을 바꿔 `project-ascent.pck` 옆에 두면 더블클릭으로 실행된다.
 
 ---
 
@@ -188,6 +206,7 @@ xvfb-run -a godot --main-pack build/project-ascent.pck  # 헤드리스 렌더 �
 | `balance_sim.gd` | 캐릭터별 다중 시드 런을 자동 정책+보상 성장으로 시뮬해 완주율 측정 |
 | `capture_screens.gd` | 주요 화면을 실렌더해 스크린샷 저장 |
 | `build_demo.sh` | PCK 빌드 + 부팅 스모크 + 배포 zip |
+| `build_standalone.sh` | 단독 실행 패키지(템플릿 있으면 단일 실행 파일, 없으면 엔진+PCK+런처) |
 
 ```bash
 godot --headless --path . --script res://tools/balance_sim.gd   # 밸런스 측정

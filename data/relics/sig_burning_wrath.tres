@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_v6u7m"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_o1a30"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_1ey35"]
+
+[sub_resource type="Resource" id="Resource_ij7h0"]
+script = ExtResource("3_1ey35")
+effect_type = 5
+amount = 2
+status_id = &"st_might"
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_pv5bl"]
+script = ExtResource("2_o1a30")
+effects = Array[ExtResource("3_1ey35")]([SubResource("Resource_ij7h0")])
+
+[resource]
+script = ExtResource("1_v6u7m")
+id = &"sig_burning_wrath"
+display_name = "타오르는 분노"
+description = "[패시브] 전투 시작 시 완력을 2 얻는다."
+rarity = 2
+triggers = Array[ExtResource("2_o1a30")]([SubResource("Resource_pv5bl")])
