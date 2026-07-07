@@ -351,7 +351,9 @@ func _go_to_rewards() -> void:
 		reward_config = RewardConfig.new()
 	var generator := RewardGenerator.new(reward_config)
 	var card_pool: Array = RunManager.character_card_pool()
-	var relic_pool: Array = Database.get_all(&"relics")
+	# 시그니처 패시브 유물(sig_)은 보상 풀에서 제외 (캐릭터 전용).
+	var relic_pool: Array = Database.get_all(&"relics").filter(
+		func(r: RelicData) -> bool: return not String(r.id).begins_with("sig_"))
 	var battle_type: StringName = _args.get("battle_type", &"normal")
 	var potion_pool: Array = Database.get_all(&"potions")
 	var reward: Dictionary = generator.generate(

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_rh3v6"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_5y65l"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_p6tel"]
+
+[sub_resource type="Resource" id="Resource_5kx1j"]
+script = ExtResource("3_p6tel")
+effect_type = 10
+amount = 2
+
+[sub_resource type="Resource" id="Resource_dobti"]
+script = ExtResource("2_5y65l")
+timing = 10
+effects = Array[ExtResource("3_p6tel")]([SubResource("Resource_5kx1j")])
+
+[resource]
+script = ExtResource("1_rh3v6")
+id = &"sig_blood_hunger"
+display_name = "피의 굶주림"
+description = "[패시브] 적을 처치할 때마다 체력을 2 회복한다."
+rarity = 2
+triggers = Array[ExtResource("2_5y65l")]([SubResource("Resource_dobti")])

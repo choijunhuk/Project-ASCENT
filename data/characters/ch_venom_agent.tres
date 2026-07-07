@@ -24,4 +24,5 @@ play_style_summary = "독·상태이상을 쌓아 지속 피해로 승부하는 
 max_hp = 58
 starting_deck = Array[ExtResource("1_rdv4y")]([ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("12_k2hi4"), ExtResource("2_4wdwe"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("10_uiscy"), ExtResource("8_gyms0")])
 starting_relics = Array[ExtResource("13_eoygo")]([ExtResource("14_ky5np")])
+signature_relic_id = &"sig_serpent_grace"
 card_pool = Array[ExtResource("1_rdv4y")]([ExtResource("2_4wdwe"), ExtResource("3_47d23"), ExtResource("4_01d8e"), ExtResource("5_ovfar"), ExtResource("6_7kolx"), ExtResource("7_644y3"), ExtResource("8_gyms0"), ExtResource("9_ai57v"), ExtResource("10_uiscy")])

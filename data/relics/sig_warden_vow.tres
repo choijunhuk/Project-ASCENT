@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_euhig"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_kcd7q"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_e4b38"]
+
+[sub_resource type="Resource" id="Resource_iu5iy"]
+script = ExtResource("3_e4b38")
+effect_type = 2
+amount = 3
+params = {
+"target": "self"
+}
+
+[sub_resource type="Resource" id="Resource_nfmrw"]
+script = ExtResource("2_kcd7q")
+timing = 2
+effects = Array[ExtResource("3_e4b38")]([SubResource("Resource_iu5iy")])
+
+[resource]
+script = ExtResource("1_euhig")
+id = &"sig_warden_vow"
+display_name = "수문장의 맹세"
+description = "[패시브] 매 턴 시작 시 방어도를 3 얻는다."
+rarity = 2
+triggers = Array[ExtResource("2_kcd7q")]([SubResource("Resource_nfmrw")])

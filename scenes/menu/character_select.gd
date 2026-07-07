@@ -173,8 +173,13 @@ func _on_character_chosen(ch: CharacterData) -> void:
 	_selected_id = ch.id
 	var best: int = SaveManager.load_profile().best_ascension_for(ch.id)
 	var best_txt: String = "\n최고 클리어 승천 %d" % best if best >= 0 else ""
-	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장%s" % [
-		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size(), best_txt]
+	var passive_txt: String = ""
+	if ch.signature_relic_id != &"":
+		var sig: RelicData = Database.get_entry(&"relics", ch.signature_relic_id) as RelicData
+		if sig != null:
+			passive_txt = "\n\n[패시브] %s — %s" % [sig.display_name, sig.description.replace("[패시브] ", "")]
+	_detail_label.text = "%s\n\n%s\n최대 체력 %d · 시작 골드 %d · 시작 덱 %d장%s%s" % [
+		ch.play_style_summary, ch.description, ch.max_hp, ch.starting_gold, ch.starting_deck.size(), passive_txt, best_txt]
 	_start_button.disabled = false
 
 

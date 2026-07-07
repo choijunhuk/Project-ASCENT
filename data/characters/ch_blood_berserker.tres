@@ -26,4 +26,5 @@ play_style_summary = "체력을 소모·회복하며 몰아치는 고체력 공�
 max_hp = 80
 starting_deck = Array[ExtResource("1_3nkw8")]([ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("14_pmu1l"), ExtResource("12_ktuho"), ExtResource("12_ktuho"), ExtResource("12_ktuho"), ExtResource("2_n7upt"), ExtResource("2_n7upt"), ExtResource("7_bhjt7")])
 starting_relics = Array[ExtResource("15_ra0it")]([ExtResource("16_hmk1k")])
+signature_relic_id = &"sig_blood_hunger"
 card_pool = Array[ExtResource("1_3nkw8")]([ExtResource("2_n7upt"), ExtResource("3_ho5mc"), ExtResource("4_cb14q"), ExtResource("5_hlsr0"), ExtResource("6_xhw7l"), ExtResource("7_bhjt7"), ExtResource("8_25wes"), ExtResource("9_y8obu"), ExtResource("10_fnh0c"), ExtResource("11_ypnhq"), ExtResource("12_ktuho")])

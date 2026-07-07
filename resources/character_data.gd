@@ -14,6 +14,9 @@ extends Resource
 @export var starting_relics: Array[RelicData] = []
 ## 캐릭터 고유 패시브 (옵션, null 허용)
 @export var passive: EffectData = null
+## 캐릭터 시그니처 패시브 유물 id (런 시작 시 자동 부여, 보상 풀에서는 제외).
+## 비어 있으면 패시브 없음.
+@export var signature_relic_id: StringName = &""
 ## 캐릭터 전용 카드 풀 (공용/무색 풀은 Database 차원에서 별도 관리)
 @export var card_pool: Array[CardData] = []
 @export var ui_theme: Theme = null
