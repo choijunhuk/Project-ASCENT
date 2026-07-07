@@ -27,6 +27,14 @@ func test_main_scene_exists() -> void:
 	instance.free()
 
 
+func test_result_screen_is_real_summary_screen() -> void:
+	var packed: PackedScene = load(Screens.SCENE_PATHS[Screens.RESULT])
+	var instance: Node = packed.instantiate()
+	assert_true(instance.has_method("setup"), "결과 화면 setup 필요")
+	assert_eq(instance.get_script().resource_path, "res://scripts/ui/result_screen.gd", "placeholder 금지")
+	instance.free()
+
+
 ## 1단계 DoD 통합 검증: 실제 SceneLoader autoload로 전 화면을 순회 장착.
 func test_scene_loader_switches_all_screens() -> void:
 	var tree: SceneTree = Engine.get_main_loop() as SceneTree

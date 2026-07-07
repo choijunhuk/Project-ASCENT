@@ -38,6 +38,12 @@ jobs:
       - name: 리소스 임포트
         run: godot --headless --path . --import
 
+      - name: 단위 테스트
+        run: godot --headless --path . --script res://tests/test_runner.gd
+
+      - name: 데모 PCK 부팅 스모크
+        run: GODOT=godot bash tools/build_demo.sh
+
       - name: 단일 실행 파일 내보내기
         run: |
           set -euo pipefail

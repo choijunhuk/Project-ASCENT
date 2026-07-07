@@ -1,11 +1,12 @@
 extends Control
 ## RunMap — 노드 기반 맵 화면. RunState 의 GameMap 을 표시하고 이동을 처리한다.
-## 노드 선택 → RunState.visit_node → 노드 타입별 화면으로 전환(전투/이벤트/상점/휴식/보스).
+## 노드 선택 → pending_node 기록 → 노드 완료 후 맵 복귀 시 RunState.visit_node 확정.
 ## 각 노드 완료 후 이 화면으로 복귀하도록 next_screen 을 RUN_MAP 으로 넘긴다.
 
 const NODE_SIZE: Vector2 = Vector2(56, 56)
 const COL_SPACING: float = 150.0
 const ROW_SPACING: float = 74.0
+const PENDING_NODE_FLAG: String = "pending_node_id"
 
 const TYPE_LABEL: Dictionary = {
 	&"battle": "전투", &"elite": "정예", &"event": "?", &"shop": "상점", &"rest": "휴식", &"boss": "보스",
@@ -21,6 +22,7 @@ var _node_buttons: Dictionary = {}  # int -> Button
 var _lines: Control
 var _scroll: ScrollContainer
 var _canvas: Control
+var _no_run_built: bool = false
 
 
 func setup(_args: Dictionary) -> void:
@@ -28,7 +30,6 @@ func setup(_args: Dictionary) -> void:
 
 
 func _ready() -> void:
-	# 메인 씬으로 직접 진입한 경우(디버그) 런이 없으면 임시 런을 만든다
 	call_deferred("_start")
 
 
@@ -36,11 +37,11 @@ func _start() -> void:
 	if _map != null:
 		return
 	if not RunManager.has_active_run():
-		var ch: CharacterData = Database.get_entry(&"characters", &"ch_novice_gladiator") as CharacterData
-		if ch != null:
-			RunManager.start_run_from_character(ch)
+		_build_no_run()
+		return
 	# 직전 층의 보스를 잡고 돌아온 경우 다음 층으로 진입(맵 재생성).
 	var run: RunState = RunManager.run_state
+	_commit_pending_node(run)
 	if run != null and run.is_act_cleared() and not run.is_final_act():
 		run.advance_act()
 	_ensure_map()
@@ -48,6 +49,45 @@ func _start() -> void:
 	_render_map()
 	# 노드 완료 후 맵 복귀 = 자동 저장 시점 (런 시작 시에도 초기 저장)
 	SaveManager.autosave()
+
+
+func _commit_pending_node(run: RunState) -> void:
+	if run == null or not run.flags.has(PENDING_NODE_FLAG):
+		return
+	var node_id: int = int(run.flags.get(PENDING_NODE_FLAG, -1))
+	run.flags.erase(PENDING_NODE_FLAG)
+	if node_id >= 0 and not run.visited_node_ids.has(node_id):
+		run.visit_node(node_id)
+
+
+func _build_no_run() -> void:
+	if _no_run_built:
+		return
+	_no_run_built = true
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var bg := ColorRect.new()
+	bg.color = Color(0.08, 0.09, 0.12)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	box.grow_vertical = Control.GROW_DIRECTION_BOTH
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 14)
+	add_child(box)
+	var label := Label.new()
+	label.text = "진행 중인 런이 없습니다"
+	label.add_theme_font_size_override("font_size", 28)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(label)
+	var button := Button.new()
+	button.text = "메인 메뉴"
+	button.custom_minimum_size = Vector2(180, 44)
+	button.pressed.connect(func() -> void:
+		SceneLoader.change_screen(Screens.MAIN_MENU))
+	box.add_child(button)
 
 
 func _ensure_map() -> void:
@@ -181,7 +221,10 @@ func _update_hud() -> void:
 
 
 func _on_node_pressed(node: MapNode) -> void:
-	RunManager.run_state.visit_node(node.id)
+	var run: RunState = RunManager.run_state
+	if run == null or not run.selectable_nodes().has(node.id):
+		return
+	run.flags[PENDING_NODE_FLAG] = node.id
 	match node.type:
 		&"battle", &"elite", &"boss":
 			_enter_battle(node)

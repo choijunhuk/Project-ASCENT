@@ -126,6 +126,7 @@ func test_reward_screen_claims_reflect_in_runstate() -> void:
 	var screen: Node = packed.instantiate()
 	tree.root.add_child(screen)
 	screen.call("setup", {"reward": reward, "next_screen": Screens.MAIN_MENU})
+	assert_true((screen.get("_continue_button") as Button).disabled, "보상 미처리 중 계속 비활성")
 
 	# 골드 수령
 	screen.call("_claim_gold", Button.new())
@@ -133,11 +134,12 @@ func test_reward_screen_claims_reflect_in_runstate() -> void:
 	# 유물 수령
 	screen.call("_claim_relic", Button.new())
 	assert_eq(run.relics.size(), 1, "유물 반영")
-	assert_eq((run.relics[0] as RelicData).id, &"rl_battle_drum")
+	assert_eq((run.relics[0] as RelicInstance).data.id, &"rl_battle_drum")
 	# 카드 선택
 	screen.call("_on_card_chosen", null, chosen_card, Node.new())
 	assert_eq(run.deck.size(), deck_before + 1, "선택 카드 덱 반영")
 	assert_eq((run.deck[run.deck.size() - 1] as CardInstance).base_data.id, &"atk_cleave_all")
+	assert_false((screen.get("_continue_button") as Button).disabled, "모든 보상 처리 후 계속 활성")
 
 	screen.free()
 	RunManager.run_state = null
@@ -154,5 +156,24 @@ func test_reward_card_skip_leaves_deck() -> void:
 	screen.call("setup", {"reward": {"gold": 0, "cards": [card] as Array[CardData], "relic": null}})
 	screen.call("_skip_card", Node.new())
 	assert_eq(run.deck.size(), deck_before, "스킵 시 덱 불변")
+	assert_false((screen.get("_continue_button") as Button).disabled, "카드 스킵 후 계속 가능")
+	screen.free()
+	RunManager.run_state = null
+
+
+func test_reward_potion_must_be_resolved_before_continue() -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	var run: RunState = RunManager.start_new_run(&"ch", 1, 70, 0)
+	var potion := PotionData.new()
+	potion.id = &"pot_test_reward"
+	potion.display_name = "테스트 물약"
+	var packed: PackedScene = load("res://scenes/rewards/RewardScreen.tscn")
+	var screen: Node = packed.instantiate()
+	tree.root.add_child(screen)
+	screen.call("setup", {"reward": {"gold": 0, "cards": [], "relic": null, "potion": potion}})
+	assert_true((screen.get("_continue_button") as Button).disabled, "물약 처리 전 계속 비활성")
+	screen.call("_claim_potion", Button.new())
+	assert_true(run.potions.has(&"pot_test_reward"), "물약 수령")
+	assert_false((screen.get("_continue_button") as Button).disabled, "물약 처리 후 계속 활성")
 	screen.free()
 	RunManager.run_state = null

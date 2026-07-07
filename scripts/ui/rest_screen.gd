@@ -96,9 +96,7 @@ func _on_smith() -> void:
 		if (c as CardInstance).can_upgrade():
 			upgradable.append(c)
 	viewer.show_pile("강화할 카드 선택", upgradable, true)
-	for child: Node in viewer.get("_grid").get_children():
-		if child is CardView:
-			(child as CardView).clicked.connect(_confirm_smith.bind(viewer))
+	viewer.card_selected.connect(_confirm_smith.bind(viewer))
 
 
 func _confirm_smith(view: CardView, viewer: PileViewer) -> void:

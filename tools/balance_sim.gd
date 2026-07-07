@@ -1,6 +1,6 @@
 extends SceneTree
 ## 밸런스 시뮬레이터 (포스트-데모 튜닝).
-## 각 캐릭터로 여러 시드의 3막 런을 자동 정책 + 보상 성장 모델로 완주 시도.
+## 각 캐릭터로 여러 시드의 4층 런을 자동 정책 + 보상 성장 모델로 완주 시도.
 ## 층/전체 완주율을 집계해 밸런스 튜닝의 정량 신호로 쓴다.
 ##
 ## 실행: godot --headless --path . --script res://tools/balance_sim.gd
@@ -20,12 +20,12 @@ func _rm() -> Node:
 
 
 func _initialize() -> void:
-	print("=== 밸런스 시뮬 (%d시드 × 3막) ===" % SEEDS.size())
+	print("=== 밸런스 시뮬 (%d시드 × 4층) ===" % SEEDS.size())
 	var characters: Array = ["ch_novice_gladiator", "ch_bulwark_warden", "ch_venom_agent",
 		"ch_flame_duelist", "ch_blood_berserker"]
 	for cid: String in characters:
 		var full_wins: int = 0
-		var act_clears: Array = [0, 0, 0]  # 각 막 클리어 수
+		var act_clears: Array = [0, 0, 0, 0]  # 각 층 클리어 수
 		var hp_end: Array = []
 		for seed: int in SEEDS:
 			var res: Dictionary = _run_once(StringName(cid), seed)
@@ -39,13 +39,13 @@ func _initialize() -> void:
 			for h: int in hp_end:
 				avg_hp += h
 			avg_hp /= hp_end.size()
-		print("%s: 전체완주 %d/%d (%.0f%%) | 막 클리어 1:%d 2:%d 3:%d | 완주시 평균체력 %.0f" % [
+		print("%s: 전체완주 %d/%d (%.0f%%) | 층 클리어 1:%d 2:%d 3:%d 4:%d | 완주시 평균체력 %.0f" % [
 			cid, full_wins, SEEDS.size(), 100.0 * full_wins / SEEDS.size(),
-			act_clears[0], act_clears[1], act_clears[2], avg_hp])
+			act_clears[0], act_clears[1], act_clears[2], act_clears[3], avg_hp])
 	quit(0)
 
 
-## 한 번의 3막 런. {won, hp, cleared_acts:[...]} 반환.
+## 한 번의 4층 런. {won, hp, cleared_acts:[...]} 반환.
 func _run_once(cid: StringName, seed: int) -> Dictionary:
 	_rm().run_state = null
 	_rm().relic_manager = null

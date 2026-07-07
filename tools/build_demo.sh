@@ -22,15 +22,19 @@ PCK="$OUT_DIR/project-ascent.pck"
 mkdir -p "$OUT_DIR" "$DIST_DIR"
 
 echo "==> 리소스 임포트 (최초 1회 캐시 생성)"
-"$GODOT" --headless --path . --import >/dev/null 2>&1 || true
+"$GODOT" --headless --path . --import
 
 echo "==> PCK 내보내기: $PCK"
 "$GODOT" --headless --export-pack "Linux/X11" "$PCK"
 
 echo "==> 스모크 테스트 (부팅 확인)"
-if "$GODOT" --headless --main-pack "$PCK" --quit-after 8 2>&1 \
-    | grep -iE "SCRIPT ERROR|Resource file not found|Failed loading"; then
+set +e
+BOOT_OUTPUT="$("$GODOT" --headless --main-pack "$PCK" --quit-after 8 2>&1)"
+BOOT_STATUS=$?
+set -e
+if [ "$BOOT_STATUS" -ne 0 ] || grep -qiE "SCRIPT ERROR|Resource file not found|Failed loading" <<<"$BOOT_OUTPUT"; then
   echo "!! 부팅 중 오류 발견 — 빌드 중단" >&2
+  echo "$BOOT_OUTPUT" >&2
   exit 1
 fi
 echo "   부팅 OK (오류 없음)"

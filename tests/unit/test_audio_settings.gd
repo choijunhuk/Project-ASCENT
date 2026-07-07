@@ -22,6 +22,18 @@ func test_audio_play_no_crash() -> void:
 	assert_true(true, "재생 호출 크래시 없음")
 
 
+func test_bgm_play_stop_no_crash() -> void:
+	var am: Node = _tree().root.get_node("AudioManager")
+	am.call("ensure_ready")
+	var streams: Dictionary = am.get("_bgm_streams")
+	assert_true(streams.has(&"bgm_default"), "기본 BGM 존재")
+	assert_gt((streams[&"bgm_default"] as AudioStreamWAV).data.size(), 0, "BGM PCM 데이터 있음")
+	am.call("play_bgm", &"bgm_default")
+	assert_eq(am.get("_current_bgm"), &"bgm_default")
+	am.call("stop_bgm")
+	assert_eq(am.get("_current_bgm"), &"")
+
+
 func test_volume_setters() -> void:
 	var am: Node = _tree().root.get_node("AudioManager")
 	am.call("set_master_volume", 0.5)
@@ -56,6 +68,7 @@ func test_settings_screen_builds() -> void:
 	_tree().root.add_child(screen)
 	screen.call("setup", {})
 	assert_gt(screen.get_child_count(), 0, "설정 화면 구성됨")
+	assert_true((screen.get("_input_button") as Button).disabled, "미구현 입력 모드는 토글 금지")
 	screen.free()
 
 

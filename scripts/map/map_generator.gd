@@ -10,7 +10,7 @@ extends RefCounted
 
 ## act 별 맵 시드 파생 (run_seed 로부터).
 static func derive_map_seed(run_seed: int, act: int) -> int:
-	return hash(str(run_seed) + "::map::" + str(act))
+	return RNGService.stable_hash(str(run_seed) + "::map::" + str(act))
 
 
 static func generate(seed: int, config: MapConfig, act: int = 1) -> GameMap:

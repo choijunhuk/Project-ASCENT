@@ -1,5 +1,5 @@
 extends Control
-## SettingsScreen — 볼륨(마스터/SFX) + 입력 방식 설정. 변경 즉시 적용·저장.
+## SettingsScreen — 볼륨/연출 설정. 변경 즉시 적용·저장.
 
 var _args: Dictionary = {}
 var _settings: Dictionary = {}
@@ -52,7 +52,7 @@ func _build() -> void:
 		AudioManager.set_sfx_volume(v)
 		AudioManager.play_sfx(&"sfx_button"))
 
-	# 입력 방식 (클릭/드래그 — 드래그는 후속 과제, 표기만 토글)
+	# 입력 방식은 현재 클릭만 지원한다. 동작하지 않는 토글은 노출하지 않는다.
 	var input_row := HBoxContainer.new()
 	box.add_child(input_row)
 	var input_label := Label.new()
@@ -62,7 +62,8 @@ func _build() -> void:
 	input_row.add_child(input_label)
 	_input_button = Button.new()
 	_input_button.custom_minimum_size = Vector2(160, 36)
-	_input_button.pressed.connect(_toggle_input_mode)
+	_input_button.disabled = true
+	_input_button.focus_mode = Control.FOCUS_NONE
 	input_row.add_child(_input_button)
 	_refresh_input_button()
 
@@ -117,16 +118,8 @@ func _add_slider(parent: Node, label_text: String, key: String, on_change: Calla
 	row.add_child(value_label)
 
 
-func _toggle_input_mode() -> void:
-	_settings["input_mode"] = "drag" if _settings.get("input_mode", "click") == "click" else "click"
-	_refresh_input_button()
-	SaveManager.save_settings(_settings)
-	AudioManager.play_sfx(&"sfx_button")
-
-
 func _refresh_input_button() -> void:
-	var mode: String = _settings.get("input_mode", "click")
-	_input_button.text = "클릭" if mode == "click" else "드래그(예정)"
+	_input_button.text = "클릭"
 
 
 func _toggle_shake() -> void:

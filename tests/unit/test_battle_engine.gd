@@ -210,6 +210,17 @@ func test_status_intensity_merge_and_duration_decay() -> void:
 	assert_null(player.get_status(&"st_sap"))
 
 
+func test_duration_status_without_tick_effect_still_decays() -> void:
+	var engine := _mk_engine(50)
+	engine.start_battle()
+	var enemy: EnemyInstance = engine.enemies[0]
+	enemy.apply_status(statuses[&"st_expose"], 2)
+	engine.end_player_turn()
+	assert_eq(enemy.get_status_stacks(&"st_expose"), 1, "효과 없는 지속 상태도 턴 종료 감소")
+	engine.end_player_turn()
+	assert_null(enemy.get_status(&"st_expose"), "지속시간 0이면 제거")
+
+
 func test_toxin_ticks_at_turn_start() -> void:
 	var engine := _mk_engine(50)
 	engine.start_battle()

@@ -246,6 +246,14 @@ func test_scripted_missing_path_falls_back() -> void:
 	assert_eq(selector.select_move(enemy, _mk_battle()).id, &"a")
 
 
+func test_scripted_disallows_non_boss_script_path() -> void:
+	var moves: Array[EnemyMoveData] = [_mk_move(&"a", 1.0)]
+	var enemy := _mk_enemy(30, moves, _mk_pattern(AIPatternData.PatternType.SCRIPTED, [], [],
+		"res://scripts/ui/card_view.gd"))
+	var selector := IntentSelector.make_for(enemy.data.ai_pattern)
+	assert_true(selector is IntentSelector.WeightedRandomSelector, "보스 스크립트 폴더 밖은 폴백")
+
+
 # ── 의도 사전 계산 (엔진 통합) ───────────────────────────────
 
 func test_intents_selected_and_previewed_in_battle() -> void:

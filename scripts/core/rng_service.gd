@@ -16,6 +16,8 @@ const DEFAULT_STREAMS: Array[StringName] = [
 	STREAM_EVENTS, STREAM_SHOP, STREAM_MISC,
 ]
 
+const STABLE_HASH_MOD: int = 2147483647
+
 var run_seed: int
 var _streams: Dictionary = {}  # StringName -> RandomNumberGenerator
 
@@ -35,7 +37,14 @@ static func _make_random_seed() -> int:
 
 
 static func derive_stream_seed(base_seed: int, stream_name: StringName) -> int:
-	return hash(str(base_seed) + "::" + String(stream_name))
+	return stable_hash(str(base_seed) + "::" + String(stream_name))
+
+
+static func stable_hash(text: String) -> int:
+	var h: int = 5381
+	for i in text.length():
+		h = int((h * 33 + text.unicode_at(i)) % STABLE_HASH_MOD)
+	return h if h != 0 else 1
 
 
 func _create_stream(stream_name: StringName) -> RandomNumberGenerator:

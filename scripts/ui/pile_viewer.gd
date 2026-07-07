@@ -2,9 +2,10 @@ class_name PileViewer
 extends Control
 ## PileViewer — 더미(뽑기/버림/소멸/덱) 카드 목록을 스크롤 그리드로 열람하는 오버레이.
 ## 전투 위에 덮어씌우는 오버레이라 SceneLoader 화면 전환이 아니라 add_child 로 붙인다.
-## 표시 전용 — 카드 클릭으로 무언가 하지 않는다.
+## 기본은 열람용이지만, 선택형 화면은 card_selected 시그널을 구독할 수 있다.
 
 signal closed()
+signal card_selected(view: CardView)
 
 var _built: bool = false
 var _title_label: Label
@@ -84,6 +85,8 @@ func show_pile(title: String, cards: Array[CardInstance], sort_by_name: bool = f
 		var view := CardView.new()
 		_grid.add_child(view)
 		view.set_card(card, true)
+		view.clicked.connect(func(clicked: CardView) -> void:
+			card_selected.emit(clicked))
 
 
 func _on_close() -> void:

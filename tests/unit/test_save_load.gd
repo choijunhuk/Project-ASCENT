@@ -142,6 +142,29 @@ func test_file_save_and_load() -> void:
 	rm.relic_manager = null
 
 
+func test_finish_run_records_and_deletes_run_save() -> void:
+	var rm: Node = _tree().root.get_node("RunManager")
+	var run: RunState = _make_run()
+	rm.run_state = run
+	rm.relic_manager = RelicManager.new(run)
+	assert_true(save_mgr.call("save_run"), "종료 전 세이브 생성")
+	assert_true(save_mgr.call("has_run_save"), "세이브 존재")
+	var before: PlayerProfile = save_mgr.call("load_profile")
+	rm.call("finish_run", {
+		"character": String(run.character_id),
+		"ascension": run.ascension,
+		"act": run.act,
+		"won": false,
+		"turns": 9,
+	})
+	var after: PlayerProfile = save_mgr.call("load_profile")
+	assert_null(rm.run_state, "런 상태 정리")
+	assert_false(save_mgr.call("has_run_save"), "종료 후 세이브 삭제")
+	assert_eq(after.total_runs, before.total_runs + 1, "프로필에 1회 기록")
+	rm.run_state = null
+	rm.relic_manager = null
+
+
 func test_migration_hook_passes_through() -> void:
 	var run: RunState = _make_run()
 	var payload: Dictionary = save_mgr.call("serialize_run", run)
