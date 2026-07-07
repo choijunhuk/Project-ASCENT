@@ -1,7 +1,7 @@
 extends SceneTree
 ## 스크린샷 캡처 도구 (출시 마무리). 주요 화면을 실제 렌더해 PNG로 저장한다.
-## 실행: xvfb-run -a -s "-screen 0 1920x1080x24" \
-##          godot --path . --script res://tools/capture_screens.gd
+## 실행: tools/capture_screens.sh
+## 주의: --headless/dummy display driver는 실제 viewport texture를 제공하지 않는다.
 ## 산출물: screenshots/*.png (git 미추적 — 배포/문서용으로만 사용)
 
 const OUT_DIR: String = "res://screenshots"
@@ -55,7 +55,7 @@ func _run() -> void:
 
 func _capture(shot_name: String) -> bool:
 	if not _can_capture_viewport():
-		printerr("캡처 실패: 현재 display driver(%s)는 viewport PNG 캡처를 지원하지 않습니다. Xvfb/실제 창 환경에서 실행하세요." % DisplayServer.get_name())
+		printerr("캡처 실패: 현재 display driver(%s)는 viewport PNG 캡처를 지원하지 않습니다. tools/capture_screens.sh로 실제 렌더러(macOS 창 또는 Linux Xvfb)를 사용하세요." % DisplayServer.get_name())
 		quit(1)
 		return false
 	# 레이아웃 확정 + 렌더 완료를 기다린다.
