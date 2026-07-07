@@ -61,12 +61,11 @@ func add_relic(relic_data: RelicData) -> void:
 	EventBus.relic_added.emit(relic_data.id)
 
 
-## 현재 캐릭터의 보상/상점 카드 풀. 캐릭터 전용 풀이 충분하면 그것을,
-## 아니면 Database 의 보상 적격 카드 전체를 쓴다 (단일 캐릭터 단계의 편의).
-## TODO(확장): 캐릭터가 늘면 전용 풀 + 무색 풀 분리로 전환.
+## 현재 캐릭터의 보상/상점 카드 풀. 전용 풀이 있으면 항상 그것을 사용한다.
+## 전용 풀이 비어 있을 때만 하위 호환 fallback 으로 전체 보상 적격 카드를 쓴다.
 func character_card_pool() -> Array:
 	var character: CharacterData = Database.get_entry(&"characters", run_state.character_id) as CharacterData
-	if character != null and character.card_pool.size() > 8:
+	if character != null and not character.card_pool.is_empty():
 		return character.card_pool
 	var pool: Array = []
 	for res: Resource in Database.get_all(&"cards"):
@@ -115,6 +114,13 @@ func end_run(victory: bool) -> void:
 	run_state = null
 	relic_manager = null
 	SaveManager.delete_run_save()
+
+
+## 프로필 기록과 런 정리를 한 경로로 묶는다. result_entry 는 PlayerProfile.record 형식.
+func finish_run(result_entry: Dictionary) -> PlayerProfile:
+	var profile: PlayerProfile = SaveManager.record_run_result(result_entry)
+	end_run(bool(result_entry.get("won", false)))
+	return profile
 
 
 func _connect_relays(state: RunState) -> void:

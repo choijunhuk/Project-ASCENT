@@ -34,10 +34,11 @@ func _ensure_stock() -> void:
 	if run == null:
 		return
 	# 이 노드의 상점 재고를 flags 에 보존 (재진입 시 동일)
-	var key: String = "shop_%d" % run.current_node_id
+	var key: String = _stock_key(run)
 	if run.flags.has(key):
-		_stock = run.flags[key]
-		return
+		_stock = _stock_from_save(run.flags[key])
+		if not _stock.is_empty():
+			return
 	var config: ShopConfig = Database.get_entry(&"balance", &"shop_config") as ShopConfig
 	if config == null:
 		config = ShopConfig.new()
@@ -45,7 +46,60 @@ func _ensure_stock() -> void:
 	_stock = gen.generate(run.rng, RunManager.character_card_pool(),
 		Database.get_all(&"relics"), RunManager.owned_relic_ids(),
 		int(run.flags.get("card_removals", 0)))
-	run.flags[key] = _stock
+	_persist_stock()
+
+
+func _stock_key(run: RunState) -> String:
+	return "shop_%d" % run.current_node_id
+
+
+func _persist_stock() -> void:
+	var run: RunState = RunManager.run_state
+	if run == null:
+		return
+	run.flags[_stock_key(run)] = _stock_to_save(_stock)
+
+
+func _stock_to_save(stock: Dictionary) -> Dictionary:
+	var cards: Array = []
+	for entry: Dictionary in stock.get("cards", []):
+		var card: CardData = entry.get("card", null) as CardData
+		if card != null:
+			cards.append({"id": String(card.id), "price": int(entry.get("price", 0))})
+	var relics: Array = []
+	for entry: Dictionary in stock.get("relics", []):
+		var relic: RelicData = entry.get("relic", null) as RelicData
+		if relic != null:
+			relics.append({"id": String(relic.id), "price": int(entry.get("price", 0))})
+	return {
+		"cards": cards,
+		"relics": relics,
+		"removal_price": int(stock.get("removal_price", 60)),
+	}
+
+
+func _stock_from_save(saved: Variant) -> Dictionary:
+	if not saved is Dictionary:
+		return {}
+	var cards: Array = []
+	var relics: Array = []
+	for entry: Variant in saved.get("cards", []):
+		if not entry is Dictionary:
+			continue
+		var card: CardData = entry.get("card", null) as CardData
+		if card == null:
+			card = Database.get_entry(&"cards", StringName(entry.get("id", ""))) as CardData
+		if card != null:
+			cards.append({"card": card, "price": int(entry.get("price", 0))})
+	for entry: Variant in saved.get("relics", []):
+		if not entry is Dictionary:
+			continue
+		var relic: RelicData = entry.get("relic", null) as RelicData
+		if relic == null:
+			relic = Database.get_entry(&"relics", StringName(entry.get("id", ""))) as RelicData
+		if relic != null:
+			relics.append({"relic": relic, "price": int(entry.get("price", 0))})
+	return {"cards": cards, "relics": relics, "removal_price": int(saved.get("removal_price", 60))}
 
 
 func _build() -> void:
@@ -141,6 +195,7 @@ func _buy_card(entry: Dictionary) -> void:
 	run.add_card(CardInstance.new(entry["card"] as CardData))
 	_stock["cards"].erase(entry)
 	EventBus.shop_purchase.emit((entry["card"] as CardData).id, int(entry["price"]))
+	_persist_stock()
 	_refresh()
 
 
@@ -150,6 +205,7 @@ func _buy_relic(entry: Dictionary) -> void:
 		return
 	RunManager.add_relic(entry["relic"] as RelicData)
 	_stock["relics"].erase(entry)
+	_persist_stock()
 	_refresh()
 
 
@@ -165,10 +221,7 @@ func _toggle_removal() -> void:
 	for c: Variant in run.deck:
 		deck_copy.append(c)
 	viewer.show_pile("제거할 카드 선택 (%d골드)" % price, deck_copy, true)
-	# 뷰어의 카드뷰 클릭 → 제거
-	for child: Node in viewer.get("_grid").get_children():
-		if child is CardView:
-			(child as CardView).clicked.connect(_confirm_removal.bind(viewer))
+	viewer.card_selected.connect(_confirm_removal.bind(viewer))
 
 
 func _confirm_removal(view: CardView, viewer: PileViewer) -> void:
@@ -182,6 +235,7 @@ func _confirm_removal(view: CardView, viewer: PileViewer) -> void:
 	var config: ShopConfig = Database.get_entry(&"balance", &"shop_config") as ShopConfig
 	if config != null:
 		_stock["removal_price"] = config.removal_price(int(run.flags["card_removals"]))
+	_persist_stock()
 	viewer.queue_free()
 	_refresh()
 

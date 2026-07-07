@@ -56,6 +56,21 @@ func test_pile_viewer_empty() -> void:
 	viewer.free()
 
 
+func test_pile_viewer_emits_card_selected() -> void:
+	var viewer := PileViewer.new()
+	_tree().root.add_child(viewer)
+	var cards: Array[CardInstance] = [_mk_card(&"pick_me")]
+	var selected: Array[StringName] = []
+	viewer.card_selected.connect(func(view: CardView) -> void:
+		selected.append(view.card.base_data.id))
+	viewer.show_pile("선택", cards, false)
+	var grid: HFlowContainer = viewer.get("_grid")
+	var view: CardView = grid.get_child(0) as CardView
+	view.clicked.emit(view)
+	assert_eq(selected, [&"pick_me"] as Array[StringName], "카드 선택 시그널")
+	viewer.free()
+
+
 func test_pile_viewer_close_emits_and_frees() -> void:
 	var viewer := PileViewer.new()
 	_tree().root.add_child(viewer)

@@ -76,3 +76,30 @@ func test_map_persists_across_scene_rebuild() -> void:
 	assert_true(map1 == map2, "같은 GameMap 인스턴스 재사용(재생성 없음)")
 	scene2.free()
 	_rm().run_state = null
+
+
+func test_pending_node_commits_on_map_return() -> void:
+	var ch: CharacterData = _tree().root.get_node("Database").get_entry(&"characters", &"ch_novice_gladiator")
+	var run: RunState = _rm().start_run_from_character(ch, 22)
+	run.map_data = MapGenerator.generate(MapGenerator.derive_map_seed(run.run_seed, run.act),
+		load("res://data/balance/map_config.tres"))
+	var first_id: int = run.selectable_nodes()[0]
+	run.flags["pending_node_id"] = first_id
+	var packed: PackedScene = load(RUN_MAP_SCENE)
+	var scene: Node = packed.instantiate()
+	_tree().root.add_child(scene)
+	scene.call("setup", {})
+	assert_true(run.visited_node_ids.has(first_id), "복귀 시 pending 노드 방문 확정")
+	assert_false(run.flags.has("pending_node_id"), "pending 플래그 제거")
+	scene.free()
+	_rm().run_state = null
+
+
+func test_run_map_without_active_run_does_not_start_debug_run() -> void:
+	var packed: PackedScene = load(RUN_MAP_SCENE)
+	var scene: Node = packed.instantiate()
+	_tree().root.add_child(scene)
+	scene.call("setup", {})
+	assert_null(_rm().run_state, "런 없이 맵 진입해도 새 런 자동 생성 금지")
+	assert_null(scene.get("_map"), "맵도 생성하지 않음")
+	scene.free()

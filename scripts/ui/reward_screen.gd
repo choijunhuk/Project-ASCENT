@@ -10,6 +10,7 @@ var _continue_button: Button
 var _card_row: HBoxContainer = null
 var _gold_claimed: bool = false
 var _relic_claimed: bool = false
+var _potion_resolved: bool = false
 var _card_resolved: bool = false
 
 
@@ -76,23 +77,34 @@ func _populate_rewards() -> void:
 	var potion: PotionData = _reward.get("potion", null)
 	if potion != null:
 		_add_reward_button("물약 획득: %s — %s" % [potion.display_name, potion.description], _claim_potion)
+	else:
+		_potion_resolved = true
 
 	var cards: Array = _reward.get("cards", [])
 	if cards.is_empty():
 		_card_resolved = true
 	else:
 		_add_card_reward(cards)
+	_refresh_continue()
 
 
 func _claim_potion(button: Button) -> void:
+	if _potion_resolved:
+		return
 	var potion: PotionData = _reward.get("potion", null)
 	if potion == null or not RunManager.has_active_run():
+		_potion_resolved = true
+		_refresh_continue()
 		return
 	if RunManager.run_state.add_potion(potion.id):
+		_potion_resolved = true
 		button.queue_free()
+		EventBus.reward_claimed.emit(&"potion")
 	else:
 		button.text = "물약 슬롯이 가득 참 (%d/%d)" % [RunManager.run_state.potions.size(), RunState.MAX_POTIONS]
 		button.disabled = true
+		_potion_resolved = true
+	_refresh_continue()
 
 
 func _add_reward_button(text: String, handler: Callable) -> Button:
@@ -137,6 +149,7 @@ func _claim_gold(button: Button) -> void:
 	if RunManager.has_active_run():
 		RunManager.run_state.gain_gold(int(_reward.get("gold", 0)))
 	button.queue_free()
+	EventBus.reward_claimed.emit(&"gold")
 	_refresh_continue()
 
 
@@ -148,6 +161,7 @@ func _claim_relic(button: Button) -> void:
 	if relic != null and RunManager.has_active_run():
 		RunManager.add_relic(relic)
 	button.queue_free()
+	EventBus.reward_claimed.emit(&"relic")
 	_refresh_continue()
 
 
@@ -171,10 +185,20 @@ func _skip_card(panel: Node) -> void:
 
 
 func _refresh_continue() -> void:
-	# 모든 보상 처리 시 강조 (버튼은 항상 활성 — 남은 보상 포기하고 진행 가능)
-	pass
+	var ready: bool = _gold_claimed and _relic_claimed and _potion_resolved and _card_resolved
+	_continue_button.disabled = not ready
+	_continue_button.text = "계속" if ready else "보상 처리 필요"
 
 
 func _on_continue() -> void:
 	var next_screen: StringName = _args.get("next_screen", Screens.MAIN_MENU)
+	if _args.has("finish_run_result"):
+		var result: Dictionary = (_args.get("finish_run_result", {}) as Dictionary).duplicate(true)
+		if not result.is_empty() and RunManager.has_active_run():
+			result["current_hp"] = RunManager.run_state.current_hp
+			result["gold"] = RunManager.run_state.gold
+			result["deck_size"] = RunManager.run_state.deck.size()
+			result["relic_count"] = RunManager.run_state.relics.size()
+			RunManager.finish_run(result)
+			_args["next_args"] = {"result": result}
 	SceneLoader.change_screen(next_screen, _args.get("next_args", {}))

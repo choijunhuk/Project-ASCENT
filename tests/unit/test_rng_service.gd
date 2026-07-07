@@ -35,6 +35,12 @@ func test_streams_are_independent() -> void:
 			"map 소비가 events 스트림에 영향을 줌 (i=%d)" % i)
 
 
+func test_stable_hash_has_fixed_value() -> void:
+	assert_eq(RNGService.stable_hash("123::map"), 949289087, "안정 해시 기준값")
+	assert_eq(RNGService.derive_stream_seed(123, RNGService.STREAM_MAP), 949289087, "스트림 시드 안정 파생")
+	assert_eq(MapGenerator.derive_map_seed(123456, 1), 1974147915, "맵 시드 안정 파생")
+
+
 func test_zero_seed_gets_randomized() -> void:
 	var a := RNGService.new(0)
 	assert_ne(a.run_seed, 0, "시드 0은 무작위 시드로 대체되어야 함")

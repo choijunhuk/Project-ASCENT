@@ -123,7 +123,8 @@ func remove_card(card: RefCounted) -> bool:
 
 func visit_node(node_id: int) -> void:
 	current_node_id = node_id
-	visited_node_ids.append(node_id)
+	if not visited_node_ids.has(node_id):
+		visited_node_ids.append(node_id)
 
 
 ## 현재 맵(map_data: GameMap)에서 지금 선택 가능한 노드 id 목록.

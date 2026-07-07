@@ -76,6 +76,20 @@ func test_fire_bomb_hits_all_enemies() -> void:
 		assert_true(eng.enemies[i].hp < before[i], "화염병이 적 %d 에게 피해" % i)
 
 
+func test_single_enemy_potion_requires_live_target() -> void:
+	var eng := _battle()
+	eng.start_battle()
+	var potion := PotionData.new()
+	potion.id = &"pot_test_single"
+	potion.target_type = CardData.TargetType.SINGLE_ENEMY
+	var effect := EffectData.new()
+	effect.effect_type = EffectData.EffectType.DEAL_DAMAGE
+	effect.amount = 5
+	potion.effects = [effect] as Array[EffectData]
+	assert_false(eng.use_potion(potion, null), "단일 대상 물약은 대상 없이 실패")
+	assert_true(eng.use_potion(potion, eng.enemies[0]), "살아있는 대상이면 성공")
+
+
 # ── 보상 드랍 ────────────────────────────────────────────────
 func test_reward_can_drop_potion() -> void:
 	var cfg := RewardConfig.new()

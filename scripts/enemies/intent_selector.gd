@@ -202,10 +202,15 @@ class ScriptedSelector:
 	## 보스 전용 커스텀 셀렉터에 위임. script_path 의 스크립트는 IntentSelector 를 상속하고
 	## select_move(enemy, battle) 를 구현해야 한다 (소환/카운트다운/손패 오염 등 기믹).
 
+	const ALLOWED_SCRIPT_PREFIX: String = "res://scripts/enemies/bosses/"
+
 	var _delegate: IntentSelector = null
 
 	static func make(pattern: AIPatternData) -> IntentSelector:
 		var selector := ScriptedSelector.new()
+		if not pattern.script_path.begins_with(ALLOWED_SCRIPT_PREFIX):
+			push_warning("ScriptedSelector: 허용되지 않은 script_path (%s) — 가중치 랜덤 폴백" % pattern.script_path)
+			return WeightedRandomSelector.new()
 		if pattern.script_path.is_empty() or not ResourceLoader.exists(pattern.script_path):
 			push_warning("ScriptedSelector: script_path 없음/무효 (%s) — 가중치 랜덤 폴백" % pattern.script_path)
 			return WeightedRandomSelector.new()

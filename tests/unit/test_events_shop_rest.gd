@@ -91,6 +91,14 @@ func test_event_battle_transition() -> void:
 	assert_eq(result["enemies"], [&"en_web_lurker"])
 
 
+func test_event_shop_transition() -> void:
+	var run: RunState = _new_run(0, 50)
+	var door: EventData = content.get_entry(&"events", &"ev_mysterious_door") as EventData
+	var outcome: EventOutcomeData = EventResolver.pick_outcome(run.rng, door.choices[0])
+	var result: Dictionary = EventResolver.apply_outcome(outcome, run, content)
+	assert_eq(result["transition"], &"shop", "상점 이벤트 전환값 보존")
+
+
 # ── 상점 ─────────────────────────────────────────────────────
 
 func test_shop_generation() -> void:
@@ -133,6 +141,41 @@ func test_shop_purchase_deducts_and_adds() -> void:
 	assert_false(stock["cards"].has(card_entry), "구매 슬롯 제거")
 	screen.free()
 	_rm().run_state = null
+
+
+func test_shop_stock_flag_is_json_safe_and_stable() -> void:
+	var run: RunState = _new_run(500)
+	run.current_node_id = 7
+	var packed: PackedScene = load("res://scenes/shop/ShopScreen.tscn")
+	var screen: Node = packed.instantiate()
+	_tree().root.add_child(screen)
+	screen.call("setup", {"next_screen": Screens.RUN_MAP})
+	var saved: Dictionary = run.flags.get("shop_7", {})
+	assert_true(saved.has("cards"), "상점 재고 플래그 저장")
+	var saved_cards: Array = saved["cards"] as Array
+	assert_gt(saved_cards.size(), 0, "카드 재고 저장")
+	var saved_first: Dictionary = saved_cards[0] as Dictionary
+	assert_true(saved_first.has("id"), "카드는 id 로 저장")
+	assert_false(saved_first.has("card"), "Resource 직접 저장 금지")
+	assert_not_null(JSON.parse_string(JSON.stringify(saved)), "상점 재고 JSON 직렬화 가능")
+	var first_id: String = String(saved_first["id"])
+	screen.free()
+
+	var restored := RunState.new(&"ch_novice_gladiator", 70, 500, 123)
+	restored.current_node_id = 7
+	restored.flags["shop_7"] = saved.duplicate(true)
+	_rm().run_state = restored
+	_rm().relic_manager = RelicManager.new(restored)
+	var screen2: Node = packed.instantiate()
+	_tree().root.add_child(screen2)
+	screen2.call("setup", {"next_screen": Screens.RUN_MAP})
+	var stock: Dictionary = screen2.get("_stock")
+	var stock_cards: Array = stock["cards"] as Array
+	var stock_first: Dictionary = stock_cards[0] as Dictionary
+	assert_eq(String((stock_first["card"] as CardData).id), first_id, "저장된 id 로 동일 재고 복원")
+	screen2.free()
+	_rm().run_state = null
+	_rm().relic_manager = null
 
 
 # ── 휴식 ─────────────────────────────────────────────────────

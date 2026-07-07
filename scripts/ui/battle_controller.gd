@@ -2,7 +2,7 @@ extends Control
 ## BattleController — 전투 화면 오케스트레이터.
 ## BattleEngine(순수 로직)을 소유하고, 시그널을 구독해 뷰를 갱신하며, 입력을 엔진 호출로 옮긴다.
 ## 게임 규칙은 전혀 담지 않는다 — 표시와 입력 변환만 담당한다.
-## 입력: 클릭 방식 (대상 지정 카드는 카드 클릭→적 클릭). 드래그 방식은 후속 과제.
+## 입력: 클릭 방식 (대상 지정 카드는 카드 클릭→적 클릭).
 
 const MAX_LOG_LINES: int = 6
 
@@ -310,11 +310,9 @@ func _on_battle_won() -> void:
 	AudioManager.play_sfx(&"sfx_win")
 	_sync_hp_to_run()
 	if RunManager.has_active_run():
-		# 마지막 층 보스 처치 = 런 승리. 프로필에 기록(런 상태는 보상까지 유지).
 		var battle_type: StringName = _args.get("battle_type", &"normal")
-		if battle_type == &"boss" and RunManager.run_state.is_final_act():
-			_record_run_end(true)
-		_go_to_rewards()
+		var final_boss: bool = battle_type == &"boss" and RunManager.run_state.is_final_act()
+		_go_to_rewards(_build_run_result(true) if final_boss else {})
 	else:
 		_show_result("승리!", Color(0.6, 1.0, 0.6))
 
@@ -322,22 +320,31 @@ func _on_battle_won() -> void:
 func _on_battle_lost() -> void:
 	AudioManager.play_sfx(&"sfx_lose")
 	_sync_hp_to_run()
-	_record_run_end(false)
-	_show_result("패배...", Color(1.0, 0.5, 0.5))
+	var result: Dictionary = _build_run_result(false)
+	if not result.is_empty():
+		RunManager.finish_run(result)
+		SceneLoader.change_screen(Screens.RESULT, {"result": result})
+	else:
+		_show_result("패배...", Color(1.0, 0.5, 0.5))
 
 
-## 런 종료 결과를 영구 프로필에 기록(승/패, 캐릭터, 승천, 도달 층, 턴 수).
-func _record_run_end(won: bool) -> void:
+## 런 종료 결과 payload 생성. 기록/세이브 정리는 RunManager.finish_run() 한 경로만 쓴다.
+func _build_run_result(won: bool) -> Dictionary:
 	if not RunManager.has_active_run():
-		return
+		return {}
 	var run: RunState = RunManager.run_state
-	SaveManager.record_run_result({
+	return {
 		"character": String(run.character_id),
 		"ascension": run.ascension,
 		"act": run.act,
 		"won": won,
 		"turns": engine.turn_number if engine != null else 0,
-	})
+		"current_hp": run.current_hp,
+		"max_hp": run.max_hp,
+		"gold": run.gold,
+		"deck_size": run.deck.size(),
+		"relic_count": run.relics.size(),
+	}
 
 
 ## 전투 종료 시 전투용 PlayerCombatant 체력을 런 상태로 반영 (전투 상태는 소멸).
@@ -346,9 +353,8 @@ func _sync_hp_to_run() -> void:
 		RunManager.run_state.current_hp = engine.player.hp
 
 
-func _go_to_rewards() -> void:
+func _go_to_rewards(final_result: Dictionary = {}) -> void:
 	var run_state: RunState = RunManager.run_state
-	var character: CharacterData = Database.get_entry(&"characters", run_state.character_id) as CharacterData
 	var reward_config: RewardConfig = Database.get_entry(&"balance", &"reward_config") as RewardConfig
 	if reward_config == null:
 		reward_config = RewardConfig.new()
@@ -364,7 +370,11 @@ func _go_to_rewards() -> void:
 		run_state, potion_pool)
 	# 전투 후 복귀 화면(맵 등)을 보상 화면에 이어 넘긴다
 	var next_screen: StringName = _args.get("next_screen", Screens.MAIN_MENU)
-	SceneLoader.change_screen(Screens.REWARD, {"reward": reward, "next_screen": next_screen})
+	var reward_args: Dictionary = {"reward": reward, "next_screen": next_screen}
+	if not final_result.is_empty():
+		reward_args["finish_run_result"] = final_result
+		reward_args["next_args"] = {"result": final_result}
+	SceneLoader.change_screen(Screens.REWARD, reward_args)
 
 
 func _refresh_all() -> void:

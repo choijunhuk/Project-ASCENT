@@ -40,6 +40,8 @@ user://mods/
 - 카드/유물은 기존 `EffectData`(피해·방어·드로우·상태부여·힘/민첩·회복 등)와
   상태이상 id(`st_might`/`st_burn`/`st_toxin` …)를 그대로 조합한다. 새 메커니즘은
   코드가 필요하다.
+- 사용자 모드는 임의 스크립트 실행을 허용하지 않는다. 적 AI의 `SCRIPTED/script_path`는
+  내장 보스 스크립트(`res://scripts/enemies/bosses/`)에만 사용된다.
 - 아트를 넣으려면 `art_path`에 텍스처 경로를 지정한다([../assets/art/README.md](../assets/art/README.md)).
 
 ## 예시 모드

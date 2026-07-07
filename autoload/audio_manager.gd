@@ -10,7 +10,10 @@ var master_volume: float = 0.8
 var sfx_volume: float = 0.9
 
 var _sfx_streams: Dictionary = {}   # StringName -> AudioStreamWAV
+var _bgm_streams: Dictionary = {}   # StringName -> AudioStreamWAV
 var _players: Array[AudioStreamPlayer] = []
+var _bgm_player: AudioStreamPlayer
+var _current_bgm: StringName = &""
 var _next_player: int = 0
 var _ready_done: bool = false
 
@@ -27,10 +30,14 @@ func ensure_ready() -> void:
 		return
 	_ready_done = true
 	_build_sfx()
+	_build_bgm()
 	for i in POOL_SIZE:
 		var p := AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)
+	_bgm_player = AudioStreamPlayer.new()
+	_bgm_player.finished.connect(_restart_bgm)
+	add_child(_bgm_player)
 	_apply_volume()
 
 
@@ -53,12 +60,20 @@ func play_sfx(sound_key: StringName) -> void:
 	player.play()
 
 
-func play_bgm(_track_key: StringName) -> void:
-	pass  # 확장 여지 — 상황별 BGM (에셋 준비 후)
+func play_bgm(track_key: StringName = &"bgm_default") -> void:
+	ensure_ready()
+	var key: StringName = track_key if _bgm_streams.has(track_key) else &"bgm_default"
+	if _current_bgm == key and _bgm_player.playing:
+		return
+	_current_bgm = key
+	_bgm_player.stream = _bgm_streams[key]
+	_bgm_player.play()
 
 
 func stop_bgm() -> void:
-	pass
+	ensure_ready()
+	_current_bgm = &""
+	_bgm_player.stop()
 
 
 func set_master_volume(v: float) -> void:
@@ -79,6 +94,8 @@ func _apply_volume() -> void:
 	var sfx_db: float = linear_to_db(maxf(0.0001, sfx_volume))
 	for p: AudioStreamPlayer in _players:
 		p.volume_db = sfx_db
+	if _bgm_player != null:
+		_bgm_player.volume_db = linear_to_db(maxf(0.0001, 0.35))
 
 
 # ── 절차적 SFX 생성 ──────────────────────────────────────────
@@ -95,6 +112,25 @@ func _build_sfx() -> void:
 	_sfx_streams[&"sfx_lose"] = _bake([[300.0, 0.14, 2, 0.4], [200.0, 0.18, 2, 0.4]])
 	_sfx_streams[&"sfx_button"] = _bake([[760.0, 0.03, 1, 0.3]])
 	_sfx_streams[&"sfx_buy"] = _bake([[600.0, 0.05, 2, 0.4], [800.0, 0.06, 2, 0.4]])
+
+
+func _build_bgm() -> void:
+	_bgm_streams[&"bgm_default"] = _bake([
+		[196.0, 0.28, 2, 0.18],
+		[246.94, 0.28, 2, 0.16],
+		[293.66, 0.28, 2, 0.15],
+		[246.94, 0.28, 2, 0.14],
+		[174.61, 0.28, 2, 0.17],
+		[220.0, 0.28, 2, 0.15],
+		[261.63, 0.28, 2, 0.14],
+		[220.0, 0.28, 2, 0.13],
+	])
+
+
+func _restart_bgm() -> void:
+	if _current_bgm == &"" or _bgm_player == null:
+		return
+	_bgm_player.play()
 
 
 ## 톤 시퀀스를 이어붙여 AudioStreamWAV 로 굽는다. 각 톤은 지수 감쇠 엔벨로프.

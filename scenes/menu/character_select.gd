@@ -137,7 +137,7 @@ func _on_daily_pressed() -> void:
 func _daily_seed() -> int:
 	var d: Dictionary = Time.get_date_dict_from_system()
 	var key: String = "daily:%04d-%02d-%02d" % [int(d.get("year", 2026)), int(d.get("month", 1)), int(d.get("day", 1))]
-	return absi(hash(key)) + 1  # 0(=랜덤)과 겹치지 않도록 +1
+	return RNGService.stable_hash(key)
 
 
 ## 입력된 시드를 정수로 파싱. 비었거나 유효하지 않으면 0(랜덤).

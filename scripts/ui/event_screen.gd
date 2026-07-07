@@ -137,6 +137,10 @@ func _on_choice(choice: EventChoiceData) -> void:
 		_continue_button.text = "전투 시작"
 		_continue_button.pressed.disconnect(_on_continue)
 		_continue_button.pressed.connect(_go_battle.bind(result))
+	elif result["transition"] == &"shop":
+		_continue_button.text = "상점으로"
+		_continue_button.pressed.disconnect(_on_continue)
+		_continue_button.pressed.connect(_go_shop)
 	_continue_button.visible = true
 
 
@@ -144,6 +148,12 @@ func _go_battle(result: Dictionary) -> void:
 	SceneLoader.change_screen(Screens.BATTLE, {
 		"enemy_ids": result["enemies"],
 		"battle_type": result["battle_type"],
+		"next_screen": _args.get("next_screen", Screens.RUN_MAP),
+	})
+
+
+func _go_shop() -> void:
+	SceneLoader.change_screen(Screens.SHOP, {
 		"next_screen": _args.get("next_screen", Screens.RUN_MAP),
 	})
 

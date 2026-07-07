@@ -101,6 +101,7 @@ func test_visit_node_and_log() -> void:
 	var state := _make()
 	state.visit_node(3)
 	state.visit_node(7)
+	state.visit_node(7)
 	assert_eq(state.current_node_id, 7)
 	assert_eq(state.visited_node_ids, [3, 7] as Array[int])
 	state.log_event({"type": &"test", "value": 1})

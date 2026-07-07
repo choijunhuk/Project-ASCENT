@@ -126,6 +126,8 @@ func use_potion(potion: PotionData, target: Combatant = null) -> bool:
 	if state != State.PLAYER_TURN or potion == null:
 		return false
 	var targets: Array[Combatant] = _potion_targets(potion, target)
+	if _potion_requires_targets(potion) and targets.is_empty():
+		return false
 	var ctx := _make_ctx(player, targets, potion)
 	resolver.execute_effects(potion.effects, ctx)
 	piles_changed.emit()
@@ -139,11 +141,18 @@ func _potion_targets(potion: PotionData, target: Combatant) -> Array[Combatant]:
 			return alive_enemies()
 		CardData.TargetType.SINGLE_ENEMY:
 			var out: Array[Combatant] = []
-			if target != null:
+			if target != null and not target.is_dead():
 				out.append(target)
 			return out
 		_:
 			return [player] as Array[Combatant]
+
+
+func _potion_requires_targets(potion: PotionData) -> bool:
+	return potion.target_type in [
+		CardData.TargetType.SINGLE_ENEMY,
+		CardData.TargetType.ALL_ENEMIES,
+	]
 
 
 func end_player_turn() -> void:
@@ -206,10 +215,9 @@ func _run_enemy_turn() -> void:
 func _tick_statuses(owner: Combatant, is_turn_start: bool) -> void:
 	for status: StatusInstance in owner.statuses.duplicate():
 		var effects: Array[EffectData] = status.data.turn_start_effects if is_turn_start else status.data.turn_end_effects
-		if effects.is_empty():
-			continue
-		var ctx := _make_ctx(owner, [owner], status)
-		resolver.execute_effects(effects, ctx)
+		if not effects.is_empty():
+			var ctx := _make_ctx(owner, [owner], status)
+			resolver.execute_effects(effects, ctx)
 	var decay_type: StatusData.Decay = StatusData.Decay.TURN_START_DECREASE if is_turn_start else StatusData.Decay.TURN_END_DECREASE
 	for removed_id: StringName in owner.decay_statuses(decay_type):
 		status_removed.emit(owner, removed_id)
