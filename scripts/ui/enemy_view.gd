@@ -129,16 +129,30 @@ func _on_gui_input(event: InputEvent) -> void:
 		clicked.emit(self)
 
 
+## 흔들림/러지 연출 전역 토글 (설정에서 제어; 팝업/숫자는 항상 표시).
+static var shake_enabled: bool = true
+
 ## 피격 연출: 흔들림 + 피해 숫자 팝업 (스킵해도 로직에 영향 없음).
 func play_hit(hp_lost: int, blocked: int) -> void:
 	if not is_node_ready():
 		return
+	if shake_enabled:
+		var base: Vector2 = position
+		var tween: Tween = create_tween()
+		tween.tween_property(self, "position", base + Vector2(6, 0), 0.03)
+		tween.tween_property(self, "position", base - Vector2(6, 0), 0.03)
+		tween.tween_property(self, "position", base, 0.03)
+	_popup("-%d" % hp_lost if hp_lost > 0 else "막힘", Color(1, 0.5, 0.4) if hp_lost > 0 else Color(0.6, 0.8, 1.0))
+
+
+## 공격 러지: 적이 공격할 때 플레이어(하단) 쪽으로 잠깐 돌진하는 연출.
+func play_attack() -> void:
+	if not is_node_ready() or not shake_enabled:
+		return
 	var base: Vector2 = position
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "position", base + Vector2(6, 0), 0.03)
-	tween.tween_property(self, "position", base - Vector2(6, 0), 0.03)
-	tween.tween_property(self, "position", base, 0.03)
-	_popup("-%d" % hp_lost if hp_lost > 0 else "막힘", Color(1, 0.5, 0.4) if hp_lost > 0 else Color(0.6, 0.8, 1.0))
+	tween.tween_property(self, "position", base + Vector2(0, 22), 0.08).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(self, "position", base, 0.12).set_trans(Tween.TRANS_QUAD)
 
 
 func _popup(text: String, color: Color) -> void:

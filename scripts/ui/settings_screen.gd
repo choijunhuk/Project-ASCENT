@@ -4,6 +4,7 @@ extends Control
 var _args: Dictionary = {}
 var _settings: Dictionary = {}
 var _input_button: Button
+var _shake_button: Button
 var _built: bool = false
 
 
@@ -65,6 +66,20 @@ func _build() -> void:
 	input_row.add_child(_input_button)
 	_refresh_input_button()
 
+	# 화면 흔들림 연출 토글
+	var shake_row := HBoxContainer.new()
+	box.add_child(shake_row)
+	var shake_label := Label.new()
+	shake_label.text = "화면 흔들림"
+	shake_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shake_label.add_theme_font_size_override("font_size", 16)
+	shake_row.add_child(shake_label)
+	_shake_button = Button.new()
+	_shake_button.custom_minimum_size = Vector2(160, 36)
+	_shake_button.pressed.connect(_toggle_shake)
+	shake_row.add_child(_shake_button)
+	_refresh_shake_button()
+
 	var back := Button.new()
 	back.text = "돌아가기"
 	back.custom_minimum_size = Vector2(200, 46)
@@ -112,3 +127,15 @@ func _toggle_input_mode() -> void:
 func _refresh_input_button() -> void:
 	var mode: String = _settings.get("input_mode", "click")
 	_input_button.text = "클릭" if mode == "click" else "드래그(예정)"
+
+
+func _toggle_shake() -> void:
+	_settings["screen_shake"] = not bool(_settings.get("screen_shake", true))
+	EnemyView.shake_enabled = _settings["screen_shake"]
+	_refresh_shake_button()
+	SaveManager.save_settings(_settings)
+	AudioManager.play_sfx(&"sfx_button")
+
+
+func _refresh_shake_button() -> void:
+	_shake_button.text = "켜짐" if bool(_settings.get("screen_shake", true)) else "꺼짐"
