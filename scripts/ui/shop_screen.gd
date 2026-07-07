@@ -161,6 +161,11 @@ func _label(text: String, size: int) -> Label:
 
 func _refresh() -> void:
 	var run: RunState = RunManager.run_state
+	if run == null:
+		_gold_label.text = "진행 중인 런 없음"
+		_removal_button.text = "카드 제거 서비스"
+		_removal_button.disabled = true
+		return
 	_gold_label.text = "골드 %d" % run.gold
 	for row: HBoxContainer in [_card_row, _relic_row]:
 		for child: Node in row.get_children():
@@ -178,6 +183,8 @@ func _refresh() -> void:
 
 func _add_shop_item(row: HBoxContainer, name: String, price: int, handler: Callable) -> void:
 	var run: RunState = RunManager.run_state
+	if run == null:
+		return
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(150, 90)
 	button.text = "%s\n%d골드" % [name, price]

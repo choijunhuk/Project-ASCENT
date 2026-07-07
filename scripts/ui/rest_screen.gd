@@ -48,6 +48,12 @@ func _build() -> void:
 	_root.add_child(title)
 
 	var run: RunState = RunManager.run_state
+	if run == null:
+		var empty := Label.new()
+		empty.text = "진행 중인 런이 없습니다."
+		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_root.add_child(empty)
+		return
 	var sub := Label.new()
 	sub.text = "체력 %d/%d — 하나만 선택할 수 있다." % [run.current_hp, run.max_hp]
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -108,4 +114,5 @@ func _confirm_smith(view: CardView, viewer: PileViewer) -> void:
 
 
 func _leave() -> void:
-	SceneLoader.change_screen(_args.get("next_screen", Screens.RUN_MAP))
+	if SceneLoader.can_change_screen():
+		SceneLoader.change_screen(_args.get("next_screen", Screens.RUN_MAP))
