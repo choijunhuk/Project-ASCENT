@@ -40,8 +40,9 @@
   시드를 받아 같은 조건의 런을 즐긴다.
 - **절차적 오디오**: 외부 에셋 없이 톤 베이킹으로 SFX를 생성. 아트도 `art_path`만
   지정하면 스프라이트로 표시(없으면 텍스트 폴백).
-- **테스트 우선**: 순수 로직 계층이 씬 트리 없이 단위 테스트된다 — **186개 테스트 /
-  1549개 검증**, PR마다 CI로 자동 실행.
+- **테스트 우선**: 순수 로직 계층이 씬 트리 없이 단위 테스트된다. 현재
+  `tests/unit/test_*.gd` 33파일, `test_` 케이스 231개를 자체 러너로 실행하며,
+  정확한 검증 수는 러너 출력이 기준이다. PR마다 CI로 자동 실행.
 
 ### 콘텐츠 규모
 
@@ -57,6 +58,30 @@
 ## 요구 사항
 
 - **Godot 4.3+** (개발/CI 기준: 4.5.2-stable). 추가 의존성·플러그인 없음.
+- CLI 실행 파일 이름은 기본적으로 `godot`을 기대한다. `godot4`를 쓰는 환경은
+  `GODOT=godot4`로 스크립트를 실행하면 된다.
+
+### Godot CLI 설치/연결
+
+macOS(Homebrew) 기준:
+
+```bash
+brew install --cask godot
+godot --version
+```
+
+`godot4` 명령도 같이 쓰고 싶다면 같은 실행 파일을 별칭으로 연결한다.
+
+```bash
+mkdir -p "$HOME/.local/bin"
+ln -sf /Applications/Godot.app/Contents/MacOS/Godot "$HOME/.local/bin/godot"
+ln -sf /Applications/Godot.app/Contents/MacOS/Godot "$HOME/.local/bin/godot4"
+export PATH="$HOME/.local/bin:$PATH"
+godot4 --version
+```
+
+Homebrew가 아닌 ZIP/DMG로 받은 경우에도 `Godot.app/Contents/MacOS/Godot`을 위처럼
+`godot`/`godot4`로 연결하면 테스트와 빌드 스크립트가 그대로 동작한다.
 
 ## 실행
 
@@ -142,8 +167,19 @@ godot --headless --path . --import                             # 최초 1회 (�
 godot --headless --path . --script res://tests/test_runner.gd  # 전체 테스트
 ```
 
-**현재: 186개 테스트 / 1549개 검증 통과** (Godot 4.5.2-stable 헤드리스).
-UI는 헤드리스 스모크 + Xvfb 실렌더 스크린샷으로 육안 확인한다.
+현재 정적 테스트 표면은 `tests/unit/test_*.gd` 33파일 / `test_` 케이스 231개다.
+통과 여부와 검증(assert) 수는 Godot 4 헤드리스 러너 출력이 기준이다. UI는 헤드리스
+스모크 + Xvfb 실렌더 스크린샷으로 육안 확인한다.
+
+로컬 변경 전후의 기본 검증 순서:
+
+```bash
+git diff --check
+bash -n tools/build_demo.sh tools/build_standalone.sh
+godot --headless --path . --import
+godot --headless --path . --script res://tests/test_runner.gd
+tools/build_demo.sh
+```
 
 ### CI
 
