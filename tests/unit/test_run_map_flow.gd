@@ -49,6 +49,10 @@ func test_run_map_scene_builds_and_shows_start_nodes() -> void:
 	# 노드 버튼이 생성되고, 진입점만 활성
 	var buttons: Dictionary = scene.get("_node_buttons")
 	assert_eq(buttons.size(), map.node_count(), "모든 노드에 버튼")
+	var canvas: Control = scene.get("_canvas")
+	var root_width: float = float(_tree().root.size.x)
+	assert_true(canvas.custom_minimum_size.x >= root_width,
+		"맵 캔버스는 뷰포트 폭을 채워 넓은 화면에서 중앙 정렬되어야 함")
 	var enabled: int = 0
 	for id: int in buttons:
 		if not (buttons[id] as Button).disabled:

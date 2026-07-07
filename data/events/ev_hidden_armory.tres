@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="EventData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://resources/event_data.gd" id="1"]
+[ext_resource type="Script" path="res://resources/event_choice_data.gd" id="2"]
+[ext_resource type="Script" path="res://resources/event_outcome_data.gd" id="3"]
+
+[sub_resource type="Resource" id="o_take_blade"]
+script = ExtResource("3")
+result_text = "낡았지만 균형 잡힌 검을 챙겼다. 날이 손바닥을 스쳤다."
+hp_delta = -6
+add_card_ids = Array[StringName]([&"atk_pierce"])
+
+[sub_resource type="Resource" id="c_take_blade"]
+script = ExtResource("2")
+text = "검을 챙긴다 (체력 -6, 관통 획득)"
+conditions = {
+"min_hp": 7
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_take_blade")])
+
+[sub_resource type="Resource" id="o_repair"]
+script = ExtResource("3")
+result_text = "남은 부품으로 갑옷을 보강했다. 움직임은 무거워졌지만 오래 버틸 수 있다."
+gold_delta = -35
+max_hp_delta = 4
+
+[sub_resource type="Resource" id="c_repair"]
+script = ExtResource("2")
+text = "갑옷을 보강한다 (골드 -35, 최대 체력 +4)"
+conditions = {
+"min_gold": 35
+}
+outcomes = Array[ExtResource("3")]([SubResource("o_repair")])
+
+[sub_resource type="Resource" id="o_leave"]
+script = ExtResource("3")
+result_text = "무기고를 건드리지 않고 지나쳤다."
+
+[sub_resource type="Resource" id="c_leave"]
+script = ExtResource("2")
+text = "그냥 지나간다"
+outcomes = Array[ExtResource("3")]([SubResource("o_leave")])
+
+[resource]
+script = ExtResource("1")
+id = &"ev_hidden_armory"
+title = "숨겨진 무기고"
+description = "무너진 벽 너머로 녹슨 무기와 갑옷 조각이 쌓여 있다. 아직 쓸 수 있는 물건도 있어 보인다."
+choices = Array[ExtResource("2")]([SubResource("c_take_blade"), SubResource("c_repair"), SubResource("c_leave")])
+weight = 0.9

@@ -3,9 +3,11 @@ extends Control
 ## 노드 선택 → pending_node 기록 → 노드 완료 후 맵 복귀 시 RunState.visit_node 확정.
 ## 각 노드 완료 후 이 화면으로 복귀하도록 next_screen 을 RUN_MAP 으로 넘긴다.
 
-const NODE_SIZE: Vector2 = Vector2(56, 56)
+const NODE_SIZE: Vector2 = Vector2(64, 64)
 const COL_SPACING: float = 150.0
 const ROW_SPACING: float = 74.0
+const CANVAS_MARGIN_X: float = 96.0
+const CANVAS_MARGIN_Y: float = 80.0
 const PENDING_NODE_FLAG: String = "pending_node_id"
 
 const TYPE_LABEL: Dictionary = {
@@ -132,9 +134,8 @@ func _build_ui() -> void:
 	add_child(_scroll)
 
 	_canvas = Control.new()
-	_canvas.custom_minimum_size = Vector2(
-		_map.rows.reduce(func(acc: int, r: Array) -> int: return maxi(acc, r.size()), 1) * COL_SPACING + 100,
-		(_map.rows.size() + 1) * ROW_SPACING + 80)
+	_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_update_canvas_size()
 	_scroll.add_child(_canvas)
 
 	_lines = Control.new()
@@ -144,10 +145,29 @@ func _build_ui() -> void:
 	_canvas.add_child(_lines)
 
 
+func _update_canvas_size() -> void:
+	if _canvas == null or _map == null:
+		return
+	var max_cols: int = _map.rows.reduce(func(acc: int, r: Array) -> int: return maxi(acc, r.size()), 1)
+	var min_width: float = max_cols * COL_SPACING + CANVAS_MARGIN_X * 2.0
+	var tree := Engine.get_main_loop() as SceneTree
+	var viewport_width: float = 960.0
+	if tree != null and tree.root != null:
+		viewport_width = maxf(viewport_width, float(tree.root.size.x))
+	elif is_inside_tree():
+		viewport_width = maxf(viewport_width, get_viewport_rect().size.x)
+	var width: float = maxf(min_width, viewport_width)
+	var height: float = (_map.rows.size() + 1) * ROW_SPACING + CANVAS_MARGIN_Y
+	_canvas.custom_minimum_size = Vector2(width, height)
+	_canvas.size = _canvas.custom_minimum_size
+	if _lines != null:
+		_lines.custom_minimum_size = _canvas.custom_minimum_size
+
+
 func _node_position(node: MapNode) -> Vector2:
 	# 아래(0행)가 화면 하단, 위로 갈수록 상단. 행을 뒤집어 배치.
 	var row_count: int = _map.rows.size()
-	var y: float = (row_count - 1 - node.row) * ROW_SPACING + 40.0
+	var y: float = (row_count - 1 - node.row) * ROW_SPACING + CANVAS_MARGIN_Y
 	var row_ids: Array = _map.get_row(node.row)
 	var idx: int = row_ids.find(node.id)
 	var count: int = row_ids.size()
@@ -160,6 +180,7 @@ func _render_map() -> void:
 	for child: Node in _node_buttons.values():
 		child.queue_free()
 	_node_buttons.clear()
+	_update_canvas_size()
 	var selectable: Array[int] = RunManager.run_state.selectable_nodes()
 	var visited: Array[int] = RunManager.run_state.visited_node_ids
 	for id: int in _map.nodes:

@@ -24,6 +24,10 @@ func test_battle_scene_instantiates_and_starts() -> void:
 	assert_eq(engine.piles.hand.size(), 5, "시작 손패 5장")
 	# 뷰가 생성됐는지 (적 뷰 1, 손패 카드뷰 5)
 	assert_eq(scene.get("_enemy_views").size(), 1, "적 뷰 1개")
+	var bottom_safe: Control = scene.get_node_or_null("BottomSafeArea")
+	assert_not_null(bottom_safe, "전투 하단 HUD 안전 여백 컨테이너")
+	if bottom_safe != null:
+		assert_true(bottom_safe.offset_left > 0 and bottom_safe.offset_right < 0, "하단 HUD 좌우 여백")
 	scene.free()
 
 

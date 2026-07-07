@@ -96,14 +96,23 @@ func _build_ui() -> void:
 	_potion_bar.add_theme_constant_override("separation", 8)
 	add_child(_potion_bar)
 
-	# 하단 바: 플레이어 패널 + 손패 + 턴 종료
+	# 하단 바: 플레이어 패널 + 손패 + 턴 종료. 화면 가장자리와 겹치지 않도록 안전 여백을 둔다.
+	var bottom_shell := MarginContainer.new()
+	bottom_shell.name = "BottomSafeArea"
+	bottom_shell.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom_shell.offset_left = 24
+	bottom_shell.offset_right = -24
+	bottom_shell.offset_top = -264
+	bottom_shell.offset_bottom = -20
+	add_child(bottom_shell)
+
 	var bottom := HBoxContainer.new()
-	bottom.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.position = Vector2(0, -240)
 	bottom.custom_minimum_size = Vector2(0, 240)
-	bottom.add_theme_constant_override("separation", 16)
+	bottom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bottom.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	bottom.add_theme_constant_override("separation", 20)
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(bottom)
+	bottom_shell.add_child(bottom)
 
 	_player_panel = PlayerPanel.new()
 	_player_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -122,7 +131,7 @@ func _build_ui() -> void:
 	bottom.add_child(right)
 	_end_turn_button = Button.new()
 	_end_turn_button.text = "턴 종료"
-	_end_turn_button.custom_minimum_size = Vector2(120, 48)
+	_end_turn_button.custom_minimum_size = Vector2(132, 52)
 	_end_turn_button.pressed.connect(_on_end_turn_pressed)
 	right.add_child(_end_turn_button)
 
@@ -140,7 +149,7 @@ func _build_ui() -> void:
 func _make_pile_button(parent: Node, handler: Callable) -> Button:
 	var button := Button.new()
 	button.add_theme_font_size_override("font_size", 13)
-	button.custom_minimum_size = Vector2(120, 30)
+	button.custom_minimum_size = Vector2(132, 36)
 	button.pressed.connect(handler)
 	parent.add_child(button)
 	return button

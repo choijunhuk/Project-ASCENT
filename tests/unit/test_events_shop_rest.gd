@@ -36,10 +36,14 @@ func _new_run(gold: int = 100, hp: int = 50, max_hp: int = 70) -> RunState:
 # ── 이벤트 결과 처리 ─────────────────────────────────────────
 
 func test_event_data_loads() -> void:
-	assert_eq(content.count(&"events"), 10, "이벤트 10종")
+	assert_eq(content.count(&"events"), 11, "이벤트 11종")
 	var medic: EventData = content.get_entry(&"events", &"ev_wandering_medic") as EventData
 	assert_not_null(medic)
 	assert_eq(medic.choices.size(), 3)
+	var armory: EventData = content.get_entry(&"events", &"ev_hidden_armory") as EventData
+	assert_not_null(armory, "숨겨진 무기고 이벤트 로드")
+	if armory != null:
+		assert_eq(armory.choices.size(), 3, "숨겨진 무기고 선택지 3개")
 
 
 func test_event_conditions() -> void:

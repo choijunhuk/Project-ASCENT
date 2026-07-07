@@ -31,7 +31,7 @@
 - **덱빌딩**: 전투 승리마다 카드 3택 1로 덱을 키운다. 공격/스킬/파워 3계열,
   소멸·휘발·보존 속성, 상태이상(완력·민첩·맹독·화상·노출·쇠약·무기력) 조합.
 - **유물 시스템**: 획득 순서대로 전투 타이밍에 자동 발동(전투 시작 완력, 처치 시
-  드로우, 방어도 보정 등). 25종.
+  드로우, 방어도 보정 등). 30종.
 - **절차적 맵**: 시드 결정적 노드 그래프. 같은 시드는 같은 맵·전투를 재현한다.
 - **승천(Ascension) 난이도**: 0~20 레벨. 올릴수록 적이 강해지고 시작 체력이 준다.
 - **메타 진행**: 런 결과가 영구 프로필에 누적된다. 총 런/승률·캐릭터별 최고 승천·
@@ -48,7 +48,7 @@
 
 | 카드 | 적 | 유물 | 물약 | 캐릭터 | 이벤트 | 상태이상 | 층(Act) |
 |---|---|---|---|---|---|---|---|
-| 87 | 26 | 25 | 6 | 5 | 10 | 7 | 4 |
+| 87 | 26 | 30 | 6 | 5 | 11 | 7 | 4 |
 
 플레이어블 캐릭터: **수습 검투사**(균형)·**철벽 수문장**(방어/반격)·**독칼 밀정**
 (독/상태이상)·**불꽃 검객**(화상/연속 공격)·**피의 광전사**(체력 소모·회복 공세).
@@ -136,7 +136,7 @@ xvfb-run -a godot --path .     # 헤드리스 환경에서 렌더 확인
 | `resources/` | 커스텀 `Resource` 클래스 정의 |
 | `data/` | 콘텐츠 `.tres` (cards/enemies/relics/events/statuses/characters/balance) |
 | `assets/art/` | 선택적 아트(스프라이트). 넣는 법은 [assets/art/README.md](assets/art/README.md) |
-| `tests/` | 자체 경량 러너 + 단위 테스트 26파일 |
+| `tests/` | 자체 경량 러너 + 단위 테스트 33파일 |
 | `tools/` | 콘텐츠 생성기·빌드·시뮬·스크린샷 스크립트 |
 
 ### 주요 시스템
@@ -228,6 +228,12 @@ tools/build_standalone.sh windows   # dist/ProjectASCENT-windows/ (+zip)
 템플릿 없이 간단히: godotengine.org에서 Windows용 Godot를 받아 `project-ascent.exe`로
 이름을 바꿔 `project-ascent.pck` 옆에 두면 더블클릭으로 실행된다.
 
+### 모바일 출시 준비
+
+모바일은 현재 터치 클릭 입력과 16:9 가로 화면 기준 UI까지 맞춘 **준비 단계**다.
+Android/iOS 내보내기 프리셋과 플랫폼 SDK를 설치한 뒤 `tools/build_mobile.sh`로
+사전점검과 내보내기를 실행한다. 자세한 절차는 [docs/MOBILE.md](docs/MOBILE.md).
+
 ---
 
 ## 도구(`tools/`)
@@ -243,6 +249,7 @@ tools/build_standalone.sh windows   # dist/ProjectASCENT-windows/ (+zip)
 | `capture_screens.gd` | 주요 화면을 실렌더해 스크린샷 저장 |
 | `build_demo.sh` | PCK 빌드 + 부팅 스모크 + 배포 zip |
 | `build_standalone.sh` | 단독 실행 패키지(템플릿 있으면 단일 실행 파일, 없으면 엔진+PCK+런처) |
+| `build_mobile.sh` | Android/iOS 프리셋·SDK 사전점검 후 모바일 내보내기 |
 
 ```bash
 godot --headless --path . --script res://tools/balance_sim.gd   # 밸런스 측정
