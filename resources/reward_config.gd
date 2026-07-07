@@ -22,6 +22,10 @@ extends Resource
 ## 희귀 카드가 안 나온 보상마다 rare 가중치에 누적 가산 (pity), 나오면 리셋
 @export var rare_pity_increment: float = 0.04
 
+@export_group("물약")
+## 전투 보상에 물약이 드랍될 확률.
+@export var potion_drop_chance: float = 0.4
+
 
 func gold_range(battle_type: StringName) -> Vector2i:
 	match battle_type:

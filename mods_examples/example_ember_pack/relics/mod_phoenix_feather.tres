@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RelicData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/relic_data.gd" id="1_j1554"]
+[ext_resource type="Script" path="res://resources/relic_trigger_data.gd" id="2_86yv0"]
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="3_m37fh"]
+
+[sub_resource type="Resource" id="Resource_wu3p4"]
+script = ExtResource("3_m37fh")
+effect_type = 10
+amount = 5
+
+[sub_resource type="Resource" id="Resource_yqhdv"]
+script = ExtResource("2_86yv0")
+effects = Array[ExtResource("3_m37fh")]([SubResource("Resource_wu3p4")])
+
+[resource]
+script = ExtResource("1_j1554")
+id = &"mod_phoenix_feather"
+display_name = "불사조 깃털"
+description = "전투 시작 시 체력을 5 회복한다. (예시 모드)"
+rarity = 1
+triggers = Array[ExtResource("2_86yv0")]([SubResource("Resource_yqhdv")])

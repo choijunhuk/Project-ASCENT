@@ -20,3 +20,9 @@ extends Resource
 @export var weight_elite: float = 0.14
 @export var weight_shop: float = 0.09
 @export var weight_rest: float = 0.10
+
+@export_group("다중 적 (일반 전투)")
+## 일반 전투가 여러 적 무리가 될 확률 (엘리트/보스는 항상 단일).
+@export var normal_multi_enemy_chance: float = 0.35
+## 무리 전투의 최대 적 수.
+@export var normal_multi_enemy_max: int = 2

@@ -11,6 +11,12 @@ var total_wins: int = 0
 var best_ascension: Dictionary = {}
 ## 최근 런 기록 (최신 우선): [{character, ascension, act, won, turns}]
 var history: Array = []
+## 획득한 업적 id 목록
+var achievements: Array[StringName] = []
+
+
+func has_achievement(id: StringName) -> bool:
+	return achievements.has(id)
 
 
 ## 한 런 종료를 기록. entry: {character, ascension, act, won, turns}
@@ -45,11 +51,15 @@ func win_rate() -> float:
 
 
 func to_dict() -> Dictionary:
+	var ach: Array = []
+	for a: StringName in achievements:
+		ach.append(String(a))
 	return {
 		"total_runs": total_runs,
 		"total_wins": total_wins,
 		"best_ascension": best_ascension.duplicate(),
 		"history": history.duplicate(true),
+		"achievements": ach,
 	}
 
 
@@ -69,4 +79,6 @@ static func from_dict(d: Dictionary) -> PlayerProfile:
 				"won": bool(e.get("won", false)),
 				"turns": int(e.get("turns", 0)),
 			})
+	for a: Variant in d.get("achievements", []):
+		p.achievements.append(StringName(a))
 	return p

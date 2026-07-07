@@ -9,6 +9,8 @@ signal deck_changed()
 
 ## 탑의 마지막 층. 이 층의 보스를 처치하면 런 승리.
 const FINAL_ACT: int = 4
+## 동시에 소지 가능한 물약 슬롯 수.
+const MAX_POTIONS: int = 3
 
 var run_seed: int = 0
 var character_id: StringName = &""
@@ -22,6 +24,8 @@ var gold: int = 0
 var deck: Array = []
 ## 유물: RelicInstance 배열 (13단계)
 var relics: Array = []
+## 물약 인벤토리: PotionData id 배열 (최대 MAX_POTIONS 슬롯)
+var potions: Array[StringName] = []
 
 var act: int = 1
 ## 승천(난이도) 레벨. 0 = 표준. 런 내내 고정, 저장에 포함.
@@ -155,6 +159,28 @@ func advance_act() -> void:
 	visited_node_ids.clear()
 
 
+## 물약 슬롯이 가득 찼는지.
+func potions_full() -> bool:
+	return potions.size() >= MAX_POTIONS
+
+
+## 물약 획득. 슬롯이 차 있으면 false.
+func add_potion(potion_id: StringName) -> bool:
+	if potions_full():
+		return false
+	potions.append(potion_id)
+	return true
+
+
+## 물약 1개 사용/제거(첫 일치 항목). 제거 성공 시 true.
+func remove_potion(potion_id: StringName) -> bool:
+	var idx: int = potions.find(potion_id)
+	if idx < 0:
+		return false
+	potions.remove_at(idx)
+	return true
+
+
 func log_event(entry: Dictionary) -> void:
 	event_log.append(entry)
 
@@ -178,6 +204,7 @@ func to_save_dict() -> Dictionary:
 		"gold": gold,
 		"act": act,
 		"ascension": ascension,
+		"potions": _potions_as_strings(),
 		"current_node_id": current_node_id,
 		"visited_node_ids": visited_node_ids.duplicate(),
 		"deck": deck_data,
@@ -189,6 +216,13 @@ func to_save_dict() -> Dictionary:
 
 
 ## JSON 직렬화 불가능한 flags 항목(상점 재고 등 Resource 참조)을 제외한다.
+func _potions_as_strings() -> Array:
+	var out: Array = []
+	for pid: StringName in potions:
+		out.append(String(pid))
+	return out
+
+
 func _json_safe_flags() -> Dictionary:
 	var safe: Dictionary = {}
 	for key: String in flags:

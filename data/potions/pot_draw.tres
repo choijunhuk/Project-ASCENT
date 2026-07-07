@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PotionData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://resources/effect_data.gd" id="1_vwxab"]
+[ext_resource type="Script" path="res://resources/potion_data.gd" id="2_llti5"]
+
+[sub_resource type="Resource" id="Resource_188en"]
+script = ExtResource("1_vwxab")
+effect_type = 3
+amount = 3
+
+[resource]
+script = ExtResource("2_llti5")
+id = &"pot_draw"
+display_name = "지혜 물약"
+description = "카드를 3장 뽑는다."
+effects = Array[ExtResource("1_vwxab")]([SubResource("Resource_188en")])
