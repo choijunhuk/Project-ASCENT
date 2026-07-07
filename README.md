@@ -19,7 +19,11 @@
 | ![캐릭터 선택](docs/screenshots/character_select.png) | ![전투](docs/screenshots/battle.png) |
 
 > 스크린샷은 코드로 실제 렌더해 자동 생성한다:
-> `xvfb-run -a -s "-screen 0 1920x1080x24" godot --path . --script res://tools/capture_screens.gd`
+> `tools/capture_screens.sh`
+>
+> `--headless`는 테스트/서버용 display driver라 PNG 캡처용 viewport texture를 제공하지
+> 않는다. macOS에서는 실제 창 렌더러를, Linux CI에서는 `xvfb-run`을 사용한다.
+> GUI 세션이 막힌 샌드박스에서는 `CAPTURE_TIMEOUT_SECONDS` 이후 명확히 실패한다.
 
 ---
 
@@ -169,7 +173,7 @@ godot --headless --path . --script res://tests/test_runner.gd  # 전체 테스�
 
 현재 정적 테스트 표면은 `tests/unit/test_*.gd` 33파일 / `test_` 케이스 231개다.
 통과 여부와 검증(assert) 수는 Godot 4 헤드리스 러너 출력이 기준이다. UI는 헤드리스
-스모크 + Xvfb 실렌더 스크린샷으로 육안 확인한다.
+스모크 + 실제 렌더러(macOS 창 또는 Xvfb) 스크린샷으로 육안 확인한다.
 
 로컬 변경 전후의 기본 검증 순서:
 
@@ -246,6 +250,7 @@ Android/iOS 내보내기 프리셋과 플랫폼 SDK를 설치한 뒤 `tools/buil
 | `gen_characters.gd` | 캐릭터 `.tres` 생성(시작 덱/유물/큐레이션 풀) |
 | `gen_placeholder_art.gd` | 절차적 플레이스홀더 아트 PNG 생성(아트 파이프라인 예시) |
 | `balance_sim.gd` | 캐릭터별 다중 시드 런을 자동 정책+보상 성장으로 시뮬해 완주율 측정 |
+| `capture_screens.sh` | 현재 OS에 맞는 실제 렌더러로 스크린샷 캡처 실행 |
 | `capture_screens.gd` | 주요 화면을 실렌더해 스크린샷 저장 |
 | `build_demo.sh` | PCK 빌드 + 부팅 스모크 + 배포 zip |
 | `build_standalone.sh` | 단독 실행 패키지(템플릿 있으면 단일 실행 파일, 없으면 엔진+PCK+런처) |
