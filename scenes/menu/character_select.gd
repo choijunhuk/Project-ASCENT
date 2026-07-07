@@ -164,9 +164,14 @@ func _update_ascension_label() -> void:
 	if _ascension <= 0:
 		_ascension_label.text = "승천 0 (표준)"
 		_ascension_label.modulate = Color(0.8, 0.8, 0.85)
+		_ascension_label.tooltip_text = ""
 	else:
 		_ascension_label.text = "승천 %d" % _ascension
 		_ascension_label.modulate = Color(1.0, 0.6, 0.5)
+		var cfg: AscensionConfig = Database.get_entry(&"balance", &"ascension_config") as AscensionConfig
+		if cfg != null:
+			var rules: Array[String] = cfg.active_rules(_ascension)
+			_ascension_label.tooltip_text = "활성 규칙: " + (", ".join(rules) if not rules.is_empty() else "없음")
 
 
 func _on_character_chosen(ch: CharacterData) -> void:

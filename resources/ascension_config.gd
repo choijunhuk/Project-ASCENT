@@ -21,6 +21,18 @@ extends Resource
 ## 최대 체력이 이 값 밑으로는 내려가지 않는다 (하한).
 @export var player_hp_floor: int = 30
 
+@export_group("레벨별 고유 규칙 (임계 도달 시 발동)")
+## 이 레벨 이상: 시작 덱에 저주 카드가 섞인다.
+@export var curse_level: int = 10
+@export var curse_card_id: StringName = &"cur_dead_weight"
+@export var curse_count: int = 1
+## 이 레벨 이상: 모든 적이 전투 시작 시 방어도를 얻는다.
+@export var enemy_start_block_level: int = 15
+@export var enemy_start_block: int = 6
+## 이 레벨 이상: 보스 최대 체력에 추가 배수.
+@export var boss_bonus_hp_level: int = 18
+@export var boss_bonus_hp_mult: float = 0.25
+
 
 ## 승천 레벨에서의 적 체력 배수 (1.0 = 변화 없음).
 func enemy_hp_multiplier(level: int) -> float:
@@ -41,3 +53,29 @@ func adjusted_max_hp(base_max_hp: int, level: int) -> int:
 ## 유효 레벨로 정규화 (0..max_level).
 func clamp_level(level: int) -> int:
 	return clampi(level, 0, max_level)
+
+
+# ── 레벨별 고유 규칙 판정 ────────────────────────────────────
+func applies_curse(level: int) -> bool:
+	return level >= curse_level and curse_count > 0
+
+
+func enemy_start_block_for(level: int) -> int:
+	return enemy_start_block if level >= enemy_start_block_level else 0
+
+
+## 보스 체력에 곱할 추가 배수(임계 미달이면 1.0).
+func boss_hp_multiplier(level: int) -> float:
+	return (1.0 + boss_bonus_hp_mult) if level >= boss_bonus_hp_level else 1.0
+
+
+## 주어진 레벨에서 활성화된 고유 규칙 설명 목록(캐릭터 선택 표시용).
+func active_rules(level: int) -> Array[String]:
+	var rules: Array[String] = []
+	if applies_curse(level):
+		rules.append("시작 덱에 저주 %d장" % curse_count)
+	if enemy_start_block_for(level) > 0:
+		rules.append("적 전투 시작 방어도 +%d" % enemy_start_block)
+	if boss_hp_multiplier(level) > 1.0:
+		rules.append("보스 체력 +%d%%" % int(round(boss_bonus_hp_mult * 100.0)))
+	return rules
