@@ -185,8 +185,11 @@ func test_exhaust_and_discard_effects() -> void:
 	engine.play_card(ex_card)
 	assert_eq(engine.piles.exhaust_pile.size(), 1, "무작위 1장 소멸")
 	assert_eq(engine.piles.hand.size(), hand_before - 2, "소멸 1 + 사용 카드 1")
+	if not engine.piles.hand.has(dc_card):
+		engine.piles.hand.append(dc_card)
+	var hand_before_discard: int = engine.piles.hand.size()
 	engine.play_card(dc_card)
-	assert_eq(engine.piles.hand.size(), hand_before - 2 - 3, "버림 2 + 사용 카드 1")
+	assert_eq(engine.piles.hand.size(), hand_before_discard - 3, "버림 2 + 사용 카드 1")
 
 
 func test_add_temp_card_and_duplicate() -> void:

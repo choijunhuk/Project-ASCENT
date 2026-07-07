@@ -57,6 +57,8 @@ func play_sfx(sound_key: StringName) -> void:
 	var player: AudioStreamPlayer = _players[_next_player]
 	_next_player = (_next_player + 1) % POOL_SIZE
 	player.stream = _sfx_streams[sound_key]
+	if not player.is_inside_tree():
+		return
 	player.play()
 
 
@@ -67,6 +69,8 @@ func play_bgm(track_key: StringName = &"bgm_default") -> void:
 		return
 	_current_bgm = key
 	_bgm_player.stream = _bgm_streams[key]
+	if not _bgm_player.is_inside_tree():
+		return
 	_bgm_player.play()
 
 
@@ -129,6 +133,8 @@ func _build_bgm() -> void:
 
 func _restart_bgm() -> void:
 	if _current_bgm == &"" or _bgm_player == null:
+		return
+	if not _bgm_player.is_inside_tree():
 		return
 	_bgm_player.play()
 

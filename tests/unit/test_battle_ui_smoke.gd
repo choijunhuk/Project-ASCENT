@@ -57,6 +57,8 @@ func _play_first_playable_attack(scene: Node, engine: BattleEngine) -> bool:
 			continue
 		if not view.playable:
 			continue
+		if not _card_can_damage_enemy(view.card):
+			continue
 		if view.card.data.target_type == CardData.TargetType.SINGLE_ENEMY:
 			scene.call("_on_card_clicked", view)  # 카드 선택 → 타겟 대기
 			# 첫 적 뷰 클릭으로 대상 지정
@@ -69,6 +71,16 @@ func _play_first_playable_attack(scene: Node, engine: BattleEngine) -> bool:
 			return false
 		else:
 			scene.call("_on_card_clicked", view)  # 비대상 카드 즉시 사용
+			return true
+	return false
+
+
+func _card_can_damage_enemy(card: CardInstance) -> bool:
+	for effect: EffectData in card.data.effects:
+		if effect.effect_type in [
+			EffectData.EffectType.DEAL_DAMAGE,
+			EffectData.EffectType.DEAL_DAMAGE_ALL,
+		]:
 			return true
 	return false
 

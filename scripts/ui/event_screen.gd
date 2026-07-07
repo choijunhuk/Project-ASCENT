@@ -108,6 +108,10 @@ func _build() -> void:
 
 func _render_choices() -> void:
 	var run: RunState = RunManager.run_state
+	if run == null:
+		_result_label.text = "진행 중인 런이 없어 이벤트 선택지를 사용할 수 없습니다."
+		_continue_button.visible = true
+		return
 	for choice: EventChoiceData in _event.choices:
 		var eval: Dictionary = EventResolver.evaluate_conditions(choice.conditions, run)
 		var button := Button.new()
@@ -159,4 +163,5 @@ func _go_shop() -> void:
 
 
 func _on_continue() -> void:
-	SceneLoader.change_screen(_args.get("next_screen", Screens.RUN_MAP))
+	if SceneLoader.can_change_screen():
+		SceneLoader.change_screen(_args.get("next_screen", Screens.RUN_MAP))

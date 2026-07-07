@@ -60,14 +60,17 @@ func _mount_screen(screen_id: StringName, args: Dictionary) -> void:
 	EventBus.screen_changed.emit(screen_id)
 	# 키보드/게임패드 내비게이션: 화면 진입 시 첫 조작 컨트롤에 포커스.
 	# (UI가 지연 빌드될 수 있으므로 다음 프레임에 시도)
-	call_deferred("_grab_initial_focus", screen)
+	call_deferred("_grab_current_screen_focus")
 
 
-## 화면의 첫 조작 가능한 컨트롤에 포커스를 준다 (키보드/게임패드 진입점).
-## 화면이 default_focus_control() 을 제공하면 그것을 우선한다.
-func _grab_initial_focus(screen: Node) -> void:
-	if screen == null or not is_instance_valid(screen) or not screen.is_inside_tree():
+func can_change_screen() -> bool:
+	return _container != null
+
+
+func _grab_current_screen_focus() -> void:
+	if _current_screen == null or not is_instance_valid(_current_screen) or not _current_screen.is_inside_tree():
 		return
+	var screen: Node = _current_screen
 	var target: Control = null
 	if screen.has_method("default_focus_control"):
 		target = screen.call("default_focus_control") as Control
